@@ -1,0 +1,106 @@
+{
+  "home": {
+    "title": "MY GROUPS",
+    "myGroups": "GROUPS"
+  },
+  "groupDetail": {
+    "nextPlay": "NEXT GATHERING",
+    "noNextPlay": "No gatherings scheduled.",
+    "tabs": {
+      "history": "History",
+      "rules": "Rules"
+    },
+    "noHistory": "No gatherings yet.",
+    "noRules": "No rules defined.",
+    "newGathering": "New event",
+    "editGathering": "Edit event",
+    "newRule": "New rule",
+    "ruleLabel": "Describe the rule",
+    "addRule": "Add rule"
+  },
+  "groupSettings": {
+    "title": "SETTINGS",
+    "nameLabel": "Group name",
+    "save": "Save changes",
+    "share": "Share group",
+    "shareModal": {
+      "title": "Share group",
+      "visibility": "Sharing",
+      "privateHint": "Only people you invite can join with this link.",
+      "publicHint": "Anyone with this link can join the group."
+    },
+    "members": "MEMBERS",
+    "noMembers": "No members found.",
+    "manager": "Manager",
+    "joinRequests": {
+      "title": "REQUESTS"
+    }
+  },
+  "signin": {
+    "headline": "Play this one\nwith us,",
+    "eventDescription": "{{inviterName}} invited you to an event on {{dayName}}.",
+    "continueWithApple": "Continue with Apple",
+    "continueWithGoogle": "Continue with Google"
+  },
+  "eventDetails": {
+    "toolbar": {
+      "label": "EVENT • #{{id}}"
+    },
+    "badge": "{{eventType}} - {{maxPlayers}} slots",
+    "date": "{{date}} • {{time}} • {{duration}}",
+    "cards": {
+      "location": "LOCATION",
+      "court": "COURT"
+    },
+    "confirmed": "CONFIRMED",
+    "waitlist": "WAITLIST",
+    "mySlot": "MY SLOT",
+    "myPart": "MY PART",
+    "pay": "Pay",
+    "join": "Join",
+    "leave": "Leave",
+    "leaveConfirm": {
+      "title": "Leave event",
+      "message": "Are you sure you want to leave this event?",
+      "confirm": "Leave",
+      "cancel": "Cancel"
+    },
+    "status": {
+      "PAGO": "PAID",
+      "PENDENTE": "PENDING"
+    }
+  },
+  "payment": {
+    "title": "PAYMENT",
+    "youPay": "YOU PAY",
+    "savedCards": "YOUR CARDS",
+    "addCard": "+ Add another card",
+    "confirm": "Confirm and pay"
+  },
+  "joinGroup": {
+    "pending": "Your request is pending approval from the group admin. You'll be notified as soon as it's answered.",
+    "rejected": "Your request to join this group was declined.",
+    "backToHome": "Back to home",
+    "requestAgain": "Request again"
+  },
+  "paymentSuccess": {
+    "headline": "Your part is",
+    "headlineAccent": "all paid.",
+    "subtitle1": "Receipt sent to your email.",
+    "subtitle2": "You're already in the game.",
+    "backToEvent": "Back to event",
+    "receipt": {
+      "event": "EVENT",
+      "when": "WHEN",
+      "location": "LOCATION",
+      "method": "METHOD",
+      "transaction": "TRANSACTION",
+      "total": "TOTAL PAID"
+    }
+  },
+  "uploadAvatar": {
+    "editTitle": "Edit photo",
+    "send": "Send",
+    "sending": "Sending..."
+  }
+}

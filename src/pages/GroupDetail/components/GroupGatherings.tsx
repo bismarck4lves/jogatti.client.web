@@ -1,0 +1,61 @@
+import { useNavigate, useParams } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
+import Copy from "components/ui/Copy";
+import Flex from "components/ui/Flex";
+import List from "components/ui/List";
+import ListSkeleton from "components/ui/ListSkeleton";
+import ListItem from "components/Shared/ListItem";
+import gatheringService from "services/gatheringService";
+import { colors } from "theme";
+import siteMap from "routes/siteMap";
+
+function formatGatheringDate(scheduledAt: string) {
+  const date = new Date(scheduledAt);
+  const dateLabel = new Intl.DateTimeFormat("pt-BR", {
+    weekday: "short",
+    day: "2-digit",
+    month: "short",
+  }).format(date).replace(".", "");
+  const timeLabel = new Intl.DateTimeFormat("pt-BR", {
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(date);
+  return `${dateLabel} • ${timeLabel}`;
+}
+
+export default function GroupGatherings() {
+  const { id } = useParams<{ id: string }>();
+  const { t } = useTranslation();
+  const navigate = useNavigate()
+
+  const { data: gatherings = [], isLoading } = useQuery({
+    queryKey: ["group", id, "gatherings"],
+    queryFn: () => gatheringService.list(id!),
+    enabled: !!id,
+  });
+
+  return (
+    <List
+      data={gatherings}
+      keyExtractor={(gathering) => String(gathering.id)}
+      isLoading={isLoading}
+      loadingCase={<ListSkeleton amount={3} itemHeight={64} itemWidth="100%" />}
+      emptyCase={<Copy text={t("groupDetail.noHistory")} color={colors.textSecondary} size="normal" />}
+      renderItem={(gathering) => (
+        <ListItem
+          onClick={()=> {
+            navigate(`${siteMap.public.eventDetails.replace(":id", String(gathering.id))}?groupId=${id}`)
+          }}
+          label={formatGatheringDate(gathering.scheduled_at)}
+          right={
+            <Flex direction="column" align="flex-end" gap={0.3}>
+              <Copy text={gathering.location} color={colors.textPrimary} size="xs" weight={500} />
+              <Copy text={gathering.court} color={colors.textMuted} size="xxs" />
+            </Flex>
+          }
+        />
+      )}
+    />
+  );
+}

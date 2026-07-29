@@ -1,0 +1,106 @@
+{
+  "home": {
+    "title": "MEUS GRUPOS",
+    "myGroups": "GRUPOS"
+  },
+  "groupDetail": {
+    "nextPlay": "PRÓXIMO ENCONTRO",
+    "noNextPlay": "Nenhum encontro agendado.",
+    "tabs": {
+      "history": "Histórico",
+      "rules": "Regras"
+    },
+    "noHistory": "Nenhum encontro realizado ainda.",
+    "noRules": "Nenhuma regra definida.",
+    "newGathering": "Novo evento",
+    "editGathering": "Editar evento",
+    "newRule": "Nova regra",
+    "ruleLabel": "Descreva a regra",
+    "addRule": "Adicionar regra"
+  },
+  "groupSettings": {
+    "title": "CONFIGURAÇÕES",
+    "nameLabel": "Nome do grupo",
+    "save": "Salvar alterações",
+    "share": "Compartilhar grupo",
+    "shareModal": {
+      "title": "Compartilhar grupo",
+      "visibility": "Compartilhamento",
+      "privateHint": "Somente pessoas convidadas podem entrar com este link.",
+      "publicHint": "Qualquer pessoa com este link pode entrar no grupo."
+    },
+    "members": "MEMBROS",
+    "noMembers": "Nenhum membro encontrado.",
+    "manager": "Administrador",
+    "joinRequests": {
+      "title": "SOLICITAÇÕES"
+    }
+  },
+  "signin": {
+    "headline": "Joga essa\ncom a gente,",
+    "eventDescription": "{{inviterName}} te convidou para um evento no {{dayName}}.",
+    "continueWithApple": "Continuar com Apple",
+    "continueWithGoogle": "Continuar com Google"
+  },
+  "eventDetails": {
+    "toolbar": {
+      "label": "EVENTO • #{{id}}"
+    },
+    "badge": "{{eventType}} - {{maxPlayers}} vagas",
+    "date": "{{date}} • {{time}} • {{duration}}",
+    "cards": {
+      "location": "LOCAL",
+      "court": "QUADRA"
+    },
+    "confirmed": "CONFIRMADOS",
+    "waitlist": "LISTA DE ESPERA",
+    "mySlot": "SUA VAGA",
+    "myPart": "SUA PARTE",
+    "pay": "Pagar",
+    "join": "Entrar",
+    "leave": "Sair",
+    "leaveConfirm": {
+      "title": "Sair do evento",
+      "message": "Tem certeza que deseja sair deste evento?",
+      "confirm": "Sair",
+      "cancel": "Cancelar"
+    },
+    "status": {
+      "PAGO": "PAGO",
+      "PENDENTE": "PENDENTE"
+    }
+  },
+  "payment": {
+    "title": "PAGAMENTO",
+    "youPay": "VOCÊ PAGA",
+    "savedCards": "SEUS CARTÕES",
+    "addCard": "+ Adicionar outro cartão",
+    "confirm": "Confirmar e pagar"
+  },
+  "joinGroup": {
+    "pending": "Sua solicitação está pendente de aprovação do administrador do grupo. Você será avisado assim que ela for respondida.",
+    "rejected": "Sua solicitação para entrar neste grupo foi recusada.",
+    "backToHome": "Voltar para página inicial",
+    "requestAgain": "Solicitar novamente"
+  },
+  "paymentSuccess": {
+    "headline": "Sua parte",
+    "headlineAccent": "tá paga.",
+    "subtitle1": "Comprovante enviado para seu e-mail.",
+    "subtitle2": "Você já está dentro do jogo.",
+    "backToEvent": "Voltar ao evento",
+    "receipt": {
+      "event": "EVENTO",
+      "when": "QUANDO",
+      "location": "LOCAL",
+      "method": "MÉTODO",
+      "transaction": "TRANSAÇÃO",
+      "total": "TOTAL PAGO"
+    }
+  },
+  "uploadAvatar": {
+    "editTitle": "Editar foto",
+    "send": "Enviar",
+    "sending": "Enviando..."
+  }
+}
