@@ -17,3 +17,8 @@ export const switchSx = {
   "& .MuiSwitch-switchBase.Mui-checked": { color: colors.accent },
   "& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track": { backgroundColor: colors.accent },
 };
+
+export const checkboxSx = {
+  color: colors.textMuted,
+  "&.Mui-checked": { color: colors.accent },
+};

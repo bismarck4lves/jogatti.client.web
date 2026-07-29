@@ -4,12 +4,17 @@ import { TextField, Box } from "@mui/material";
 import Copy from "components/ui/Copy";
 import Flex from "components/ui/Flex";
 import { colors } from "theme";
+import { isPastDateTime } from "utils/date";
 import { fieldSx } from "../fieldStyles";
 import type { FormData } from "./index";
 
 export const cancellationStepSchema = yup.object({
-  cancelUntilDate: yup.string().required("Informe a data limite de cancelamento"),
-  cancelUntilTime: yup.string().required("Informe a hora limite de cancelamento"),
+  cancelUntilDate: yup.string(),
+  cancelUntilTime: yup
+    .string()
+    .test("not-past", "Cancelar até não pode ser uma data/hora passada", function (val) {
+      return !isPastDateTime(this.parent.cancelUntilDate, val);
+    }),
 });
 
 export const cancellationStepFields = ["cancelUntilDate", "cancelUntilTime"] as const;

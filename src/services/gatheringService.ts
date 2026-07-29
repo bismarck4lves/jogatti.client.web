@@ -4,15 +4,15 @@ export interface CreateGatheringPayload {
   scheduled_at: string;
   duration_minutes: number;
   location: string;
-  court: string;
-  max_players: number;
-  min_players: number;
+  court?: string;
+  max_players?: number;
+  min_players?: number;
   has_waitlist: boolean;
   pay_after_confirmation: boolean;
   payment_methods: string;
   price_per_hour: string;
-  cancel_until: string;
-  pay_until: string;
+  cancel_until?: string;
+  pay_until?: string;
   gathering_group: number;
   is_deleted: boolean;
 }
@@ -30,6 +30,12 @@ export interface ParticipantUser {
   last_name: string;
 }
 
+export interface ParticipantUserProfile {
+  id: number;
+  signup_provider: string;
+  picture_url: string | null;
+}
+
 export interface CoreGathering extends Omit<CreateGatheringPayload, "gathering_group"> {
   id: number;
   gathering_group: GatheringGroupSummary;
@@ -39,6 +45,7 @@ export interface CoreGathering extends Omit<CreateGatheringPayload, "gathering_g
 export interface GatheringParticipant {
   id: number;
   participant: ParticipantUser;
+  userprofile: ParticipantUserProfile | null;
   is_primary: boolean;
   is_confirmed: boolean;
   joined_at: string;

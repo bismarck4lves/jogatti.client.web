@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import theme from "theme";
 import Router from "routes";
 import { ConfirmActionProvider } from "components/Shared/ConfirmAction";
+import { GlobalLoadingProvider } from "components/Shared/GlobalLoading";
 
 const queryClient = new QueryClient();
 
@@ -15,9 +16,11 @@ function App() {
         <ThemeProvider theme={theme}>
           <CssBaseline />
           <GlobalStyles styles={{ "html, body, #root": { overflowX: "hidden", maxWidth: "100vw" } }} />
-          <ConfirmActionProvider>
-            <Router />
-          </ConfirmActionProvider>
+          <GlobalLoadingProvider>
+            <ConfirmActionProvider>
+              <Router />
+            </ConfirmActionProvider>
+          </GlobalLoadingProvider>
         </ThemeProvider>
       </HashRouter>
     </QueryClientProvider>

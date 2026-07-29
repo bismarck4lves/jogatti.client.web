@@ -1,5 +1,5 @@
 export { default as ArrowForwardIcon } from "@mui/icons-material/ArrowForward";
-export { default as ArrowBackIcon } from "@mui/icons-material/ArrowBack";
+export { default as ArrowBackIosIcon } from "@mui/icons-material/ArrowBackIos";
 export { default as CheckCircleIcon } from "@mui/icons-material/CheckCircle";
 export { default as NotificationsNoneIcon } from "@mui/icons-material/NotificationsNone";
 export { default as TuneIcon } from "@mui/icons-material/Tune";
@@ -13,3 +13,8 @@ export { default as CheckIcon } from "@mui/icons-material/Check";
 export { default as PublicIcon } from "@mui/icons-material/Public";
 export { default as LockIcon } from "@mui/icons-material/Lock";
 export { default as PhotoCameraIcon } from "@mui/icons-material/PhotoCamera";
+export { default as LogoutIcon } from "@mui/icons-material/Logout";
+export { default as GroupIcon } from "@mui/icons-material/Groups";
+export { default as SearchIcon } from "@mui/icons-material/Search";
+export { default as PersonOutlineIcon } from "@mui/icons-material/PersonOutline";
+export { default as EditIcon } from "@mui/icons-material/Edit";

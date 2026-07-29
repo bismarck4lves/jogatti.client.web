@@ -2,92 +2,126 @@ import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { IconButton } from "@mui/material";
-import MainContainer from "components/ui/MainContainer";
+import { Avatar, Box } from "@mui/material";
+import ProtectedContainer from "components/ui/ProtectedContainer";
 import PageToolbar from "components/ui/PageToolbar";
-import Tabs from "components/ui/Tabs";
-import Flex from "components/ui/Flex";
-import { AddIcon, TuneIcon } from "components/ui/icons";
+import BottomSheet from "components/ui/BottomSheet";
+import Copy from "components/ui/Copy";
+import { AddIcon, GroupIcon } from "components/ui/icons";
 import { colors } from "theme";
 import groupService from "services/groupService";
 import siteMap from "routes/siteMap";
 import GroupRules from "./components/GroupRules";
 import GroupGatherings from "./components/GroupGatherings";
 import Gathear from "./components/Gathear";
-
-type Tab = "history" | "rules";
+import ToolBox from "components/ui/ToolBox";
+import GavelIcon from '@mui/icons-material/Gavel';
+import ListItemButton from "components/ui/ListItemButton";
+import Flex from "components/ui/Flex";
 
 export default function GroupDetail() {
   const { id } = useParams<{ id: string }>();
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState<Tab>("history");
+  const [rulesOpen, setRulesOpen] = useState(false);
 
   const { data: group } = useQuery({
-    queryKey: ["group", id],
+    queryKey: ["GROUP_DETAIL_MAIN", id],
     queryFn: () => groupService.retrieve(id!),
     enabled: !!id,
   });
 
   if (!group) return null;
 
-  const tabs = [
-    { id: "history" as Tab, label: t("groupDetail.tabs.history") },
-    { id: "rules" as Tab, label: t("groupDetail.tabs.rules") },
-  ];
-
-  const tabsComponents = {
-    history: <GroupGatherings />,
-    rules: <GroupRules />
-  }
-
   const membersCount = group.members_count ?? 0;
 
   return (
-    <MainContainer footer={false}>
+    <ProtectedContainer footer={false}>
       <PageToolbar
-        title={group.name}
-        onTitlePress={() => {
-          navigate(siteMap.public.groupSettings.replace(":id", group.id))
-        }}
-        subtitle={membersCount === 1 ? `${membersCount} membro` : `${membersCount} membros`}
-        back={() => navigate(-1)}
-        actions={
-          <Flex gap={1}>
-            <IconButton
-              onClick={() => navigate(siteMap.public.groupSettings.replace(":id", id!))}
-              size="small"
+        content={
+          <Box
+            onClick={() => navigate(siteMap.public.groupSettings.replace(":id", group.id))}
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              gap: 1.2,
+              cursor: "pointer",
+              minWidth: 0
+            }}
+          >
+            <Avatar
+              src={group.picture}
               sx={{
-                backgroundColor: colors.bgCard,
-                borderRadius: "10px",
                 width: 36,
                 height: 36,
-                "&:hover": { backgroundColor: colors.bgCard },
+                backgroundColor: colors.accentBg,
+                flexShrink: 0
               }}
             >
-              <TuneIcon sx={{ color: colors.textSecondary, fontSize: "18px" }} />
-            </IconButton>
-            <IconButton
-              onClick={() => navigate(siteMap.public.newGathering.replace(":id", id!))}
-              size="small"
-              sx={{
-                backgroundColor: colors.bgCard,
-                borderRadius: "10px",
-                width: 36,
-                height: 36,
-                "&:hover": { backgroundColor: colors.bgCard },
-              }}
-            >
-              <AddIcon sx={{ color: colors.textSecondary, fontSize: "18px" }} />
-            </IconButton>
-          </Flex>
+              <GroupIcon
+                sx={{
+                  color: colors.accent,
+                  fontSize: "18px"
+                }}
+              />
+            </Avatar>
+            <Box sx={{ minWidth: 0 }}>
+              <Copy
+                text={group.name}
+                color={colors.textPrimary}
+                size="normal"
+                weight={700}
+                style={{
+                  whiteSpace: "nowrap",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis"
+                }}
+              />
+              <Copy
+                text={membersCount === 1 ? `${membersCount} membro` : `${membersCount} membros`}
+                color={colors.textMuted}
+                size="xxs"
+              />
+            </Box>
+          </Box>
         }
+        back={() => navigate(-1)}
       />
-      <Gathear />
+      <Flex direction="column" gap={3}>
+        <ToolBox>
+          <ListItemButton
+            left={<AddIcon
+              sx={{
+                color: colors.textSecondary,
+                fontSize: "18px"
+              }}
+            />}
+            text={t("groupDetail.newGathering")}
+            color={colors.textPrimary}
+            borderBottom
+            onClick={() => navigate(siteMap.public.newGathering.replace(":id", group.id))}
+          />
+          <ListItemButton
+            left={<GavelIcon sx={{ color: colors.textSecondary, fontSize: "18px" }} />}
+            text={t("groupDetail.tabs.rules")}
+            color={colors.textPrimary}
+            onClick={() => setRulesOpen(true)}
+          />
+        </ToolBox>
 
-      <Tabs<Tab> items={tabs} selected={activeTab} onChange={setActiveTab} />
-      
-      {tabsComponents[activeTab]}
-    </MainContainer>
+        <Gathear />
+
+        <ToolBox>
+          <GroupGatherings />
+        </ToolBox>
+      </Flex>
+      <BottomSheet
+        open={rulesOpen}
+        title={t("groupDetail.tabs.rules")}
+        onClose={() => setRulesOpen(false)}
+      >
+        <GroupRules />
+      </BottomSheet>
+    </ProtectedContainer>
   );
 }

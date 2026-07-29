@@ -1,28 +1,20 @@
-import { useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { useForm } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
-import * as yup from "yup";
-import { Box, CircularProgress } from "@mui/material";
-import MainContainer from "components/ui/MainContainer";
+import { Box } from "@mui/material";
+import ProtectedContainer from "components/ui/ProtectedContainer";
 import PageToolbar from "components/ui/PageToolbar";
-import Footer from "components/ui/Footer";
-import ButtonPrimary from "components/ui/ButtonPrimary";
-import TextField from "components/Shared/TextField";
+import ToolBox from "components/ui/ToolBox";
+import ListItemButton from "components/ui/ListItemButton";
+import { useConfirmAction } from "components/Shared/ConfirmAction";
 import groupService from "services/groupService";
+import groupMemberService from "services/groupMemberService";
+import siteMap from "routes/siteMap";
 import { colors } from "theme";
 import GroupActions from "./components/GroupActions";
 import JoinRequests from "./components/JoinRequests";
 import Members from "./components/Members";
-
-
-const schema = yup.object({
-  name: yup.string().required("Informe o nome do grupo"),
-});
-
-type FormData = yup.InferType<typeof schema>;
+import GroupInfo from "./components/GroupInfo";
 
 export default function GroupSettings() {
   const { id } = useParams<{ id: string }>();
@@ -31,58 +23,86 @@ export default function GroupSettings() {
   const queryClient = useQueryClient();
 
   const { data: group } = useQuery({
-    queryKey: ["group", id],
+    queryKey: ["GROUP_DETAILS", id],
     queryFn: () => groupService.retrieve(id!),
     enabled: !!id,
   });
 
-  const { control, handleSubmit, reset } = useForm<FormData>({
-    resolver: yupResolver(schema),
-  });
+  const confirmation = useConfirmAction();
 
-  useEffect(() => {
-    if (group) reset({ name: group.name });
-  }, [group, reset]);
-
-  const { mutate, isPending } = useMutation({
-    mutationFn: (data: FormData) => groupService.update(id!, { name: data.name! }),
+  const { mutate: leaveGroup, isPending: isLeaving } = useMutation({
+    mutationFn: () => groupMemberService.leave(id!),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["group", id] });
-      navigate(-1);
+      queryClient.invalidateQueries({ queryKey: ["GATHERING_GROUPS"] });
+      navigate(siteMap.public.home);
     },
   });
 
-  return (
-    <MainContainer>
-      <PageToolbar title={t("groupSettings.title")} back={() => navigate(-1)} />
+  const handleLeaveGroup = () => {
+    confirmation
+      .open({
+        title: t("groupSettings.leaveConfirm.title"),
+        message: t("groupSettings.leaveConfirm.message"),
+        confirmButton: { label: t("groupSettings.leaveConfirm.confirm") },
+        cancelButton: { label: t("groupSettings.leaveConfirm.cancel") },
+      })
+      .then((confirmed) => {
+        if (confirmed) leaveGroup();
+      });
+  };
 
-      <Box
-        component="form"
-        id="group-settings-form"
-        onSubmit={handleSubmit((data) => mutate(data))}
-      >
-        <TextField
-          name="name"
-          label={t("groupSettings.nameLabel")}
-          control={control}
-          fullWidth
-          autoFocus
-        />
-      </Box>
+  const { mutate: deleteGroup, isPending: isDeleting } = useMutation({
+    mutationFn: () => groupService.delete(id!),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["GATHERING_GROUPS"] });
+      navigate(siteMap.public.home);
+    },
+  });
+
+  const handleDeleteGroup = () => {
+    confirmation
+      .open({
+        title: t("groupSettings.deleteConfirm.title"),
+        message: t("groupSettings.deleteConfirm.message"),
+        confirmButton: { label: t("groupSettings.deleteConfirm.confirm") },
+        cancelButton: { label: t("groupSettings.deleteConfirm.cancel") },
+      })
+      .then((confirmed) => {
+        if (confirmed) deleteGroup();
+      });
+  };
+
+  return (
+    <ProtectedContainer>
+      <PageToolbar title={t("groupSettings.title")} back={() => navigate(-1)} />
+      <ToolBox>
+        {group && <GroupInfo group={group} />}
+        {group && <GroupActions group={group} />}
+      </ToolBox>
 
       <Box sx={{ mt: 4 }}>
-        {group && <GroupActions group={group} />}
+
         <JoinRequests />
         <Members />
-      </Box>
 
-      <Footer>
-        <ButtonPrimary type="submit" form="group-settings-form">
-          {isPending
-            ? <CircularProgress size={20} sx={{ color: colors.textPrimary }} />
-            : t("groupSettings.save")}
-        </ButtonPrimary>
-      </Footer>
-    </MainContainer>
+        <ToolBox>
+          <ListItemButton
+            text={t("groupSettings.leaveGroup")}
+            color={colors.error}
+            onClick={handleLeaveGroup}
+            disabled={group?.status_member === false}
+            loading={isLeaving}
+            borderBottom
+          />
+
+          <ListItemButton
+            text={t("groupSettings.deleteGroup")}
+            color={colors.error}
+            onClick={handleDeleteGroup}
+            loading={isDeleting}
+          />
+        </ToolBox>
+      </Box>
+    </ProtectedContainer>
   );
 }

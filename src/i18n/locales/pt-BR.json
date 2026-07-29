@@ -1,27 +1,62 @@
 {
+  "bottomNav": {
+    "updates": "Atualizações",
+    "groups": "Grupos",
+    "search": "Buscar",
+    "you": "Você"
+  },
   "home": {
-    "title": "MEUS GRUPOS",
-    "myGroups": "GRUPOS"
+    "title": "Meus Grupos",
+    "myGroups": "GRUPOS",
+    "leftGroup": "Você saiu do grupo",
+    "nextGathering": "Próximo evento: {{date}}",
+    "lastGathering": "Último evento: {{date}}",
+    "newGroup": "Novo grupo",
+    "creatingGroup": "Criando grupo..."
+  },
+  "updates": {
+    "title": "Atualizações",
+    "comingSoon": "Em breve você verá as novidades dos seus grupos por aqui."
+  },
+  "search": {
+    "title": "Buscar",
+    "comingSoon": "Em breve você poderá buscar grupos e eventos por aqui."
+  },
+  "account": {
+    "title": "Você",
+    "comingSoon": "Em breve seu perfil ficará por aqui.",
+    "logout": "Sair da conta",
+    "logoutConfirm": {
+      "title": "Sair",
+      "message": "Tem certeza que deseja sair da sua conta?",
+      "confirm": "Sair",
+      "cancel": "Cancelar"
+    }
   },
   "groupDetail": {
-    "nextPlay": "PRÓXIMO ENCONTRO",
+    "nextPlay": "Próximo encontro",
     "noNextPlay": "Nenhum encontro agendado.",
     "tabs": {
       "history": "Histórico",
       "rules": "Regras"
     },
-    "noHistory": "Nenhum encontro realizado ainda.",
+    "noHistory": "Nenhum evento realizado ainda.",
     "noRules": "Nenhuma regra definida.",
     "newGathering": "Novo evento",
     "editGathering": "Editar evento",
     "newRule": "Nova regra",
     "ruleLabel": "Descreva a regra",
-    "addRule": "Adicionar regra"
+    "addRule": "Adicionar regra",
+    "courtLabel": "Quadra {{court}}"
   },
   "groupSettings": {
     "title": "CONFIGURAÇÕES",
+    "editTitle": "Editar grupo",
     "nameLabel": "Nome do grupo",
+    "publicGroupLabel": "Grupo público",
+    "publicGroupHint": "Quando o grupo é público, qualquer pessoa com o link pode ingressar.",
     "save": "Salvar alterações",
+    "saving": "Salvando alterações...",
     "share": "Compartilhar grupo",
     "shareModal": {
       "title": "Compartilhar grupo",
@@ -32,15 +67,33 @@
     "members": "MEMBROS",
     "noMembers": "Nenhum membro encontrado.",
     "manager": "Administrador",
+    "leaveGroup": "Sair do grupo",
+    "deleteGroup": "Apagar grupo",
+    "leaveConfirm": {
+      "title": "Sair do grupo",
+      "message": "Tem certeza que deseja sair deste grupo?",
+      "confirm": "Sair",
+      "cancel": "Cancelar"
+    },
+    "deleteConfirm": {
+      "title": "Apagar grupo",
+      "message": "Tem certeza que deseja apagar este grupo? Essa ação não pode ser desfeita.",
+      "confirm": "Apagar",
+      "cancel": "Cancelar"
+    },
     "joinRequests": {
       "title": "SOLICITAÇÕES"
     }
   },
   "signin": {
-    "headline": "Joga essa\ncom a gente,",
-    "eventDescription": "{{inviterName}} te convidou para um evento no {{dayName}}.",
+    "brand": "Jogatti",
+    "headline": "Seu jogo",
+    "headlineAccent": "começa aqui.",
+    "subtitle": "Crie grupos, organize eventos e resolva o rateio com a galera — tudo em um só lugar.",
     "continueWithApple": "Continuar com Apple",
-    "continueWithGoogle": "Continuar com Google"
+    "continueWithGoogle": "Continuar com Google",
+    "continueWithFacebook": "Continuar com Facebook",
+    "terms": "Ao continuar, você aceita os Termos de Uso e a Política de Privacidade."
   },
   "eventDetails": {
     "toolbar": {
@@ -53,11 +106,13 @@
       "court": "QUADRA"
     },
     "confirmed": "CONFIRMADOS",
+    "openSpot": "Vaga aberta",
     "waitlist": "LISTA DE ESPERA",
-    "mySlot": "SUA VAGA",
     "myPart": "SUA PARTE",
+    "plusFees": "+ taxas",
     "pay": "Pagar",
     "join": "Entrar",
+    "joinWaitlist": "Entrar na lista de espera",
     "leave": "Sair",
     "leaveConfirm": {
       "title": "Sair do evento",
@@ -78,6 +133,7 @@
     "confirm": "Confirmar e pagar"
   },
   "joinGroup": {
+    "signInToContinue": "Entre para participar deste grupo.",
     "pending": "Sua solicitação está pendente de aprovação do administrador do grupo. Você será avisado assim que ela for respondida.",
     "rejected": "Sua solicitação para entrar neste grupo foi recusada.",
     "backToHome": "Voltar para página inicial",

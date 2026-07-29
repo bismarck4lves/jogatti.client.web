@@ -1,5 +1,5 @@
-import { signInWithPopup } from "firebase/auth";
-import { auth, googleProvider, appleProvider } from "./firebase";
+import { signInWithPopup, signOut } from "firebase/auth";
+import { auth, googleProvider, appleProvider, facebookProvider } from "./firebase";
 import api from "./api";
 
 interface AuthResponse {
@@ -29,4 +29,28 @@ export const signInWithApple = async (): Promise<AuthResponse> => {
   });
 
   return data;
+};
+
+export const signInWithFacebook = async (): Promise<AuthResponse> => {
+  const result = await signInWithPopup(auth, facebookProvider);
+  const firebaseToken = await result.user.getIdToken();
+
+  const { data } = await api.post<AuthResponse>("auth/social/sign-in/", {
+    firebaseToken,
+    provider: "facebook",
+  });
+
+  return data;
+};
+
+export const isAuthenticated = (): boolean => !!localStorage.getItem("token");
+
+export const logout = async (): Promise<void> => {
+  localStorage.removeItem("token");
+  localStorage.removeItem("refreshToken");
+  try {
+    await signOut(auth);
+  } catch (error) {
+    console.error("Firebase sign-out failed:", error);
+  }
 };

@@ -1,16 +1,18 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Avatar, CircularProgress } from "@mui/material";
-import MainContainer from "components/ui/MainContainer";
+import ProtectedContainer from "components/ui/ProtectedContainer";
 import Flex from "components/ui/Flex";
 import Copy from "components/ui/Copy";
 import ButtonPrimary from "components/ui/ButtonPrimary";
+import SocialSignInButtons from "components/Shared/SocialSignInButtons";
 import siteMap from "routes/siteMap";
 import { colors } from "theme";
 import groupService from "services/groupService";
 import joinRequestService from "services/joinRequestService";
+import { isAuthenticated } from "services/authService";
 
 export default function JoinGroup() {
   const { code } = useParams<{ code: string }>();
@@ -18,6 +20,7 @@ export default function JoinGroup() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const hasRequestedRef = useRef(false);
+  const [authed, setAuthed] = useState(isAuthenticated());
 
   const { data: group } = useQuery({
     queryKey: ["GROUP_BY_CODE", code],
@@ -30,7 +33,7 @@ export default function JoinGroup() {
   const { data: myRequest, isFetched: isMyRequestFetched } = useQuery({
     queryKey: ["JOIN_REQUEST_ME", groupId],
     queryFn: () => joinRequestService.me(groupId!),
-    enabled: !!groupId,
+    enabled: !!groupId && authed,
   });
 
   const { mutate: requestToJoin, isPending: isRequesting, isError: createFailed } = useMutation({
@@ -44,10 +47,10 @@ export default function JoinGroup() {
   });
 
   useEffect(() => {
-    if (!isMyRequestFetched || myRequest !== null || hasRequestedRef.current) return;
+    if (!authed || !isMyRequestFetched || myRequest !== null || hasRequestedRef.current) return;
     hasRequestedRef.current = true;
     requestToJoin();
-  }, [isMyRequestFetched, myRequest, requestToJoin]);
+  }, [authed, isMyRequestFetched, myRequest, requestToJoin]);
 
   useEffect(() => {
     if (!groupId) return;
@@ -61,18 +64,38 @@ export default function JoinGroup() {
   const showMessage = myRequest?.status === "pending" || myRequest?.status === "rejected";
   const goHome = () => navigate(siteMap.public.home);
 
-  return (
-    <MainContainer footer={false}>
-      <Flex direction="column" justify="center" align="center" py={10} gap={3} px={2}>
-        <Avatar sx={{ width: 72, height: 72, backgroundColor: colors.accent, fontSize: "28px", fontWeight: 700 }}>
-          {group?.name?.trim().charAt(0).toUpperCase() ?? "?"}
-        </Avatar>
+  const groupHeader = (
+    <Flex direction="column" justify="center" align="center" py={10} gap={3} px={2}>
+      <Avatar
+        src={group?.picture}
+        sx={{ width: 72, height: 72, backgroundColor: colors.accent, fontSize: "28px", fontWeight: 700 }}
+      >
+        {group?.name?.trim().charAt(0).toUpperCase() ?? "?"}
+      </Avatar>
 
-        <Copy text={group?.name}
-          size="xxl"
-          weight={700}
-        />
-      </Flex>
+      <Copy text={group?.name}
+        size="xxl"
+        weight={700}
+      />
+    </Flex>
+  );
+
+  if (!authed) {
+    return (
+      <ProtectedContainer footer={false}>
+        {groupHeader}
+
+        <Flex direction="column" justify="center" align="center" py={10} gap={3} px={2}>
+          <Copy text={t("joinGroup.signInToContinue")} size="normal" color={colors.textSecondary} />
+          <SocialSignInButtons onSignIn={() => setAuthed(true)} />
+        </Flex>
+      </ProtectedContainer>
+    );
+  }
+
+  return (
+    <ProtectedContainer footer={false}>
+      {groupHeader}
 
       <Flex direction="column" justify="center" align="center" py={10} gap={3} px={2}>
         {showMessage
@@ -80,14 +103,12 @@ export default function JoinGroup() {
             <>
               <Copy text={t(`joinGroup.${myRequest!.status}`)} size="normal" color={colors.textSecondary} />
               <Flex direction="column" gap={1.5}>
-                <ButtonPrimary 
+                <ButtonPrimary
                   onClick={goHome}
                 >{t("joinGroup.backToHome")}</ButtonPrimary>
                 {myRequest!.status === "rejected" && (
-                  <ButtonPrimary onClick={() => requestToJoin()}>
-                    {isRequesting
-                      ? <CircularProgress size={20} sx={{ color: colors.textPrimary }} />
-                      : t("joinGroup.requestAgain")}
+                  <ButtonPrimary onClick={() => requestToJoin()} loading={isRequesting}>
+                    {t("joinGroup.requestAgain")}
                   </ButtonPrimary>
                 )}
               </Flex>
@@ -95,6 +116,6 @@ export default function JoinGroup() {
           )
           : <CircularProgress sx={{ color: colors.accent }} />}
       </Flex>
-    </MainContainer>
+    </ProtectedContainer>
   );
 }

@@ -4,6 +4,7 @@ import { TextField, Box } from "@mui/material";
 import Copy from "components/ui/Copy";
 import Flex from "components/ui/Flex";
 import { colors } from "theme";
+import { isPastDateTime } from "utils/date";
 import { fieldSx } from "../fieldStyles";
 import type { FormData } from "./index";
 
@@ -11,7 +12,12 @@ export type DurationUnit = "hours" | "minutes";
 
 export const whenStepSchema = yup.object({
   date: yup.string().required("Informe a data"),
-  time: yup.string().required("Informe a hora"),
+  time: yup
+    .string()
+    .required("Informe a hora")
+    .test("not-past", "A data e hora não podem estar no passado", function (val) {
+      return !isPastDateTime(this.parent.date, val);
+    }),
   duration: yup.number().typeError("Informe um número").min(1).required("Informe a duração"),
   durationUnit: yup.string<DurationUnit>().required(),
 });

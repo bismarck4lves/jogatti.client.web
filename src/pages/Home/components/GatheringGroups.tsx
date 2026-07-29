@@ -1,24 +1,52 @@
 import { useNavigate } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
+import { Avatar, IconButton } from "@mui/material";
 import List from "components/ui/List";
 import ListSkeleton from "components/ui/ListSkeleton";
 import ListItem from "components/Shared/ListItem";
-import { ArrowForwardIcon } from "components/ui/icons";
+import { ArrowForwardIcon, DeleteOutlineIcon, GroupIcon } from "components/ui/icons";
 import groupService from "services/groupService";
 import siteMap from "routes/siteMap";
 import { colors } from "theme";
+import { Group } from "interfaces/group";
+import { formatFriendlyDateTime } from "utils/date";
 
 
 export default function GatheringGroups() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
+  const queryClient = useQueryClient();
 
   const { data: groups = [], isLoading } = useQuery({
     queryKey: ["GATHERING_GROUPS"],
     queryFn: groupService.list,
   });
 
-  const goToGroup = (id: string) =>
-    navigate(siteMap.public.groupDetail.replace(":id", id));
+  const { mutate: deleteGroup } = useMutation({
+    mutationFn: (id: string) => groupService.delete(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["GATHERING_GROUPS"] });
+    },
+  });
+
+  const goToGroup = (group: Group) => {
+    if (group.status_member) {
+      navigate(siteMap.public.groupDetail.replace(":id", group.id));
+    }
+  }
+
+  const getSubtitle = (group: Group) => {
+    if (group.status_member === false) return t("home.leftGroup");
+
+    if (group.status_member && group.closest_gathering_at) {
+      const isFuture = new Date(group.closest_gathering_at).getTime() > Date.now();
+      const date = formatFriendlyDateTime(group.closest_gathering_at);
+      return isFuture ? t("home.nextGathering", { date }) : t("home.lastGathering", { date });
+    }
+
+    return undefined;
+  }
 
   return (
     <List
@@ -26,9 +54,30 @@ export default function GatheringGroups() {
       keyExtractor={(g) => g.id}
       renderItem={(g) => (
         <ListItem
+          variant="divider"
           label={g.name}
-          right={<ArrowForwardIcon sx={{ color: colors.textMuted, fontSize: "18px" }} />}
-          onClick={() => goToGroup(g.id)}
+          subtitle={getSubtitle(g)}
+          disabled={g.status_member === false}
+          left={(
+            <Avatar src={g.picture} sx={{ width: 40, height: 40, backgroundColor: colors.accentBg }}>
+              <GroupIcon sx={{ color: colors.accent }} />
+            </Avatar>
+          )}
+          right={
+            g.status_member === false ? (
+              <IconButton
+                size="small"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  deleteGroup(g.id);
+                }}
+                sx={{ p: 0.5 }}
+              >
+                <DeleteOutlineIcon sx={{ color: colors.error, fontSize: "20px" }} />
+              </IconButton>
+            ) : (<></>)
+          }
+          onClick={() => goToGroup(g)}
         />
       )}
       isLoading={isLoading}

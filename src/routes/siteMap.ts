@@ -3,6 +3,9 @@ export default {
   public: {
     signIn: "/login",
     home: "/home",
+    updates: "/atualizacoes",
+    search: "/buscar",
+    account: "/voce",
     groupDetail: "/grupos/:id",
     groupSettings: "/grupos/:id/configuracoes",
     joinGroup: "/join-group/:code",

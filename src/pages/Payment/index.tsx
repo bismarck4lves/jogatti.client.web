@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import MainContainer from "components/ui/MainContainer";
+import ProtectedContainer from "components/ui/ProtectedContainer";
 import PageToolbar from "components/ui/PageToolbar";
 import Copy from "components/ui/Copy";
 import Flex from "components/ui/Flex";
@@ -39,7 +39,7 @@ export default function Payment() {
   if (!payment) return null;
 
   return (
-    <MainContainer backgroundColor={colors.paymentBgPage}>
+    <ProtectedContainer backgroundColor={colors.paymentBgPage}>
       <PageToolbar title={t("payment.title")} back={() => navigate(-1)} variant="light" />
 
       <AmountCard
@@ -81,6 +81,6 @@ export default function Payment() {
       <Footer backgroundColor={colors.bgPage}>
         <ButtonPrimary onClick={goToSuccess}>{t("payment.confirm")}</ButtonPrimary>
       </Footer>
-    </MainContainer>
+    </ProtectedContainer>
   );
 }

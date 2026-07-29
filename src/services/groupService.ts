@@ -10,8 +10,10 @@ const groupService = {
     api.post<Group>("clients/gathering-groups/", payload).then((res) => res.data),
   retrieve: (id: string): Promise<Group> =>
     api.get<Group>(`clients/gathering-groups/${id}/`).then((res) => res.data),
-  update: (id: string, payload: Partial<Pick<Group, "name" | "is_public_group">>): Promise<Group> =>
+  update: (id: string, payload: Partial<Pick<Group, "name" | "picture" | "is_public_group">>): Promise<Group> =>
     api.patch<Group>(`clients/gathering-groups/${id}/`, payload).then((res) => res.data),
+  delete: (id: string): Promise<void> =>
+    api.delete(`clients/gathering-groups/${id}/`).then(() => undefined),
 };
 
 export default groupService;

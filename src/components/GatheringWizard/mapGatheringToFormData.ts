@@ -19,9 +19,9 @@ export function mapGatheringToFormData(gathering: CoreGathering): Partial<FormDa
     payAfterConfirmation: gathering.pay_after_confirmation,
     paymentMethods: gathering.payment_methods.split(",").filter(Boolean) as PaymentMethod[],
     pricePerHour: Number(gathering.price_per_hour),
-    cancelUntilDate: toDateInputValue(gathering.cancel_until),
-    cancelUntilTime: toTimeInputValue(gathering.cancel_until),
-    payUntilDate: toDateInputValue(gathering.pay_until),
-    payUntilTime: toTimeInputValue(gathering.pay_until),
+    cancelUntilDate: gathering.cancel_until ? toDateInputValue(gathering.cancel_until) : undefined,
+    cancelUntilTime: gathering.cancel_until ? toTimeInputValue(gathering.cancel_until) : undefined,
+    payUntilDate: gathering.pay_until ? toDateInputValue(gathering.pay_until) : undefined,
+    payUntilTime: gathering.pay_until ? toTimeInputValue(gathering.pay_until) : undefined,
   };
 }

@@ -11,7 +11,42 @@
       "Bash(git commit -m ' *)",
       "Bash(git branch *)",
       "Bash(git remote *)",
-      "Bash(git push *)"
+      "Bash(git push *)",
+      "Bash(python3 -c ' *)",
+      "Bash(npx eslint *)",
+      "Bash(npx -y playwright@1.62.0 screenshot --browser chromium --viewport-size=390,844 http://localhost:5173/login signin.png)",
+      "Bash(npx -y playwright@1.62.0 install chromium)",
+      "Bash(npx -y playwright@1.62.0 screenshot --browser chromium --viewport-size=390,844 http://localhost:5173/login signin-copy.png)",
+      "Bash(grep -v \"^--$\")",
+      "Bash(chromium-cli --help)",
+      "Bash(npx -y playwright --version)",
+      "Bash(node -e \"require.resolve\\('playwright'\\)\")",
+      "Bash(npx playwright *)",
+      "Bash(npm init *)",
+      "Bash(npm install *)",
+      "Bash(node check-nav.mjs http://localhost:5174)",
+      "Bash(lsof -ti:5174 -sTCP:LISTEN)",
+      "Bash(xargs -r kill)",
+      "Bash(node check-list.mjs http://localhost:5174)",
+      "Bash(node check-groupdetail.mjs http://localhost:5174)",
+      "Bash(grep -rn \"toLocaleString\\\\|Intl.NumberFormat\\\\|formatCurrency\\\\|R\\\\$\" src --include=\"*.ts\" --include=\"*.tsx\")",
+      "Bash(npx --yes playwright --version)",
+      "Read(//Applications/**)",
+      "Bash(lsof -ti:5173 -sTCP:LISTEN)",
+      "Bash(nohup npm run dev)",
+      "Bash(curl -sf http://localhost:5173)",
+      "Bash(break)",
+      "Bash(node test_payment_step.js)",
+      "Bash(npm root *)",
+      "Bash(find / -maxdepth 6 -iname \"playwright\" -type d)",
+      "Bash(PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install playwright@1.62.0)",
+      "Bash(curl -s http://localhost:5173/__preview/payment-step)",
+      "Bash(node debug.js)",
+      "Bash(echo \"exit: $?\")",
+      "Bash(rm /Users/bismarckalves/jogatti/Jogatti.Client.Web/src/pages/EventDetails/components/MySpot.tsx)"
+    ],
+    "additionalDirectories": [
+      "/Users/bismarckalves/jogatti/Jogatti.Client.Web/src/pages/EventDetails/components"
     ]
   }
 }

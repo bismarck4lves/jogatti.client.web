@@ -3,7 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Box, FormControlLabel, Switch } from "@mui/material";
-import MainContainer from "components/ui/MainContainer";
+import ProtectedContainer from "components/ui/ProtectedContainer";
 import PageToolbar from "components/ui/PageToolbar";
 import Copy from "components/ui/Copy";
 import GatheringWizard from "components/GatheringWizard";
@@ -12,7 +12,7 @@ import { switchSx } from "components/GatheringWizard/fieldStyles";
 import type { FormData } from "components/GatheringWizard/steps";
 import gatheringService, { CoreGathering } from "services/gatheringService";
 import { colors } from "theme";
-import { toDateInputValue, toTimeInputValue } from "utils/date";
+import { combineDateTimeToIso, toDateInputValue, toTimeInputValue } from "utils/date";
 
 // Same weekday and time of day as `original`, on the closest occurrence from `from` onward.
 function getNextOccurrenceOfWeekday(original: Date, from: Date): Date {
@@ -33,19 +33,21 @@ function getPrefillFromLastGathering(lastGathering: CoreGathering): Partial<Form
   const originalScheduledAt = new Date(lastGathering.scheduled_at);
   const nextScheduledAt = getNextOccurrenceOfWeekday(originalScheduledAt, new Date());
 
-  const cancelOffsetMs = new Date(lastGathering.cancel_until).getTime() - originalScheduledAt.getTime();
-  const payOffsetMs = new Date(lastGathering.pay_until).getTime() - originalScheduledAt.getTime();
-  const nextCancelUntil = new Date(nextScheduledAt.getTime() + cancelOffsetMs);
-  const nextPayUntil = new Date(nextScheduledAt.getTime() + payOffsetMs);
+  const nextCancelUntil = lastGathering.cancel_until
+    ? new Date(nextScheduledAt.getTime() + new Date(lastGathering.cancel_until).getTime() - originalScheduledAt.getTime())
+    : undefined;
+  const nextPayUntil = lastGathering.pay_until
+    ? new Date(nextScheduledAt.getTime() + new Date(lastGathering.pay_until).getTime() - originalScheduledAt.getTime())
+    : undefined;
 
   return {
     ...prefill,
     date: toDateInputValue(nextScheduledAt.toISOString()),
     time: toTimeInputValue(nextScheduledAt.toISOString()),
-    cancelUntilDate: toDateInputValue(nextCancelUntil.toISOString()),
-    cancelUntilTime: toTimeInputValue(nextCancelUntil.toISOString()),
-    payUntilDate: toDateInputValue(nextPayUntil.toISOString()),
-    payUntilTime: toTimeInputValue(nextPayUntil.toISOString()),
+    cancelUntilDate: nextCancelUntil ? toDateInputValue(nextCancelUntil.toISOString()) : undefined,
+    cancelUntilTime: nextCancelUntil ? toTimeInputValue(nextCancelUntil.toISOString()) : undefined,
+    payUntilDate: nextPayUntil ? toDateInputValue(nextPayUntil.toISOString()) : undefined,
+    payUntilTime: nextPayUntil ? toTimeInputValue(nextPayUntil.toISOString()) : undefined,
   };
 }
 
@@ -76,8 +78,8 @@ export default function NewGathering() {
         pay_after_confirmation: data.payAfterConfirmation ?? false,
         payment_methods: data.paymentMethods.join(","),
         price_per_hour: data.pricePerHour.toFixed(2),
-        cancel_until: new Date(`${data.cancelUntilDate}T${data.cancelUntilTime}`).toISOString(),
-        pay_until: new Date(`${data.payUntilDate}T${data.payUntilTime}`).toISOString(),
+        cancel_until: combineDateTimeToIso(data.cancelUntilDate, data.cancelUntilTime),
+        pay_until: combineDateTimeToIso(data.payUntilDate, data.payUntilTime),
         gathering_group: Number(groupId),
         is_deleted: false,
       });
@@ -90,7 +92,7 @@ export default function NewGathering() {
   });
 
   return (
-    <MainContainer>
+    <ProtectedContainer>
       <PageToolbar title={t("groupDetail.newGathering")} back={() => navigate(-1)} />
 
       {lastGathering && (
@@ -113,6 +115,6 @@ export default function NewGathering() {
         onSubmit={(data) => mutate(data)}
         isPending={isPending}
       />
-    </MainContainer>
+    </ProtectedContainer>
   );
 }

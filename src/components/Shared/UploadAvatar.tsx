@@ -13,11 +13,11 @@ const OUTPUT_SIZE = 128;
 interface Props {
   value?: string | null;
   onChange: (base64: string) => void;
-  fallbackText?: string;
+  fallback?: React.ReactNode;
   size?: number;
 }
 
-export default function UploadAvatar({ value, onChange, fallbackText, size = 96 }: Props) {
+export default function UploadAvatar({ value, onChange, fallback, size = 96 }: Props) {
   const { t } = useTranslation();
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -68,11 +68,10 @@ export default function UploadAvatar({ value, onChange, fallbackText, size = 96 
         sx={{
           width: size,
           height: size,
-          backgroundColor: colors.avatarConfirmed,
-          fontSize: size * 0.35,
+          backgroundColor: colors.accentBg,
         }}
       >
-        {fallbackText}
+        {fallback}
       </Avatar>
 
       <IconButton

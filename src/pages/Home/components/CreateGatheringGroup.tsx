@@ -1,93 +1,66 @@
-import { useState } from "react";
-import { useForm, Controller } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
-import * as yup from "yup";
-import { Box, Button, CircularProgress } from "@mui/material";
+import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { IconButton } from "@mui/material";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import BottomSheet from "components/ui/BottomSheet";
-import ButtonPrimary from "components/ui/ButtonPrimary";
-import TextField from "components/Shared/TextField";
-import UploadAvatar from "components/Shared/UploadAvatar";
+import GroupForm, { GroupFormHandle, GroupFormValues } from "components/Shared/GroupForm";
+import { useGlobalLoading } from "components/Shared/GlobalLoading";
+import { AddIcon } from "components/ui/icons";
 import groupService from "services/groupService";
 import { colors } from "theme";
 
-const schema = yup.object({
-  name: yup.string().required("Informe o nome do grupo"),
-  picture: yup.string().optional(),
-});
-
-type FormData = yup.InferType<typeof schema>;
-
 export default function CreateGatheringGroup() {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const queryClient = useQueryClient();
-
-  const {
-    control,
-    handleSubmit,
-    watch,
-    reset,
-  } = useForm<FormData>({ resolver: yupResolver(schema) });
-
-  const name = watch("name");
+  const { startGlobalLoading, closeGlobalLoading } = useGlobalLoading();
+  const formRef = useRef<GroupFormHandle>(null);
 
   const { mutate, isPending } = useMutation({
-    mutationFn: groupService.create,
+    mutationFn: (data: GroupFormValues) => groupService.create({ name: data.name!, picture: data.picture }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["GATHERING_GROUPS"] });
       onClose();
     },
   });
 
+  useEffect(() => {
+    if (isPending) {
+      startGlobalLoading({ helperText: t("home.creatingGroup"), maxLoading: 8000 });
+    } else {
+      closeGlobalLoading();
+    }
+  }, [isPending, startGlobalLoading, closeGlobalLoading, t]);
+
   const onClose = () => {
     setOpen(false);
-    reset();
+    formRef.current?.reset();
   };
-
-  const onSubmit = (data: FormData) => mutate({ name: data.name!, picture: data.picture });
 
   return (
     <>
-      <Button onClick={() => setOpen(true)}>Novo grupo</Button>
+      <IconButton
+        onClick={() => setOpen(true)}
+        size="small"
+        sx={{
+          backgroundColor: colors.accent,
+          borderRadius: "100%",
+          width: 36,
+          height: 36,
+          "&:hover": { backgroundColor: colors.accent, opacity: 0.9 },
+        }}
+      >
+        <AddIcon sx={{ color: colors.textPrimary, fontSize: "20px" }} />
+      </IconButton>
 
       <BottomSheet
         open={open}
-        title="Novo grupo"
+        title={t("home.newGroup")}
         onClose={onClose}
-        footer={
-          <ButtonPrimary type="submit" form="create-gathering-group-form">
-            {isPending ? <CircularProgress size={20} sx={{ color: colors.textPrimary }} /> : "Criar grupo"}
-          </ButtonPrimary>
-        }
+        variant="formProgress"
+        onConfirm={() => formRef.current?.submit()}
       >
-        <Box
-          component="form"
-          id="create-gathering-group-form"
-          onSubmit={handleSubmit(onSubmit)}
-          sx={{ pb: 2 }}
-        >
-          <Box sx={{ display: "flex", justifyContent: "center", mb: 3 }}>
-            <Controller
-              name="picture"
-              control={control}
-              render={({ field }) => (
-                <UploadAvatar
-                  value={field.value}
-                  onChange={field.onChange}
-                  fallbackText={name?.trim().charAt(0).toUpperCase()}
-                  size={96}
-                />
-              )}
-            />
-          </Box>
-
-          <TextField
-            name="name"
-            label="Nome do grupo"
-            fullWidth
-            control={control}
-          />
-        </Box>
+        <GroupForm ref={formRef} onSubmit={mutate} />
       </BottomSheet>
     </>
   );

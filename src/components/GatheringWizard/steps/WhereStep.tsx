@@ -6,7 +6,7 @@ import type { FormData } from "./index";
 
 export const whereStepSchema = yup.object({
   location: yup.string().required("Informe o local"),
-  court: yup.string().required("Informe a quadra"),
+  court: yup.string(),
 });
 
 export const whereStepFields = ["location", "court"] as const;

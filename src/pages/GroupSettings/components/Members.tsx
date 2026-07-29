@@ -5,9 +5,10 @@ import { Avatar, Box } from "@mui/material";
 import Copy from "components/ui/Copy";
 import Flex from "components/ui/Flex";
 import List from "components/ui/List";
+import { PersonOutlineIcon } from "components/ui/icons";
 import { colors } from "theme";
 import groupMemberService from "services/groupMemberService";
-import { getInitials, getUserDisplayName } from "utils/displayText";
+import { getUserDisplayName } from "utils/displayText";
 
 export default function Members() {
   const { id } = useParams<{ id: string }>();
@@ -43,8 +44,11 @@ export default function Members() {
             }}
           >
             <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
-              <Avatar sx={{ width: 36, height: 36, backgroundColor: colors.avatarConfirmed, fontSize: "14px" }}>
-                {getInitials(member.member.first_name, member.member.last_name)}
+              <Avatar
+                src={member.userprofile?.picture_url ?? undefined}
+                sx={{ width: 36, height: 36, backgroundColor: colors.avatarConfirmed }}
+              >
+                <PersonOutlineIcon fontSize="small" />
               </Avatar>
               <Copy text={getUserDisplayName(member.member)} color={colors.textPrimary} size="normal" />
             </Box>

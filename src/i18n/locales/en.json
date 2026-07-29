@@ -1,7 +1,37 @@
 {
+  "bottomNav": {
+    "updates": "Updates",
+    "groups": "Groups",
+    "search": "Search",
+    "you": "You"
+  },
   "home": {
-    "title": "MY GROUPS",
-    "myGroups": "GROUPS"
+    "title": "My Groups",
+    "myGroups": "GROUPS",
+    "leftGroup": "You left the group",
+    "nextGathering": "Next event: {{date}}",
+    "lastGathering": "Last event: {{date}}",
+    "newGroup": "New group",
+    "creatingGroup": "Creating group..."
+  },
+  "updates": {
+    "title": "Updates",
+    "comingSoon": "Updates from your groups will show up here soon."
+  },
+  "search": {
+    "title": "Search",
+    "comingSoon": "You'll be able to search groups and events here soon."
+  },
+  "account": {
+    "title": "You",
+    "comingSoon": "Your profile will live here soon.",
+    "logout": "Log out",
+    "logoutConfirm": {
+      "title": "Log out",
+      "message": "Are you sure you want to log out?",
+      "confirm": "Log out",
+      "cancel": "Cancel"
+    }
   },
   "groupDetail": {
     "nextPlay": "NEXT GATHERING",
@@ -20,8 +50,12 @@
   },
   "groupSettings": {
     "title": "SETTINGS",
+    "editTitle": "Edit group",
     "nameLabel": "Group name",
+    "publicGroupLabel": "Public group",
+    "publicGroupHint": "When the group is public, anyone with the link can join.",
     "save": "Save changes",
+    "saving": "Saving changes...",
     "share": "Share group",
     "shareModal": {
       "title": "Share group",
@@ -32,15 +66,33 @@
     "members": "MEMBERS",
     "noMembers": "No members found.",
     "manager": "Manager",
+    "leaveGroup": "Leave group",
+    "deleteGroup": "Delete group",
+    "leaveConfirm": {
+      "title": "Leave group",
+      "message": "Are you sure you want to leave this group?",
+      "confirm": "Leave",
+      "cancel": "Cancel"
+    },
+    "deleteConfirm": {
+      "title": "Delete group",
+      "message": "Are you sure you want to delete this group? This action cannot be undone.",
+      "confirm": "Delete",
+      "cancel": "Cancel"
+    },
     "joinRequests": {
       "title": "REQUESTS"
     }
   },
   "signin": {
-    "headline": "Play this one\nwith us,",
-    "eventDescription": "{{inviterName}} invited you to an event on {{dayName}}.",
+    "brand": "Jogatti",
+    "headline": "Your game",
+    "headlineAccent": "starts here.",
+    "subtitle": "Create groups, organize games, and split the bill with your crew — all in one place.",
     "continueWithApple": "Continue with Apple",
-    "continueWithGoogle": "Continue with Google"
+    "continueWithGoogle": "Continue with Google",
+    "continueWithFacebook": "Continue with Facebook",
+    "terms": "By continuing, you agree to our Terms of Service and Privacy Policy."
   },
   "eventDetails": {
     "toolbar": {
@@ -53,11 +105,13 @@
       "court": "COURT"
     },
     "confirmed": "CONFIRMED",
+    "openSpot": "Open spot",
     "waitlist": "WAITLIST",
-    "mySlot": "MY SLOT",
     "myPart": "MY PART",
+    "plusFees": "+ fees",
     "pay": "Pay",
     "join": "Join",
+    "joinWaitlist": "Join waitlist",
     "leave": "Leave",
     "leaveConfirm": {
       "title": "Leave event",
@@ -78,6 +132,7 @@
     "confirm": "Confirm and pay"
   },
   "joinGroup": {
+    "signInToContinue": "Sign in to join this group.",
     "pending": "Your request is pending approval from the group admin. You'll be notified as soon as it's answered.",
     "rejected": "Your request to join this group was declined.",
     "backToHome": "Back to home",

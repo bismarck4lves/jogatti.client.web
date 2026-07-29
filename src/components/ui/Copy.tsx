@@ -1,4 +1,5 @@
 import { Typography } from "@mui/material";
+import { CSSProperties } from "@mui/material/styles/createMixins";
 import { fontSizes, FontSize } from "theme";
 
 interface Props {
@@ -8,11 +9,21 @@ interface Props {
   italic?: boolean;
   weight?: number;
   font?: string;
+  style?: CSSProperties
 }
 
-export default function Copy({ text, color, size = "normal", italic = false, weight, font }: Props) {
+export default function Copy({
+  text,
+  color,
+  size = "normal",
+  italic = false,
+  weight,
+  font,
+  style
+}: Props) {
   return (
     <Typography
+      style={style}
       sx={{
         color,
         fontSize: fontSizes[size],

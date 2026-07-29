@@ -53,7 +53,6 @@ export default function GathearHero({ gathering, onClick }: Props) {
             color={colors.textPrimary}
             size="xxl"
             weight={700}
-            font="Georgia, serif"
           />
 
           <Flex direction="column" gap={0.3}>

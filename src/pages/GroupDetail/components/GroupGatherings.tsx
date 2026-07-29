@@ -9,6 +9,7 @@ import ListItem from "components/Shared/ListItem";
 import gatheringService from "services/gatheringService";
 import { colors } from "theme";
 import siteMap from "routes/siteMap";
+import { Box } from "@mui/material";
 
 function formatGatheringDate(scheduledAt: string) {
   const date = new Date(scheduledAt);
@@ -41,17 +42,28 @@ export default function GroupGatherings() {
       keyExtractor={(gathering) => String(gathering.id)}
       isLoading={isLoading}
       loadingCase={<ListSkeleton amount={3} itemHeight={64} itemWidth="100%" />}
-      emptyCase={<Copy text={t("groupDetail.noHistory")} color={colors.textSecondary} size="normal" />}
+      emptyCase={<>
+        <Box sx={{
+          p: 3,
+          textAlign: "center",
+        }}>
+
+          <Copy text={t("groupDetail.noHistory")} color={colors.textSecondary} size="normal" />
+        </Box>
+      </>
+      }
       renderItem={(gathering) => (
         <ListItem
-          onClick={()=> {
+          onClick={() => {
             navigate(`${siteMap.public.eventDetails.replace(":id", String(gathering.id))}?groupId=${id}`)
           }}
           label={formatGatheringDate(gathering.scheduled_at)}
           right={
             <Flex direction="column" align="flex-end" gap={0.3}>
               <Copy text={gathering.location} color={colors.textPrimary} size="xs" weight={500} />
-              <Copy text={gathering.court} color={colors.textMuted} size="xxs" />
+              {gathering.court && (
+                <Copy text={t("groupDetail.courtLabel", { court: gathering.court })} color={colors.textMuted} size="xxs" />
+              )}
             </Flex>
           }
         />

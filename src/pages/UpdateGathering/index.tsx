@@ -1,12 +1,13 @@
 import { useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import MainContainer from "components/ui/MainContainer";
+import ProtectedContainer from "components/ui/ProtectedContainer";
 import PageToolbar from "components/ui/PageToolbar";
 import GatheringWizard from "components/GatheringWizard";
 import { mapGatheringToFormData } from "components/GatheringWizard/mapGatheringToFormData";
 import type { FormData } from "components/GatheringWizard/steps";
 import gatheringService from "services/gatheringService";
+import { combineDateTimeToIso } from "utils/date";
 
 export default function UpdateGathering() {
   const { id: groupId, gatheringId } = useParams<{ id: string; gatheringId: string }>();
@@ -40,8 +41,8 @@ export default function UpdateGathering() {
         pay_after_confirmation: data.payAfterConfirmation ?? false,
         payment_methods: data.paymentMethods.join(","),
         price_per_hour: data.pricePerHour.toFixed(2),
-        cancel_until: parseDateToForm(data.cancelUntilDate, data.cancelUntilTime),
-        pay_until: parseDateToForm(data.payUntilDate, data.payUntilTime),
+        cancel_until: combineDateTimeToIso(data.cancelUntilDate, data.cancelUntilTime),
+        pay_until: combineDateTimeToIso(data.payUntilDate, data.payUntilTime),
         is_deleted: false,
       });
     },
@@ -54,7 +55,7 @@ export default function UpdateGathering() {
   });
 
   return (
-    <MainContainer>
+    <ProtectedContainer>
       <PageToolbar title={t("groupDetail.editGathering")} back={() => navigate(-1)} />
 
       <GatheringWizard
@@ -65,6 +66,6 @@ export default function UpdateGathering() {
         editable={!isPastGathering}
         warningMessage={isPastGathering ? "Não é possível editar eventos já realizados" : undefined}
       />
-    </MainContainer>
+    </ProtectedContainer>
   );
 }

@@ -1,15 +1,17 @@
-import { Box } from "@mui/material";
+import { Box, CircularProgress } from "@mui/material";
 import Copy from "./Copy";
 import { colors } from "theme";
 
 interface Props {
-  children: React.ReactNode;
+  children?: React.ReactNode;
+  contetValue?: string;
   onClick?: () => void;
   type?: "button" | "submit";
   form?: string;
+  loading?: boolean;
 }
 
-export default function ButtonPrimary({ children, onClick, type = "button", form }: Props) {
+export default function ButtonPrimary({ children, contetValue, onClick, type = "button", form, loading = false }: Props) {
   return (
     <Box
       component="button"
@@ -28,7 +30,9 @@ export default function ButtonPrimary({ children, onClick, type = "button", form
         transition: "opacity 0.1s",
       }}
     >
-      <Copy text={children} color={colors.textPrimary} size="lg" weight={600} />
+      {loading
+        ? <CircularProgress size={20} sx={{ color: colors.textPrimary }} />
+        : <Copy text={contetValue || children} color={colors.textPrimary} size="lg" weight={600} />}
     </Box>
   );
 }

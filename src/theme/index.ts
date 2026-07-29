@@ -24,6 +24,8 @@ export const colors = {
   accent: "#C9943A",
   accentBg: "#2E2210",
 
+  error: "#E5484D",
+
   statusPago: "#6FCF97",
   statusPagoBg: "#1A3328",
   statusPendente: "#C9943A",

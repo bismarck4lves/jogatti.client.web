@@ -125,10 +125,8 @@ export default function GroupRules() {
         title={t("groupDetail.newRule")}
         onClose={() => { setSheetOpen(false); reset(); }}
         footer={
-          <ButtonPrimary type="submit" form="new-rule-form">
-            {isPending
-              ? <CircularProgress size={20} sx={{ color: colors.textPrimary }} />
-              : t("groupDetail.addRule")}
+          <ButtonPrimary type="submit" form="new-rule-form" loading={isPending}>
+            {t("groupDetail.addRule")}
           </ButtonPrimary>
         }
       >

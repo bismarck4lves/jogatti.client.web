@@ -8,12 +8,16 @@ import { fieldSx, switchSx } from "../fieldStyles";
 import type { FormData } from "./index";
 
 export const slotsStepSchema = yup.object({
-  maxPlayers: yup.number().typeError("Informe um número").min(2).required("Informe o máximo de vagas"),
+  maxPlayers: yup
+    .number()
+    .transform((value, original) => (original === "" ? undefined : value))
+    .typeError("Informe um número")
+    .min(2),
   minPlayers: yup
     .number()
+    .transform((value, original) => (original === "" ? undefined : value))
     .typeError("Informe um número")
     .min(2)
-    .required("Informe o mínimo de vagas")
     .test("min-max", "Mínimo não pode ser maior que o máximo", function (val) {
       return !val || val <= (this.parent.maxPlayers ?? Infinity);
     }),

@@ -2,7 +2,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Box } from "@mui/material";
-import MainContainer from "components/ui/MainContainer";
+import ProtectedContainer from "components/ui/ProtectedContainer";
 import Copy from "components/ui/Copy";
 import Flex from "components/ui/Flex";
 import Footer from "components/ui/Footer";
@@ -29,7 +29,7 @@ export default function PaymentSuccess() {
   const goToEvent = () => navigate(siteMap.public.eventDetails.replace(":id", id!));
 
   return (
-    <MainContainer backgroundColor={colors.paymentBgPage}>
+    <ProtectedContainer backgroundColor={colors.paymentBgPage}>
       <Flex direction="column" align="center" mb={4} mt={4} gap={2}>
         <CheckCircleIcon sx={{ fontSize: 64, color: "#5A9E6F" }} />
 
@@ -69,6 +69,6 @@ export default function PaymentSuccess() {
       <Footer backgroundColor={colors.bgPage}>
         <ButtonPrimary onClick={goToEvent}>{t("paymentSuccess.backToEvent")}</ButtonPrimary>
       </Footer>
-    </MainContainer>
+    </ProtectedContainer>
   );
 }
