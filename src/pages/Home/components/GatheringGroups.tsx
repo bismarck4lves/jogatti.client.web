@@ -5,7 +5,7 @@ import { Avatar, IconButton } from "@mui/material";
 import List from "components/ui/List";
 import ListSkeleton from "components/ui/ListSkeleton";
 import ListItem from "components/Shared/ListItem";
-import { ArrowForwardIcon, DeleteOutlineIcon, GroupIcon } from "components/ui/icons";
+import { DeleteOutlineIcon, GroupIcon } from "components/ui/icons";
 import groupService from "services/groupService";
 import siteMap from "routes/siteMap";
 import { colors } from "theme";
