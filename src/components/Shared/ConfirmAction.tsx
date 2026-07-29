@@ -4,7 +4,6 @@ import BottomSheet from "components/ui/BottomSheet";
 import ButtonPrimary from "components/ui/ButtonPrimary";
 import Copy from "components/ui/Copy";
 import { colors } from "theme";
-import Flex from "components/ui/Flex";
 
 interface ConfirmOptions {
   title: string;
