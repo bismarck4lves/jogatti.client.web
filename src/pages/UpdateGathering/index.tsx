@@ -6,7 +6,8 @@ import PageToolbar from "components/ui/PageToolbar";
 import GatheringWizard from "components/GatheringWizard";
 import { mapGatheringToFormData } from "components/GatheringWizard/mapGatheringToFormData";
 import type { FormData } from "components/GatheringWizard/steps";
-import gatheringService from "services/gatheringService";
+import gatheringService, { GatheringLocation } from "services/gatheringService";
+import gatheringKeys from "queryKeys/gatheringKeys";
 import { combineDateTimeToIso } from "utils/date";
 
 export default function UpdateGathering() {
@@ -16,7 +17,7 @@ export default function UpdateGathering() {
   const queryClient = useQueryClient();
 
   const { data: gathering } = useQuery({
-    queryKey: ["GATHERING_DETAIL", groupId, gatheringId],
+    queryKey: gatheringKeys.detail(groupId!, gatheringId!),
     queryFn: () => gatheringService.retrieve(groupId!, gatheringId!),
     enabled: !!groupId && !!gatheringId,
   });
@@ -33,7 +34,7 @@ export default function UpdateGathering() {
       return gatheringService.update(groupId!, gatheringId!, {
         scheduled_at: parseDateToForm(data.date, data.time),
         duration_minutes: durationMinutes,
-        location: data.location,
+        location: data.location as GatheringLocation,
         court: data.court,
         max_players: data.maxPlayers,
         min_players: data.minPlayers,
@@ -47,8 +48,7 @@ export default function UpdateGathering() {
       });
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["group", groupId, "gatherings"] });
-      queryClient.invalidateQueries({ queryKey: ["GATHERING_DETAIL", groupId, gatheringId] });
+      queryClient.invalidateQueries({ queryKey: gatheringKeys.all(groupId!) });
       navigate(-1);
     },
     onError: (error) => console.error("Failed to update gathering:", error),

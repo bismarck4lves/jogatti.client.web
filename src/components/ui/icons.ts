@@ -18,3 +18,5 @@ export { default as GroupIcon } from "@mui/icons-material/Groups";
 export { default as SearchIcon } from "@mui/icons-material/Search";
 export { default as PersonOutlineIcon } from "@mui/icons-material/PersonOutline";
 export { default as EditIcon } from "@mui/icons-material/Edit";
+export { default as MapIcon } from "@mui/icons-material/Map";
+export { default as PlaceIcon } from '@mui/icons-material/Place';

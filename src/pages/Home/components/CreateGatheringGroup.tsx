@@ -8,6 +8,7 @@ import { useGlobalLoading } from "components/Shared/GlobalLoading";
 import { AddIcon } from "components/ui/icons";
 import groupService from "services/groupService";
 import { colors } from "theme";
+import groupKeys from "queryKeys/groupKeys";
 
 export default function CreateGatheringGroup() {
   const { t } = useTranslation();
@@ -19,7 +20,7 @@ export default function CreateGatheringGroup() {
   const { mutate, isPending } = useMutation({
     mutationFn: (data: GroupFormValues) => groupService.create({ name: data.name!, picture: data.picture }),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["GATHERING_GROUPS"] });
+      queryClient.invalidateQueries({ queryKey: groupKeys.lists() });
       onClose();
     },
   });

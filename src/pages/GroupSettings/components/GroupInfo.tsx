@@ -9,6 +9,7 @@ import { useGlobalLoading } from "components/Shared/GlobalLoading";
 import { EditIcon, GroupIcon } from "components/ui/icons";
 import { Group } from "interfaces/group";
 import groupService from "services/groupService";
+import groupKeys from "queryKeys/groupKeys";
 import { colors } from "theme";
 
 interface Props {
@@ -26,7 +27,7 @@ export default function GroupInfo({ group }: Props) {
     mutationFn: (data: GroupFormValues) =>
       groupService.update(group.id, { name: data.name!, picture: data.picture, is_public_group: data.is_public_group }),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["GROUP_DETAILS"] });
+      queryClient.invalidateQueries({ queryKey: groupKeys.detail(group.id) });
       setOpen(false);
     },
   });

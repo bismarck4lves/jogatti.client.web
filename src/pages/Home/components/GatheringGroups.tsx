@@ -11,6 +11,7 @@ import siteMap from "routes/siteMap";
 import { colors } from "theme";
 import { Group } from "interfaces/group";
 import { formatFriendlyDateTime } from "utils/date";
+import groupKeys from "queryKeys/groupKeys";
 
 
 export default function GatheringGroups() {
@@ -19,14 +20,14 @@ export default function GatheringGroups() {
   const queryClient = useQueryClient();
 
   const { data: groups = [], isLoading } = useQuery({
-    queryKey: ["GATHERING_GROUPS"],
+    queryKey: groupKeys.lists(),
     queryFn: groupService.list,
   });
 
   const { mutate: deleteGroup } = useMutation({
     mutationFn: (id: string) => groupService.delete(id),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["GATHERING_GROUPS"] });
+      queryClient.invalidateQueries({ queryKey: groupKeys.lists() });
     },
   });
 

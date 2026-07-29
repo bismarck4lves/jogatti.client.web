@@ -43,7 +43,10 @@
       "Bash(curl -s http://localhost:5173/__preview/payment-step)",
       "Bash(node debug.js)",
       "Bash(echo \"exit: $?\")",
-      "Bash(rm /Users/bismarckalves/jogatti/Jogatti.Client.Web/src/pages/EventDetails/components/MySpot.tsx)"
+      "Bash(rm /Users/bismarckalves/jogatti/Jogatti.Client.Web/src/pages/EventDetails/components/MySpot.tsx)",
+      "Bash(node -e ' *)",
+      "Bash(find / -path \"*/simple-markdown/*.d.ts\")",
+      "Bash(node -e \"console.log\\(require\\('yup/package.json'\\).version\\)\")"
     ],
     "additionalDirectories": [
       "/Users/bismarckalves/jogatti/Jogatti.Client.Web/src/pages/EventDetails/components"

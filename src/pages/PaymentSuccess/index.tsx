@@ -11,22 +11,24 @@ import { CheckCircleIcon } from "components/ui/icons";
 import { colors } from "theme";
 import siteMap from "routes/siteMap";
 import paymentService from "services/paymentService";
+import paymentKeys from "queryKeys/paymentKeys";
 import ReceiptRow from "./components/ReceiptRow";
 
 export default function PaymentSuccess() {
-  const { id } = useParams<{ id: string }>();
+  const { id, groupId } = useParams<{ id: string; groupId: string }>();
   const { t } = useTranslation();
   const navigate = useNavigate();
 
   const { data: receipt } = useQuery({
-    queryKey: ["payment-receipt", id],
+    queryKey: paymentKeys.receipt(id!),
     queryFn: () => paymentService.confirm(id!),
     enabled: !!id,
   });
 
   if (!receipt) return null;
 
-  const goToEvent = () => navigate(siteMap.public.eventDetails.replace(":id", id!));
+  const goToEvent = () =>
+    navigate(siteMap.public.eventDetails.replace(":groupId", groupId!).replace(":id", id!));
 
   return (
     <ProtectedContainer backgroundColor={colors.paymentBgPage}>

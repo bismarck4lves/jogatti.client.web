@@ -7,7 +7,7 @@
   },
   "home": {
     "title": "Meus Grupos",
-    "myGroups": "GRUPOS",
+    "myGroups": "Grupos",
     "leftGroup": "Você saiu do grupo",
     "nextGathering": "Próximo evento: {{date}}",
     "lastGathering": "Último evento: {{date}}",
@@ -27,7 +27,7 @@
     "comingSoon": "Em breve seu perfil ficará por aqui.",
     "logout": "Sair da conta",
     "logoutConfirm": {
-      "title": "Sair",
+      "title": "Sair da conta",
       "message": "Tem certeza que deseja sair da sua conta?",
       "confirm": "Sair",
       "cancel": "Cancelar"
@@ -38,7 +38,7 @@
     "noNextPlay": "Nenhum encontro agendado.",
     "tabs": {
       "history": "Histórico",
-      "rules": "Regras"
+      "rules": "Regras do grupo"
     },
     "noHistory": "Nenhum evento realizado ainda.",
     "noRules": "Nenhuma regra definida.",
@@ -50,7 +50,7 @@
     "courtLabel": "Quadra {{court}}"
   },
   "groupSettings": {
-    "title": "CONFIGURAÇÕES",
+    "title": "Configurações",
     "editTitle": "Editar grupo",
     "nameLabel": "Nome do grupo",
     "publicGroupLabel": "Grupo público",
@@ -64,7 +64,7 @@
       "privateHint": "Somente pessoas convidadas podem entrar com este link.",
       "publicHint": "Qualquer pessoa com este link pode entrar no grupo."
     },
-    "members": "MEMBROS",
+    "members": "Membros",
     "noMembers": "Nenhum membro encontrado.",
     "manager": "Administrador",
     "leaveGroup": "Sair do grupo",
@@ -82,7 +82,7 @@
       "cancel": "Cancelar"
     },
     "joinRequests": {
-      "title": "SOLICITAÇÕES"
+      "title": "Solicitações"
     }
   },
   "signin": {
@@ -97,18 +97,21 @@
   },
   "eventDetails": {
     "toolbar": {
-      "label": "EVENTO • #{{id}}"
+      "label": "Evento • #{{id}}"
     },
     "badge": "{{eventType}} - {{maxPlayers}} vagas",
     "date": "{{date}} • {{time}} • {{duration}}",
     "cards": {
-      "location": "LOCAL",
-      "court": "QUADRA"
+      "location": "Local",
+      "court": "Quadra"
     },
-    "confirmed": "CONFIRMADOS",
+    "locationSheet": {
+      "openMap": "Ver no mapa"
+    },
+    "confirmed": "Confirmados",
     "openSpot": "Vaga aberta",
-    "waitlist": "LISTA DE ESPERA",
-    "myPart": "SUA PARTE",
+    "waitlist": "Lista de espera",
+    "myPart": "Sua parte",
     "plusFees": "+ taxas",
     "pay": "Pagar",
     "join": "Entrar",
@@ -121,14 +124,14 @@
       "cancel": "Cancelar"
     },
     "status": {
-      "PAGO": "PAGO",
-      "PENDENTE": "PENDENTE"
+      "PAGO": "Pago",
+      "PENDENTE": "Pendente"
     }
   },
   "payment": {
-    "title": "PAGAMENTO",
-    "youPay": "VOCÊ PAGA",
-    "savedCards": "SEUS CARTÕES",
+    "title": "Pagamento",
+    "youPay": "Você paga",
+    "savedCards": "Seus cartões",
     "addCard": "+ Adicionar outro cartão",
     "confirm": "Confirmar e pagar"
   },
@@ -146,12 +149,12 @@
     "subtitle2": "Você já está dentro do jogo.",
     "backToEvent": "Voltar ao evento",
     "receipt": {
-      "event": "EVENTO",
-      "when": "QUANDO",
-      "location": "LOCAL",
-      "method": "MÉTODO",
-      "transaction": "TRANSAÇÃO",
-      "total": "TOTAL PAGO"
+      "event": "Evento",
+      "when": "Quando",
+      "location": "Local",
+      "method": "Método",
+      "transaction": "Transação",
+      "total": "Total pago"
     }
   },
   "uploadAvatar": {

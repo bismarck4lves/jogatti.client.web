@@ -10,7 +10,8 @@ import GatheringWizard from "components/GatheringWizard";
 import { mapGatheringToFormData } from "components/GatheringWizard/mapGatheringToFormData";
 import { switchSx } from "components/GatheringWizard/fieldStyles";
 import type { FormData } from "components/GatheringWizard/steps";
-import gatheringService, { CoreGathering } from "services/gatheringService";
+import gatheringService, { CoreGathering, GatheringLocation } from "services/gatheringService";
+import gatheringKeys from "queryKeys/gatheringKeys";
 import { colors } from "theme";
 import { combineDateTimeToIso, toDateInputValue, toTimeInputValue } from "utils/date";
 
@@ -59,7 +60,7 @@ export default function NewGathering() {
   const [reuseLastGathering, setReuseLastGathering] = useState(false);
 
   const { data: lastGathering } = useQuery({
-    queryKey: ["LAST_GATHERING", groupId],
+    queryKey: gatheringKeys.last(groupId!),
     queryFn: () => gatheringService.last(groupId!),
     enabled: !!groupId,
   });
@@ -70,7 +71,7 @@ export default function NewGathering() {
       return gatheringService.create(groupId!, {
         scheduled_at: new Date(`${data.date}T${data.time}`).toISOString(),
         duration_minutes: durationMinutes,
-        location: data.location,
+        location: data.location as GatheringLocation,
         court: data.court,
         max_players: data.maxPlayers,
         min_players: data.minPlayers,
@@ -85,7 +86,7 @@ export default function NewGathering() {
       });
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["group", groupId, "gatherings"] });
+      queryClient.invalidateQueries({ queryKey: gatheringKeys.all(groupId!) });
       navigate(-1);
     },
     onError: (error) => console.error("Failed to create gathering:", error),

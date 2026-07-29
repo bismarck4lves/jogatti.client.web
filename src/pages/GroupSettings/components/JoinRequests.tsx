@@ -8,6 +8,8 @@ import List from "components/ui/List";
 import { CheckIcon, CloseIcon } from "components/ui/icons";
 import { colors } from "theme";
 import joinRequestService from "services/joinRequestService";
+import joinRequestKeys from "queryKeys/joinRequestKeys";
+import groupMemberKeys from "queryKeys/groupMemberKeys";
 import { getInitials, getUserDisplayName } from "utils/displayText";
 
 export default function JoinRequests() {
@@ -16,7 +18,7 @@ export default function JoinRequests() {
   const queryClient = useQueryClient();
 
   const { data: requests = [] } = useQuery({
-    queryKey: ["JOIN_REQUESTS", id],
+    queryKey: joinRequestKeys.all(id!),
     queryFn: () => joinRequestService.list(id!),
     enabled: !!id,
   });
@@ -25,8 +27,8 @@ export default function JoinRequests() {
     mutationFn: ({ requestId, approved }: { requestId: number; approved: boolean }) =>
       joinRequestService.decide(id!, requestId, { approved }),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["JOIN_REQUESTS", id] });
-      queryClient.invalidateQueries({ queryKey: ["GROUP_MEMBERS", id] });
+      queryClient.invalidateQueries({ queryKey: joinRequestKeys.all(id!) });
+      queryClient.invalidateQueries({ queryKey: groupMemberKeys.all(id!) });
     },
   });
 

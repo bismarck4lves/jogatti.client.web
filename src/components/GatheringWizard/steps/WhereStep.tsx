@@ -5,7 +5,13 @@ import { fieldSx } from "../fieldStyles";
 import type { FormData } from "./index";
 
 export const whereStepSchema = yup.object({
-  location: yup.string().required("Informe o local"),
+  location: yup
+    .object({
+      name: yup.string().required("Informe o nome do local"),
+      address: yup.string(),
+      map_url: yup.string(),
+    })
+    .required(),
   court: yup.string(),
 });
 
@@ -20,11 +26,27 @@ export default function WhereStep() {
   return (
     <>
       <TextField
-        label="Local"
+        label="Nome do local"
         fullWidth
-        {...register("location")}
-        error={!!errors.location}
-        helperText={errors.location?.message}
+        {...register("location.name")}
+        error={!!errors.location?.name}
+        helperText={errors.location?.name?.message}
+        sx={fieldSx}
+      />
+      <TextField
+        label="Endereço (opcional)"
+        fullWidth
+        {...register("location.address")}
+        error={!!errors.location?.address}
+        helperText={errors.location?.address?.message}
+        sx={fieldSx}
+      />
+      <TextField
+        label="Link do mapa (opcional)"
+        fullWidth
+        {...register("location.map_url")}
+        error={!!errors.location?.map_url}
+        helperText={errors.location?.map_url?.message}
         sx={fieldSx}
       />
       <TextField

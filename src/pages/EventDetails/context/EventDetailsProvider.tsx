@@ -1,35 +1,35 @@
 import { ReactNode, useCallback, useMemo } from "react";
-import { useParams, useSearchParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import gatheringService from "services/gatheringService";
+import gatheringKeys from "queryKeys/gatheringKeys";
 import { useConfirmAction } from "components/Shared/ConfirmAction";
 import { EventDetailsContext } from "./EventDetailsContext";
 
 export function EventDetailsProvider({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
-  const { id } = useParams<{ id: string }>();
-  const [searchParams] = useSearchParams();
-  const groupId = searchParams.get("groupId");
+  const { id, groupId } = useParams<{ id: string; groupId: string }>();
   const queryClient = useQueryClient();
   const confirmation = useConfirmAction();
 
   // --- queries (useQuery / useMutation) ---
   const gathering = useQuery({
-    queryKey: ["GATHERINGS_DETAIL", groupId, "gatherings", id],
+    queryKey: gatheringKeys.detail(groupId!, id!),
     queryFn: () => gatheringService.retrieve(groupId!, id!),
     enabled: !!id && !!groupId,
   });
 
   const participants = useQuery({
-    queryKey: ["group", groupId, "gatherings", id, "participants"],
+    queryKey: gatheringKeys.participants(groupId!, id!),
     queryFn: () => gatheringService.participants(groupId!, id!),
     enabled: !!id && !!groupId,
+    refetchInterval: 30 * 1000, // list changes often as people join/leave, refresh faster than the app default
   });
 
   const invalidateParticipation = useCallback(() => {
-    queryClient.invalidateQueries({ queryKey: ["group", groupId, "gatherings", id, "participants"] });
-    queryClient.invalidateQueries({ queryKey: ["GATHERINGS_DETAIL", groupId, "gatherings", id] });
+    // detail is a prefix of participants, so this invalidates both
+    queryClient.invalidateQueries({ queryKey: gatheringKeys.detail(groupId!, id!) });
   }, [queryClient, groupId, id]);
 
   const join = useMutation({

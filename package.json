@@ -28,6 +28,7 @@
     "react-hook-form": "^7.54.2",
     "react-i18next": "^17.0.8",
     "react-router-dom": "^6.28.2",
+    "simple-markdown": "^0.7.3",
     "yup": "^1.6.1"
   },
   "devDependencies": {

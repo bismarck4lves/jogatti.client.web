@@ -7,6 +7,7 @@ import List from "components/ui/List";
 import ListSkeleton from "components/ui/ListSkeleton";
 import ListItem from "components/Shared/ListItem";
 import gatheringService from "services/gatheringService";
+import gatheringKeys from "queryKeys/gatheringKeys";
 import { colors } from "theme";
 import siteMap from "routes/siteMap";
 import { Box } from "@mui/material";
@@ -31,7 +32,7 @@ export default function GroupGatherings() {
   const navigate = useNavigate()
 
   const { data: gatherings = [], isLoading } = useQuery({
-    queryKey: ["group", id, "gatherings"],
+    queryKey: gatheringKeys.lists(id!),
     queryFn: () => gatheringService.list(id!),
     enabled: !!id,
   });
@@ -55,12 +56,12 @@ export default function GroupGatherings() {
       renderItem={(gathering) => (
         <ListItem
           onClick={() => {
-            navigate(`${siteMap.public.eventDetails.replace(":id", String(gathering.id))}?groupId=${id}`)
+            navigate(siteMap.public.eventDetails.replace(":groupId", id!).replace(":id", String(gathering.id)))
           }}
           label={formatGatheringDate(gathering.scheduled_at)}
           right={
             <Flex direction="column" align="flex-end" gap={0.3}>
-              <Copy text={gathering.location} color={colors.textPrimary} size="xs" weight={500} />
+              <Copy text={gathering.location.name} color={colors.textPrimary} size="xs" weight={500} />
               {gathering.court && (
                 <Copy text={t("groupDetail.courtLabel", { court: gathering.court })} color={colors.textMuted} size="xxs" />
               )}

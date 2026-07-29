@@ -1,9 +1,10 @@
 import { createContext, useContext, useRef, useState } from "react";
-import { Box } from "@mui/material";
+import { Box, Stack } from "@mui/material";
 import BottomSheet from "components/ui/BottomSheet";
 import ButtonPrimary from "components/ui/ButtonPrimary";
 import Copy from "components/ui/Copy";
 import { colors } from "theme";
+import Flex from "components/ui/Flex";
 
 interface ConfirmOptions {
   title: string;
@@ -52,7 +53,9 @@ export function ConfirmActionProvider({ children }: { children: React.ReactNode 
         title={state?.options.title ?? ""}
         onClose={handleCancel}
         footer={
-          <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
+          <Box sx={{
+            display: "flex", flexDirection: "column", gap: 1.5
+          }}>
             <ButtonPrimary onClick={handleConfirm}>
               {state?.options.confirmButton?.label ?? "Confirmar"}
             </ButtonPrimary>
@@ -70,8 +73,13 @@ export function ConfirmActionProvider({ children }: { children: React.ReactNode 
         }
       >
         {state?.options.message && (
-          <Box sx={{ pb: 2 }}>
-            <Copy text={state.options.message} color={colors.textSecondary} size="normal" />
+          <Box sx={{ pb: 2, minHeight: "30vh", }}>
+            <Stack justifyContent={"center"} alignItems={"center"} sx={{
+              height: "30vh"
+            }}>
+              <Copy
+                text={state.options.message} color={colors.textPrimary} size="xl" />
+            </Stack>
           </Box>
         )}
       </BottomSheet>

@@ -1,6 +1,7 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import gatheringService from "services/gatheringService";
+import gatheringKeys from "queryKeys/gatheringKeys";
 import siteMap from "routes/siteMap";
 import GathearHero from "./GathearHero";
 
@@ -9,7 +10,7 @@ export default function Gathear() {
   const navigate = useNavigate();
 
   const { data: gathering, isLoading } = useQuery({
-    queryKey: ["group", id, "gatherings", "next"],
+    queryKey: gatheringKeys.next(id!),
     queryFn: () => gatheringService.next(id!),
     enabled: !!id,
   });
@@ -21,7 +22,7 @@ export default function Gathear() {
   }
 
   const goToEvent = () =>
-    navigate(`${siteMap.public.eventDetails.replace(":id", String(gathering.id))}?groupId=${id}`);
+    navigate(siteMap.public.eventDetails.replace(":groupId", id!).replace(":id", String(gathering.id)));
 
   return <GathearHero gathering={gathering} onClick={goToEvent} />;
 }

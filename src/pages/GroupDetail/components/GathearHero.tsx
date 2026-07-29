@@ -49,7 +49,7 @@ export default function GathearHero({ gathering, onClick }: Props) {
           />
 
           <Copy
-            text={gathering.location}
+            text={gathering.location.name}
             color={colors.textPrimary}
             size="xxl"
             weight={700}

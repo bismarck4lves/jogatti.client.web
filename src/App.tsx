@@ -7,7 +7,16 @@ import Router from "routes";
 import { ConfirmActionProvider } from "components/Shared/ConfirmAction";
 import { GlobalLoadingProvider } from "components/Shared/GlobalLoading";
 
-const queryClient = new QueryClient();
+const DEFAULT_REFETCH_INTERVAL = 3 * 60 * 1000; // 3min
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: DEFAULT_REFETCH_INTERVAL,
+      refetchInterval: DEFAULT_REFETCH_INTERVAL,
+    },
+  },
+});
 
 function App() {
   return (

@@ -13,6 +13,7 @@ import { colors } from "theme";
 import siteMap from "routes/siteMap";
 import { PaymentMethod } from "interfaces/payment";
 import paymentService from "services/paymentService";
+import paymentKeys from "queryKeys/paymentKeys";
 import AmountCard from "./components/AmountCard";
 import PaymentMethodTabs from "./components/PaymentMethodTabs";
 import SavedCardRow from "./components/SavedCardRow";
@@ -22,16 +23,17 @@ import PixPayment from "./components/PixPayment";
 const PAYMENT_METHODS: PaymentMethod[] = ["PIX", "CREDIT", "DEBIT"];
 
 export default function Payment() {
-  const { id } = useParams<{ id: string }>();
+  const { id, groupId } = useParams<{ id: string; groupId: string }>();
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const goToSuccess = () => navigate(siteMap.public.paymentSuccess.replace(":id", id!));
+  const goToSuccess = () =>
+    navigate(siteMap.public.paymentSuccess.replace(":groupId", groupId!).replace(":id", id!));
 
   const [selectedMethod, setSelectedMethod] = useState<PaymentMethod>("CREDIT");
   const [selectedCardId, setSelectedCardId] = useState<string>("1");
 
   const { data: payment } = useQuery({
-    queryKey: ["payment", id],
+    queryKey: paymentKeys.detail(id!),
     queryFn: () => paymentService.retrieve(id!),
     enabled: !!id,
   });

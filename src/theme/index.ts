@@ -16,6 +16,7 @@ export const colors = {
   bgPage: "#141410",
   bgSignin: "#111111",
   bgCard: "#1E1F18",
+  bgSheet: "#121212",
 
   textPrimary: "#FFFFFF",
   textSecondary: "#888880",
@@ -23,6 +24,8 @@ export const colors = {
 
   accent: "#C9943A",
   accentBg: "#2E2210",
+
+  link: "#8AB4F8",
 
   error: "#E5484D",
 

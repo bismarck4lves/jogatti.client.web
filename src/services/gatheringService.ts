@@ -1,9 +1,15 @@
 import api from "./api";
 
+export interface GatheringLocation {
+  name: string;
+  address?: string;
+  map_url?: string;
+}
+
 export interface CreateGatheringPayload {
   scheduled_at: string;
   duration_minutes: number;
-  location: string;
+  location: GatheringLocation;
   court?: string;
   max_players?: number;
   min_players?: number;

@@ -8,6 +8,7 @@ import Copy from "components/ui/Copy";
 import Flex from "components/ui/Flex";
 import { CheckIcon, ContentCopyIcon, LockIcon, PublicIcon } from "components/ui/icons";
 import groupService from "services/groupService";
+import groupKeys from "queryKeys/groupKeys";
 import siteMap from "routes/siteMap";
 import { Group } from "interfaces/group";
 import { colors } from "theme";
@@ -49,7 +50,7 @@ export default function ShareGroupSheet({ group, open, onClose }: Props) {
   const { mutate, isPending } = useMutation({
     mutationFn: (is_public_group: boolean) => groupService.update(id!, { is_public_group }),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["group", id] });
+      queryClient.invalidateQueries({ queryKey: groupKeys.detail(id!) });
     },
   });
 

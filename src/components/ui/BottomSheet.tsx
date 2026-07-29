@@ -28,7 +28,7 @@ export default function BottomSheet({
       onClose={onClose}
       PaperProps={{
         sx: {
-          backgroundColor: colors.bgCard,
+          backgroundColor: colors.bgSheet,
           borderTopLeftRadius: "24px",
           borderTopRightRadius: "24px",
           maxHeight: "90dvh",

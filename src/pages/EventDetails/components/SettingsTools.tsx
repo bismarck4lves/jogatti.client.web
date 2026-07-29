@@ -1,4 +1,4 @@
-import { useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import Flex from "components/ui/Flex";
 import { colors } from "theme";
 import siteMap from "routes/siteMap";
@@ -8,9 +8,7 @@ import { NotificationsNoneIcon, TuneIcon } from "components/ui/icons";
 
 function SettingsTools() {
     const navigate = useNavigate();
-    const { id: gatheringId } = useParams<{ id: string }>();
-    const [searchParams] = useSearchParams();
-    const groupId = searchParams.get("groupId");
+    const { id: gatheringId, groupId } = useParams<{ id: string; groupId: string }>();
 
     const goToEdit = () => {
         if (!groupId || !gatheringId) return;

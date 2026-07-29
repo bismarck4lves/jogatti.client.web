@@ -9,6 +9,7 @@ import ListItemButton from "components/ui/ListItemButton";
 import { useConfirmAction } from "components/Shared/ConfirmAction";
 import groupService from "services/groupService";
 import groupMemberService from "services/groupMemberService";
+import groupKeys from "queryKeys/groupKeys";
 import siteMap from "routes/siteMap";
 import { colors } from "theme";
 import GroupActions from "./components/GroupActions";
@@ -23,7 +24,7 @@ export default function GroupSettings() {
   const queryClient = useQueryClient();
 
   const { data: group } = useQuery({
-    queryKey: ["GROUP_DETAILS", id],
+    queryKey: groupKeys.detail(id!),
     queryFn: () => groupService.retrieve(id!),
     enabled: !!id,
   });
@@ -33,7 +34,7 @@ export default function GroupSettings() {
   const { mutate: leaveGroup, isPending: isLeaving } = useMutation({
     mutationFn: () => groupMemberService.leave(id!),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["GATHERING_GROUPS"] });
+      queryClient.invalidateQueries({ queryKey: groupKeys.lists() });
       navigate(siteMap.public.home);
     },
   });
@@ -54,7 +55,7 @@ export default function GroupSettings() {
   const { mutate: deleteGroup, isPending: isDeleting } = useMutation({
     mutationFn: () => groupService.delete(id!),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["GATHERING_GROUPS"] });
+      queryClient.invalidateQueries({ queryKey: groupKeys.lists() });
       navigate(siteMap.public.home);
     },
   });

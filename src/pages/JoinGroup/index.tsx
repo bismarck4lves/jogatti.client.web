@@ -13,6 +13,8 @@ import { colors } from "theme";
 import groupService from "services/groupService";
 import joinRequestService from "services/joinRequestService";
 import { isAuthenticated } from "services/authService";
+import groupKeys from "queryKeys/groupKeys";
+import joinRequestKeys from "queryKeys/joinRequestKeys";
 
 export default function JoinGroup() {
   const { code } = useParams<{ code: string }>();
@@ -23,7 +25,7 @@ export default function JoinGroup() {
   const [authed, setAuthed] = useState(isAuthenticated());
 
   const { data: group } = useQuery({
-    queryKey: ["GROUP_BY_CODE", code],
+    queryKey: groupKeys.byCode(code!),
     queryFn: () => groupService.retrieveByCode(code!),
     enabled: !!code,
   });
@@ -31,7 +33,7 @@ export default function JoinGroup() {
   const groupId = group?.id;
 
   const { data: myRequest, isFetched: isMyRequestFetched } = useQuery({
-    queryKey: ["JOIN_REQUEST_ME", groupId],
+    queryKey: joinRequestKeys.me(String(groupId)),
     queryFn: () => joinRequestService.me(groupId!),
     enabled: !!groupId && authed,
   });
@@ -39,10 +41,10 @@ export default function JoinGroup() {
   const { mutate: requestToJoin, isPending: isRequesting, isError: createFailed } = useMutation({
     mutationFn: () => joinRequestService.create(groupId!),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["JOIN_REQUEST_ME", groupId] });
+      queryClient.invalidateQueries({ queryKey: joinRequestKeys.me(String(groupId)) });
     },
     onError: () => {
-      queryClient.invalidateQueries({ queryKey: ["JOIN_REQUEST_ME", groupId] });
+      queryClient.invalidateQueries({ queryKey: joinRequestKeys.me(String(groupId)) });
     },
   });
 

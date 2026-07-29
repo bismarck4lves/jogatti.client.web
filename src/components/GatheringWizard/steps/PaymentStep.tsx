@@ -6,6 +6,7 @@ import { TextField, Switch, FormControlLabel, Checkbox, Typography, Box } from "
 import Copy from "components/ui/Copy";
 import Flex from "components/ui/Flex";
 import paymentMethodService from "services/paymentMethodService";
+import paymentMethodKeys from "queryKeys/paymentMethodKeys";
 import { colors } from "theme";
 import { isPastDateTime, formatDurationHours } from "utils/date";
 import { formatBRL } from "utils/currency";
@@ -71,7 +72,7 @@ export default function PaymentStep() {
   } = useFormContext<FormData>();
 
   const { data: fees } = useQuery({
-    queryKey: ["PAYMENT_METHOD_FEES"],
+    queryKey: paymentMethodKeys.fees(),
     queryFn: paymentMethodService.fees,
   });
 

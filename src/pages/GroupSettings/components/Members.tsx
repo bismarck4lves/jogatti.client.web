@@ -8,6 +8,7 @@ import List from "components/ui/List";
 import { PersonOutlineIcon } from "components/ui/icons";
 import { colors } from "theme";
 import groupMemberService from "services/groupMemberService";
+import groupMemberKeys from "queryKeys/groupMemberKeys";
 import { getUserDisplayName } from "utils/displayText";
 
 export default function Members() {
@@ -15,7 +16,7 @@ export default function Members() {
   const { t } = useTranslation();
 
   const { data: members = [] } = useQuery({
-    queryKey: ["GROUP_MEMBERS", id],
+    queryKey: groupMemberKeys.all(id!),
     queryFn: () => groupMemberService.list(id!),
     enabled: !!id,
   });

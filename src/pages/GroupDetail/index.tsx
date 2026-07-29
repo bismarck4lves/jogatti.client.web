@@ -5,11 +5,11 @@ import { useTranslation } from "react-i18next";
 import { Avatar, Box } from "@mui/material";
 import ProtectedContainer from "components/ui/ProtectedContainer";
 import PageToolbar from "components/ui/PageToolbar";
-import BottomSheet from "components/ui/BottomSheet";
 import Copy from "components/ui/Copy";
 import { AddIcon, GroupIcon } from "components/ui/icons";
 import { colors } from "theme";
 import groupService from "services/groupService";
+import groupKeys from "queryKeys/groupKeys";
 import siteMap from "routes/siteMap";
 import GroupRules from "./components/GroupRules";
 import GroupGatherings from "./components/GroupGatherings";
@@ -26,7 +26,7 @@ export default function GroupDetail() {
   const [rulesOpen, setRulesOpen] = useState(false);
 
   const { data: group } = useQuery({
-    queryKey: ["GROUP_DETAIL_MAIN", id],
+    queryKey: groupKeys.detail(id!),
     queryFn: () => groupService.retrieve(id!),
     enabled: !!id,
   });
@@ -115,13 +115,7 @@ export default function GroupDetail() {
           <GroupGatherings />
         </ToolBox>
       </Flex>
-      <BottomSheet
-        open={rulesOpen}
-        title={t("groupDetail.tabs.rules")}
-        onClose={() => setRulesOpen(false)}
-      >
-        <GroupRules />
-      </BottomSheet>
+      <GroupRules open={rulesOpen} onClose={() => setRulesOpen(false)} />
     </ProtectedContainer>
   );
 }
