@@ -1,5 +1,5 @@
 import { signInWithPopup } from "firebase/auth";
-import { auth, googleProvider } from "./firebase";
+import { auth, googleProvider, appleProvider } from "./firebase";
 import api from "./api";
 
 interface AuthResponse {
@@ -14,6 +14,18 @@ export const signInWithGoogle = async (): Promise<AuthResponse> => {
   const { data } = await api.post<AuthResponse>("auth/social/sign-in/", {
     firebaseToken,
     provider: "google",
+  });
+
+  return data;
+};
+
+export const signInWithApple = async (): Promise<AuthResponse> => {
+  const result = await signInWithPopup(auth, appleProvider);
+  const firebaseToken = await result.user.getIdToken();
+
+  const { data } = await api.post<AuthResponse>("auth/social/sign-in/", {
+    firebaseToken,
+    provider: "apple",
   });
 
   return data;

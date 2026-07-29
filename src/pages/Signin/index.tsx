@@ -1,8 +1,6 @@
-import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import AppleButton from "./components/AppleButton";
 import GoogleButton from "./components/GoogleButton";
-import siteMap from "../../routes/siteMap";
 import MainContainer from "components/ui/MainContainer";
 import Flex from "components/ui/Flex";
 import Copy from "components/ui/Copy";
@@ -14,7 +12,6 @@ const dayName = "domingo";
 
 export default function Signin() {
   const { t } = useTranslation();
-  const navigate = useNavigate();
 
   return (
     <MainContainer backgroundColor={colors.bgSignin} footer={false}>
@@ -30,7 +27,7 @@ export default function Signin() {
         </Flex>
 
         <Flex direction="column" gap={2}>
-          <AppleButton onClick={() => navigate(siteMap.public.home)} />
+          <AppleButton />
           <GoogleButton />
         </Flex>
       </Flex>

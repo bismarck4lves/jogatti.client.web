@@ -1,15 +1,33 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Button } from "@mui/material";
 import { colors } from "theme";
+import { signInWithApple } from "services/authService";
+import siteMap from "routes/siteMap";
 
-interface Props {
-  onClick?: () => void;
-}
+export default function AppleButton() {
+  const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
 
-export default function AppleButton({ onClick }: Props) {
+  const handleClick = async () => {
+    setLoading(true);
+    try {
+      const { access, refresh } = await signInWithApple();
+      localStorage.setItem("token", access);
+      localStorage.setItem("refreshToken", refresh);
+      navigate(siteMap.public.home);
+    } catch (error) {
+      console.error("Apple sign-in failed:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <Button
       fullWidth
-      onClick={onClick}
+      disabled={loading}
+      onClick={handleClick}
       sx={{
         backgroundColor: colors.btnLight,
         color: colors.btnLightText,
