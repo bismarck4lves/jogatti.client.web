@@ -58,7 +58,7 @@ function Participants() {
                     <List
                         data={confirmedPlayers}
                         keyExtractor={(player) => String(player.id)}
-                        renderItem={(player, index) => (
+                        renderItem={(player) => (
                             <>
                                 <PlayerRow
                                     pictureUrl={player.pictureUrl}
@@ -72,8 +72,7 @@ function Participants() {
                                     onLeave={methods.leave}
                                     isLeaving={queries.leave.isPending}
                                 />
-                                {/* {index < confirmedPlayers.length - 1 && <Divider/>} */}
-                                 <Divider/>
+                                <Divider/>
                             </>
 
                         )}
