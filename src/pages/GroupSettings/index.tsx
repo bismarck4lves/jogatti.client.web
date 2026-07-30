@@ -35,7 +35,7 @@ export default function GroupSettings() {
     mutationFn: () => groupMemberService.leave(id!),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: groupKeys.lists() });
-      navigate(siteMap.public.home);
+      navigate(siteMap.protected.home);
     },
   });
 
@@ -56,7 +56,7 @@ export default function GroupSettings() {
     mutationFn: () => groupService.delete(id!),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: groupKeys.lists() });
-      navigate(siteMap.public.home);
+      navigate(siteMap.protected.home);
     },
   });
 

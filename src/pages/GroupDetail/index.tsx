@@ -40,7 +40,7 @@ export default function GroupDetail() {
       <PageToolbar
         content={
           <Box
-            onClick={() => navigate(siteMap.public.groupSettings.replace(":id", group.id))}
+            onClick={() => navigate(siteMap.protected.groupSettings.replace(":id", group.id))}
             sx={{
               display: "flex",
               alignItems: "center",
@@ -99,7 +99,7 @@ export default function GroupDetail() {
             text={t("groupDetail.newGathering")}
             color={colors.textPrimary}
             borderBottom
-            onClick={() => navigate(siteMap.public.newGathering.replace(":id", group.id))}
+            onClick={() => navigate(siteMap.protected.newGathering.replace(":id", group.id))}
           />
           <ListItemButton
             left={<GavelIcon sx={{ color: colors.textSecondary, fontSize: "18px" }} />}

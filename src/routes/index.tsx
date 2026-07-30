@@ -27,17 +27,17 @@ export default function Router() {
       </Route>
 
       <Route element={<RequireAuth />}>
-        <Route path={siteMap.public.home} element={<Home />} />
-        <Route path={siteMap.public.updates} element={<Updates />} />
-        <Route path={siteMap.public.search} element={<Search />} />
-        <Route path={siteMap.public.account} element={<Account />} />
-        <Route path={siteMap.public.groupDetail} element={<GroupDetail />} />
-        <Route path={siteMap.public.groupSettings} element={<GroupSettings />} />
-        <Route path={siteMap.public.newGathering} element={<NewGathering />} />
-        <Route path={siteMap.public.editGathering} element={<UpdateGathering />} />
-        <Route path={siteMap.public.eventDetails} element={<EventDetails />} />
-        <Route path={siteMap.public.eventPayment} element={<Payment />} />
-        <Route path={siteMap.public.paymentSuccess} element={<PaymentSuccess />} />
+        <Route path={siteMap.protected.home} element={<Home />} />
+        <Route path={siteMap.protected.updates} element={<Updates />} />
+        <Route path={siteMap.protected.search} element={<Search />} />
+        <Route path={siteMap.protected.account} element={<Account />} />
+        <Route path={siteMap.protected.groupDetail} element={<GroupDetail />} />
+        <Route path={siteMap.protected.groupSettings} element={<GroupSettings />} />
+        <Route path={siteMap.protected.newGathering} element={<NewGathering />} />
+        <Route path={siteMap.protected.editGathering} element={<UpdateGathering />} />
+        <Route path={siteMap.protected.eventDetails} element={<EventDetails />} />
+        <Route path={siteMap.protected.eventPayment} element={<Payment />} />
+        <Route path={siteMap.protected.paymentSuccess} element={<PaymentSuccess />} />
       </Route>
     </Routes>
   );

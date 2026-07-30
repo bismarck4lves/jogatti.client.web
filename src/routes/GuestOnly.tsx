@@ -3,5 +3,5 @@ import { isAuthenticated } from "services/authService";
 import siteMap from "./siteMap";
 
 export default function GuestOnly() {
-  return isAuthenticated() ? <Navigate to={siteMap.public.home} replace /> : <Outlet />;
+  return isAuthenticated() ? <Navigate to={siteMap.protected.home} replace /> : <Outlet />;
 }

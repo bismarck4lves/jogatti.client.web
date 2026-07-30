@@ -27,7 +27,7 @@ export default function Payment() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const goToSuccess = () =>
-    navigate(siteMap.public.paymentSuccess.replace(":groupId", groupId!).replace(":id", id!));
+    navigate(siteMap.protected.paymentSuccess.replace(":groupId", groupId!).replace(":id", id!));
 
   const [selectedMethod, setSelectedMethod] = useState<PaymentMethod>("CREDIT");
   const [selectedCardId, setSelectedCardId] = useState<string>("1");

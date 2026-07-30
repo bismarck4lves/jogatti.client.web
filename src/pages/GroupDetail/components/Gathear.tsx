@@ -22,7 +22,7 @@ export default function Gathear() {
   }
 
   const goToEvent = () =>
-    navigate(siteMap.public.eventDetails.replace(":groupId", id!).replace(":id", String(gathering.id)));
+    navigate(siteMap.protected.eventDetails.replace(":groupId", id!).replace(":id", String(gathering.id)));
 
   return <GathearHero gathering={gathering} onClick={goToEvent} />;
 }

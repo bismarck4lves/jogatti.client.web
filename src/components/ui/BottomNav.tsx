@@ -18,10 +18,10 @@ export default function BottomNav() {
   useEffect(() => onAuthStateChanged(auth, (user) => setPhotoURL(user?.photoURL ?? null)), []);
 
   const items = [
-    { name: "updates", path: siteMap.public.updates, label: t("bottomNav.updates"), Icon: NotificationsNoneIcon },
-    { name: "home", path: siteMap.public.home, label: t("bottomNav.groups"), Icon: GroupIcon },
-    { name: "search", path: siteMap.public.search, label: t("bottomNav.search"), Icon: SearchIcon },
-    { name: "account", path: siteMap.public.account, label: t("bottomNav.you"), Icon: PersonOutlineIcon },
+    { name: "updates", path: siteMap.protected.updates, label: t("bottomNav.updates"), Icon: NotificationsNoneIcon },
+    { name: "home", path: siteMap.protected.home, label: t("bottomNav.groups"), Icon: GroupIcon },
+    { name: "search", path: siteMap.protected.search, label: t("bottomNav.search"), Icon: SearchIcon },
+    { name: "account", path: siteMap.protected.account, label: t("bottomNav.you"), Icon: PersonOutlineIcon },
   ];
 
   return (

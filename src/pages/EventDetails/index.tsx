@@ -22,7 +22,7 @@ function EventDetailsContent() {
   const navigate = useNavigate();
   const { queries, methods, stored } = useEventDetails();
   const goToPayment = () =>
-    navigate(siteMap.public.eventPayment.replace(":groupId", stored.groupId!).replace(":id", stored.id!));
+    navigate(siteMap.protected.eventPayment.replace(":groupId", stored.groupId!).replace(":id", stored.id!));
 
   const { data: gathering } = queries.gathering;
   const { data: participants = [] } = queries.participants;

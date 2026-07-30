@@ -59,12 +59,12 @@ export default function JoinGroup() {
     // Approved requests redirect silently; a create failure with no request on
     // record (e.g. "already a member") means the user is already in the group.
     if (myRequest?.status === "approved" || (createFailed && myRequest === null)) {
-      navigate(siteMap.public.groupDetail.replace(":id", String(groupId)), { replace: true });
+      navigate(siteMap.protected.groupDetail.replace(":id", String(groupId)), { replace: true });
     }
   }, [myRequest, createFailed, groupId, navigate]);
 
   const showMessage = myRequest?.status === "pending" || myRequest?.status === "rejected";
-  const goHome = () => navigate(siteMap.public.home);
+  const goHome = () => navigate(siteMap.protected.home);
 
   const groupHeader = (
     <Flex direction="column" justify="center" align="center" py={10} gap={3} px={2}>

@@ -46,7 +46,7 @@ export default function Signin() {
                 direction="column"
                 gap={3}
               >
-                <SocialSignInButtons onSignIn={() => navigate(siteMap.public.home)} />
+                <SocialSignInButtons onSignIn={() => navigate(siteMap.protected.home)} />
                 <Copy
                   style={{ textAlign: "center" }}
                   text={t("signin.terms")} size="xxs" color={colors.textMuted} />

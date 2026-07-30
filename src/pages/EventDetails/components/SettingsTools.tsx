@@ -12,7 +12,7 @@ function SettingsTools() {
 
     const goToEdit = () => {
         if (!groupId || !gatheringId) return;
-        navigate(siteMap.public.editGathering.replace(":id", groupId).replace(":gatheringId", gatheringId));
+        navigate(siteMap.protected.editGathering.replace(":id", groupId).replace(":gatheringId", gatheringId));
     };
 
     return (

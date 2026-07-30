@@ -28,7 +28,7 @@ export default function PaymentSuccess() {
   if (!receipt) return null;
 
   const goToEvent = () =>
-    navigate(siteMap.public.eventDetails.replace(":groupId", groupId!).replace(":id", id!));
+    navigate(siteMap.protected.eventDetails.replace(":groupId", groupId!).replace(":id", id!));
 
   return (
     <ProtectedContainer backgroundColor={colors.paymentBgPage}>

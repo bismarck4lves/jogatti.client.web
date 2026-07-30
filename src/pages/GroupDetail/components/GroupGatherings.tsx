@@ -56,7 +56,7 @@ export default function GroupGatherings() {
       renderItem={(gathering) => (
         <ListItem
           onClick={() => {
-            navigate(siteMap.public.eventDetails.replace(":groupId", id!).replace(":id", String(gathering.id)))
+            navigate(siteMap.protected.eventDetails.replace(":groupId", id!).replace(":id", String(gathering.id)))
           }}
           label={formatGatheringDate(gathering.scheduled_at)}
           right={
