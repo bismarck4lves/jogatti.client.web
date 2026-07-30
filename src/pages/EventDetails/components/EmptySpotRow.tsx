@@ -3,15 +3,14 @@ import Copy from "components/ui/Copy";
 import { PersonOutlineIcon } from "components/ui/icons";
 import { colors } from "theme";
 
-export function EmptySpotRow({ label }: { label: string }) {
+export function EmptySpotRow({ label, showBorder = true }: { label: string; showBorder?: boolean }) {
   return (
     <Box
       sx={{
         display: "flex",
         alignItems: "center",
         gap: 1.5,
-        border: `1px dashed ${colors.textMuted}`,
-        borderRadius: "12px",
+        borderBottom: showBorder ? `1px dashed ${colors.textMuted}` : "none",
         px: 2,
         py: 1.5,
         mb: 1,

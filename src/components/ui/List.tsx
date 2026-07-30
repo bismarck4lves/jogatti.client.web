@@ -2,7 +2,7 @@ import React from "react";
 
 interface Props<T> {
   data: T[];
-  renderItem: (item: T) => React.ReactNode;
+  renderItem: (item: T, index: number) => React.ReactNode;
   keyExtractor: (item: T) => string;
   emptyCase?: React.ReactNode;
   isLoading?: boolean;
@@ -15,8 +15,8 @@ export default function List<T>({ data, renderItem, keyExtractor, emptyCase, isL
 
   return (
     <>
-      {data.map((item) => (
-        <React.Fragment key={keyExtractor(item)}>{renderItem(item)}</React.Fragment>
+      {data.map((item, index) => (
+        <React.Fragment key={keyExtractor(item)}>{renderItem(item, index)}</React.Fragment>
       ))}
     </>
   );

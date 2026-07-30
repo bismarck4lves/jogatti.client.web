@@ -8,6 +8,8 @@ import { EmptySpotRow } from "./EmptySpotRow";
 import { getUserDisplayName } from "utils/displayText";
 import { useEventDetails } from "../context";
 import { getOpenSpots } from "../utils";
+import ToolBox from "components/ui/ToolBox";
+import { Divider } from "@mui/material";
 
 
 function Participants() {
@@ -51,27 +53,40 @@ function Participants() {
                         weight={600}
                     />
                 </Flex>
-                <List
-                    data={confirmedPlayers}
-                    keyExtractor={(player) => String(player.id)}
-                    renderItem={(player) => (
-                        <PlayerRow
-                            pictureUrl={player.pictureUrl}
-                            name={player.name}
-                            joinedAt={player.joinedAt}
-                            status={player.status}
-                            statusLabel={player.statusLabel}
-                            avatarColor={colors.avatarConfirmed}
-                            isMe={player.isMe}
-                            leaveLabel={t("eventDetails.leave")}
-                            onLeave={methods.leave}
-                            isLeaving={queries.leave.isPending}
-                        />
-                    )}
-                />
+                <Flex direction="column" gap={2}>
+                <ToolBox>
+                    <List
+                        data={confirmedPlayers}
+                        keyExtractor={(player) => String(player.id)}
+                        renderItem={(player, index) => (
+                            <>
+                                <PlayerRow
+                                    pictureUrl={player.pictureUrl}
+                                    name={player.name}
+                                    joinedAt={player.joinedAt}
+                                    status={player.status}
+                                    statusLabel={player.statusLabel}
+                                    avatarColor={colors.avatarConfirmed}
+                                    isMe={player.isMe}
+                                    leaveLabel={t("eventDetails.leave")}
+                                    onLeave={methods.leave}
+                                    isLeaving={queries.leave.isPending}
+                                />
+                                {/* {index < confirmedPlayers.length - 1 && <Divider/>} */}
+                                 <Divider/>
+                            </>
+
+                        )}
+                    />
                 {Array.from({ length: openSpots }).map((_, index) => (
-                    <EmptySpotRow key={`empty-spot-${index}`} label={t("eventDetails.openSpot")} />
+                    <EmptySpotRow
+                        key={`empty-spot-${index}`}
+                        label={t("eventDetails.openSpot")}
+                        showBorder={index < openSpots - 1}
+                    />
                 ))}
+                </ToolBox>
+                </Flex>
             </Flex>
 
             {waitlistPlayers.length > 0 && (
