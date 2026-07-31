@@ -12,6 +12,7 @@ import GroupSettings from "../pages/GroupSettings";
 import NewGathering from "../pages/NewGathering";
 import UpdateGathering from "../pages/UpdateGathering";
 import JoinGroup from "../pages/JoinGroup";
+import Impersonate from "../pages/Impersonate";
 import Updates from "../pages/Updates";
 import Search from "../pages/Search";
 import Account from "../pages/Account";
@@ -21,6 +22,7 @@ export default function Router() {
     <Routes>
       <Route path="/" element={<Navigate to={siteMap.public.signIn} />} />
       <Route path={siteMap.public.joinGroup} element={<JoinGroup />} />
+      <Route path={siteMap.public.impersonate} element={<Impersonate />} />
 
       <Route element={<GuestOnly />}>
         <Route path={siteMap.public.signIn} element={<Signin />} />

@@ -1,38 +1,53 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { useTranslation } from "react-i18next";
 import { Box } from "@mui/material";
 import Copy from "components/ui/Copy";
-import Footer from "components/ui/Footer";
-import ButtonPrimary from "components/ui/ButtonPrimary";
 import { colors } from "theme";
-import { schema, STEPS, FormData } from "./steps";
+import { createSchema, STEPS, FormData, StepId } from "./steps";
+import { WizardStepContext } from "./WizardStepContext";
+import ResultStep, { ResultPhase } from "./ResultStep";
+
+// Keeps the loading screen visible for at least this long, so it never flashes
+// by too fast to register even when the API responds instantly.
+const MIN_SUBMIT_DURATION_MS = 1200;
 
 interface Props {
   defaultValues?: Partial<FormData>;
-  onSubmit: (data: FormData) => void;
-  isPending?: boolean;
+  onSubmit: (data: FormData) => Promise<void>;
+  onFinish?: () => void;
   submitLabel?: string;
+  loadingMessage?: string;
+  successMessage?: string;
   editable?: boolean;
   warningMessage?: string;
+  // Lets the page around the wizard hide its own chrome (toolbar, toggles...)
+  // while the loading/success/error screen takes over.
+  onResultVisibleChange?: (visible: boolean) => void;
 }
 
 export default function GatheringWizard({
   defaultValues,
   onSubmit,
-  isPending,
-  submitLabel = "Criar evento",
+  onFinish,
+  submitLabel,
+  loadingMessage,
+  successMessage,
   editable = true,
   warningMessage,
+  onResultVisibleChange,
 }: Props) {
-  const [stepIndex, setStepIndex] = useState(0);
+  const { t } = useTranslation();
+  const [stepId, setStepId] = useState<StepId>("when");
+  const [phase, setPhase] = useState<"form" | ResultPhase>("form");
+  const schema = useMemo(() => createSchema(t), [t]);
 
   const methods = useForm<FormData>({
     resolver: yupResolver(schema),
     defaultValues: {
       payAfterConfirmation: false,
       hasWaitlist: false,
-      paymentMethods: [],
       durationUnit: "hours"
     }
   });
@@ -44,36 +59,79 @@ export default function GatheringWizard({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [defaultValues]);
 
+  useEffect(() => {
+    onResultVisibleChange?.(phase !== "form");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase]);
+
+  const stepIndex = STEPS.findIndex((s) => s.id === stepId);
   const step = STEPS[stepIndex];
-  const isFirstStep = stepIndex === 0;
-  const isLastStep = stepIndex === STEPS.length - 1;
   const StepComponent = step.Component;
 
-  const goBack = () => setStepIndex((i) => Math.max(i - 1, 0));
-  const goNext = async () => {
-    const valid = await trigger(step.fields);
-    if (valid) setStepIndex((i) => Math.min(i + 1, STEPS.length - 1));
+  // The only way to navigate between steps. Validates `fields` (when given)
+  // before moving, so "back" and the review edit-shortcuts can skip straight
+  // there without re-validating the step being left.
+  const goTo = async (id: StepId, fields?: readonly (keyof FormData)[]) => {
+    if (fields) {
+      const valid = await trigger(fields);
+      if (!valid) return;
+    }
+    setStepId(id);
   };
+
+  // Called directly from ReviewStep's confirm button — never wired to a native
+  // form submit event, so nothing can trigger it but that one explicit click.
+  const submit = handleSubmit(
+    async (data) => {
+      setPhase("submitting");
+      const start = Date.now();
+      try {
+        await onSubmit(data);
+        const elapsed = Date.now() - start;
+        if (elapsed < MIN_SUBMIT_DURATION_MS) {
+          await new Promise((resolve) => setTimeout(resolve, MIN_SUBMIT_DURATION_MS - elapsed));
+        }
+        setPhase("success");
+      } catch (error) {
+        setPhase("error");
+      }
+    },
+    (formErrors) => {
+      // Full-schema validation failed on final submit: jump to the first step
+      // that owns an invalid field instead of silently doing nothing.
+      const invalidFields = Object.keys(formErrors);
+      const firstInvalidStep = STEPS.find((s) => s.fields.some((f) => invalidFields.includes(f)));
+      if (firstInvalidStep) setStepId(firstInvalidStep.id);
+    }
+  );
+
+  if (phase !== "form") {
+    return (
+      <ResultStep
+        phase={phase}
+        loadingMessage={loadingMessage}
+        successMessage={successMessage}
+        onClose={onFinish}
+        onRetry={() => setPhase("form")}
+      />
+    );
+  }
 
   return (
     <FormProvider {...methods}>
-      {warningMessage && (
-        <Box sx={{ backgroundColor: colors.statusPendenteBg, borderRadius: "12px", px: 2, py: 1.5, mb: 3 }}>
-          <Copy text={warningMessage} color={colors.statusPendente} size="normal" weight={600} />
-        </Box>
-      )}
+      <WizardStepContext.Provider value={{ goTo, submit, submitLabel, editable }}>
+        {warningMessage && (
+          <Box sx={{ backgroundColor: colors.statusPendenteBg, borderRadius: "12px", px: 2, py: 1.5, mb: 3 }}>
+            <Copy text={warningMessage} color={colors.statusPendente} size="normal" weight={600} />
+          </Box>
+        )}
 
-      <Box
-        component="form"
-        id="gathering-wizard-form"
-        onSubmit={handleSubmit(onSubmit)}
-        sx={{
-          opacity: isPending || !editable ? 0.6 : 1,
-          pointerEvents: isPending || !editable ? "none" : "auto",
-        }}
-      >
         <Box sx={{ mb: 1 }}>
-          <Copy text={`Passo ${stepIndex + 1} de ${STEPS.length}`} color={colors.textMuted} size="xxs" />
+          <Copy
+            text={t("gatheringWizard.stepLabel", { current: stepIndex + 1, total: STEPS.length })}
+            color={colors.textMuted}
+            size="xxs"
+          />
         </Box>
         <Box sx={{ height: 6, borderRadius: "3px", backgroundColor: colors.bgCard, overflow: "hidden", mb: 3 }}>
           <Box
@@ -87,32 +145,11 @@ export default function GatheringWizard({
         </Box>
 
         <Box sx={{ mb: 3 }}>
-          <Copy text={step.title} color={colors.textPrimary} size="xl" weight={600} />
+          <Copy text={t(step.titleKey)} color={colors.textPrimary} size="xl" weight={600} />
         </Box>
 
-        <Box sx={{ display: "flex", flexDirection: "column", gap: 2.5, mb: 4 }}>
-          <StepComponent />
-        </Box>
-      </Box>
-
-      <Footer>
-        {!isFirstStep && (
-          <Box onClick={goBack} sx={{ px: 1, py: 1.6, cursor: "pointer", flexShrink: 0 }}>
-            <Copy text="Voltar" color={colors.textMuted} size="normal" weight={600} />
-          </Box>
-        )}
-        <Box sx={{ flex: 1 }}>
-          {isLastStep ? (
-            <ButtonPrimary type="submit" form="gathering-wizard-form">
-              {submitLabel}
-            </ButtonPrimary>
-          ) : (
-            <ButtonPrimary type="button" onClick={goNext}>
-              Próximo
-            </ButtonPrimary>
-          )}
-        </Box>
-      </Footer>
+        <StepComponent />
+      </WizardStepContext.Provider>
     </FormProvider>
   );
 }

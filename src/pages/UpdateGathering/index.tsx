@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -15,6 +16,7 @@ export default function UpdateGathering() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const [isShowingResult, setIsShowingResult] = useState(false);
 
   const { data: gathering } = useQuery({
     queryKey: gatheringKeys.detail(groupId!, gatheringId!),
@@ -27,7 +29,7 @@ export default function UpdateGathering() {
   function parseDateToForm(date, time) {
     return new Date(`${date}T${time}`).toISOString()
   }
-  const { mutate, isPending } = useMutation({
+  const { mutateAsync } = useMutation({
     mutationFn: (data: FormData) => {
       const durationMinutes = data.durationUnit === "hours" ? data.duration * 60 : data.duration;
 
@@ -40,7 +42,8 @@ export default function UpdateGathering() {
         min_players: data.minPlayers,
         has_waitlist: data.hasWaitlist ?? false,
         pay_after_confirmation: data.payAfterConfirmation ?? false,
-        payment_methods: data.paymentMethods.join(","),
+        pix_key: data.pixKey,
+        pix_key_type: data.pixKeyType,
         price_per_hour: data.pricePerHour.toFixed(2),
         cancel_until: combineDateTimeToIso(data.cancelUntilDate, data.cancelUntilTime),
         pay_until: combineDateTimeToIso(data.payUntilDate, data.payUntilTime),
@@ -49,22 +52,26 @@ export default function UpdateGathering() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: gatheringKeys.all(groupId!) });
-      navigate(-1);
     },
     onError: (error) => console.error("Failed to update gathering:", error),
   });
 
   return (
     <ProtectedContainer>
-      <PageToolbar title={t("groupDetail.editGathering")} back={() => navigate(-1)} />
+      {!isShowingResult && <PageToolbar title={t("groupDetail.editGathering")} back={() => navigate(-1)} />}
 
       <GatheringWizard
         defaultValues={gathering ? mapGatheringToFormData(gathering) : undefined}
-        onSubmit={(data) => mutate(data)}
-        isPending={isPending}
-        submitLabel="Salvar alterações"
+        onSubmit={async (data) => {
+          await mutateAsync(data);
+        }}
+        onFinish={() => navigate(-1)}
+        submitLabel={t("gatheringWizard.saveChanges")}
+        loadingMessage={t("gatheringWizard.result.loadingEdit")}
+        successMessage={t("gatheringWizard.result.successEdit")}
         editable={!isPastGathering}
-        warningMessage={isPastGathering ? "Não é possível editar eventos já realizados" : undefined}
+        warningMessage={isPastGathering ? t("gatheringWizard.pastGatheringWarning") : undefined}
+        onResultVisibleChange={setIsShowingResult}
       />
     </ProtectedContainer>
   );

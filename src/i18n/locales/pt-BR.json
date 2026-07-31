@@ -135,6 +135,9 @@
     "addCard": "+ Adicionar outro cartão",
     "confirm": "Confirmar e pagar"
   },
+  "impersonate": {
+    "invalidToken": "Este link é inválido ou expirou."
+  },
   "joinGroup": {
     "signInToContinue": "Entre para participar deste grupo.",
     "pending": "Sua solicitação está pendente de aprovação do administrador do grupo. Você será avisado assim que ela for respondida.",
@@ -161,5 +164,100 @@
     "editTitle": "Editar foto",
     "send": "Enviar",
     "sending": "Enviando..."
+  },
+  "gatheringWizard": {
+    "stepLabel": "Passo {{current}} de {{total}}",
+    "back": "Voltar",
+    "next": "Próximo",
+    "createEvent": "Criar evento",
+    "saveChanges": "Salvar alterações",
+    "reuseLastGathering": "Usar dados do último evento",
+    "pastGatheringWarning": "Não é possível editar eventos já realizados",
+    "when": {
+      "title": "Quando vai acontecer o evento?",
+      "dateLabel": "Data",
+      "timeLabel": "Hora",
+      "durationLabel": "Duração",
+      "quantityLabel": "Quantidade",
+      "hours": "horas",
+      "minutes": "minutos"
+    },
+    "where": {
+      "title": "Onde vai ser o encontro?",
+      "nameLabel": "Nome do local",
+      "addressLabel": "Endereço (opcional)",
+      "mapLabel": "Link do mapa (opcional)",
+      "courtLabel": "Quadra"
+    },
+    "slots": {
+      "title": "Quantas vagas vamos abrir?",
+      "maxLabel": "Máximo",
+      "minLabel": "Mínimo",
+      "waitlistLabel": "Tem lista de espera?"
+    },
+    "payment": {
+      "title": "Como vai funcionar o pagamento?",
+      "methods": {
+        "pix": "PIX",
+        "credit": "Crédito",
+        "debit": "Débito"
+      },
+      "pixKeyLabel": "Chave Pix",
+      "pixKeyTypeLabel": "Tipo de chave",
+      "pixKeyTypes": {
+        "cpf": "CPF",
+        "cnpj": "CNPJ",
+        "email": "E-mail",
+        "phone": "Telefone",
+        "random": "Aleatória"
+      },
+      "priceLabel": "Valor por hora (R$)",
+      "payAfterConfirmationLabel": "Pagar após confirmação do admin",
+      "payUntilLabel": "Pagar até",
+      "dateLabel": "Data",
+      "timeLabel": "Hora",
+      "simulationTitle": "Simulação de valores",
+      "hourValue": "Valor hora",
+      "totalHours": "Total de horas",
+      "totalValue": "Valor total",
+      "serviceFee": "Taxa de serviço",
+      "perParticipant": "Valor por participante",
+      "rangeLabel": "de {{low}} a {{high}}"
+    },
+    "cancellation": {
+      "title": "Qual o prazo pra cancelar?",
+      "cancelUntilLabel": "Cancelar até",
+      "dateLabel": "Data",
+      "timeLabel": "Hora"
+    },
+    "review": {
+      "title": "Confira antes de finalizar",
+      "edit": "Editar",
+      "yes": "Sim",
+      "no": "Não"
+    },
+    "result": {
+      "loading": "Criando seu evento...",
+      "success": "Evento criado com sucesso",
+      "loadingEdit": "Salvando alterações...",
+      "successEdit": "Alterações salvas com sucesso",
+      "close": "Fechar",
+      "error": "Algo deu errado. Tente novamente."
+    },
+    "validation": {
+      "requiredNumber": "Informe um número",
+      "dateRequired": "Informe a data",
+      "timeRequired": "Informe a hora",
+      "dateTimePast": "A data e hora não podem estar no passado",
+      "durationRequired": "Informe a duração",
+      "locationNameRequired": "Informe o nome do local",
+      "minMaxPlayers": "Mínimo não pode ser maior que o máximo",
+      "pixKeyRequired": "Informe a chave pix",
+      "pixKeyInvalid": "Chave pix inválida para o tipo selecionado",
+      "pixKeyTypeRequired": "Selecione o tipo de chave",
+      "priceRequired": "Informe o valor por hora",
+      "payUntilPast": "Pagar até não pode ser uma data/hora passada",
+      "cancelUntilPast": "Cancelar até não pode ser uma data/hora passada"
+    }
   }
 }

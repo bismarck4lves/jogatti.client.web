@@ -15,7 +15,8 @@ export interface CreateGatheringPayload {
   min_players?: number;
   has_waitlist: boolean;
   pay_after_confirmation: boolean;
-  payment_methods: string;
+  pix_key: string;
+  pix_key_type: string;
   price_per_hour: string;
   cancel_until?: string;
   pay_until?: string;

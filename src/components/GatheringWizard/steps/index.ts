@@ -1,21 +1,26 @@
 import * as yup from "yup";
-import WhenStep, { whenStepSchema, whenStepFields } from "./WhenStep";
-import WhereStep, { whereStepSchema, whereStepFields } from "./WhereStep";
-import SlotsStep, { slotsStepSchema, slotsStepFields } from "./SlotsStep";
-import PaymentStep, { paymentStepSchema, paymentStepFields } from "./PaymentStep";
-import CancellationStep, { cancellationStepSchema, cancellationStepFields } from "./CancellationStep";
+import type { TFunction } from "i18next";
+import WhenStep, { createWhenStepSchema, whenStepFields } from "./WhenStep";
+import WhereStep, { createWhereStepSchema, whereStepFields } from "./WhereStep";
+import SlotsStep, { createSlotsStepSchema, slotsStepFields } from "./SlotsStep";
+import PaymentStep, { createPaymentStepSchema, paymentStepFields } from "./PaymentStep";
+import CancellationStep, { createCancellationStepSchema, cancellationStepFields } from "./CancellationStep";
+import ReviewStep from "./ReviewStep";
 
-export const schema = whenStepSchema
-  .concat(whereStepSchema)
-  .concat(slotsStepSchema)
-  .concat(paymentStepSchema)
-  .concat(cancellationStepSchema);
+export const createSchema = (t: TFunction) =>
+  createWhenStepSchema(t)
+    .concat(createWhereStepSchema(t))
+    .concat(createSlotsStepSchema(t))
+    .concat(createPaymentStepSchema(t))
+    .concat(createCancellationStepSchema(t));
 
-export type FormData = yup.InferType<typeof schema>;
+export type FormData = yup.InferType<ReturnType<typeof createSchema>>;
+
+export type StepId = "when" | "where" | "slots" | "payment" | "cancellation" | "review";
 
 export interface GatheringStep {
-  id: string;
-  title: string;
+  id: StepId;
+  titleKey: string;
   fields: (keyof FormData)[];
   Component: React.ComponentType;
 }
@@ -23,32 +28,38 @@ export interface GatheringStep {
 export const STEPS: GatheringStep[] = [
   {
     id: "when",
-    title: "Quando vai acontecer o evento?",
+    titleKey: "gatheringWizard.when.title",
     fields: [...whenStepFields],
     Component: WhenStep,
   },
   {
     id: "where",
-    title: "Onde vai ser o encontro?",
+    titleKey: "gatheringWizard.where.title",
     fields: [...whereStepFields],
     Component: WhereStep,
   },
   {
     id: "slots",
-    title: "Quantas vagas vamos abrir?",
+    titleKey: "gatheringWizard.slots.title",
     fields: [...slotsStepFields],
     Component: SlotsStep,
   },
   {
     id: "payment",
-    title: "Como vai funcionar o pagamento?",
+    titleKey: "gatheringWizard.payment.title",
     fields: [...paymentStepFields],
     Component: PaymentStep,
   },
   {
     id: "cancellation",
-    title: "Qual o prazo pra cancelar?",
+    titleKey: "gatheringWizard.cancellation.title",
     fields: [...cancellationStepFields],
     Component: CancellationStep,
+  },
+  {
+    id: "review",
+    titleKey: "gatheringWizard.review.title",
+    fields: [],
+    Component: ReviewStep,
   },
 ];

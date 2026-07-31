@@ -1,7 +1,7 @@
 import { CoreGathering } from "services/gatheringService";
 import { toDateInputValue, toTimeInputValue } from "utils/date";
 import type { FormData } from "./steps";
-import type { PaymentMethod } from "./steps/PaymentStep";
+import type { PixKeyType } from "utils/pixKey";
 
 export function mapGatheringToFormData(gathering: CoreGathering): Partial<FormData> {
   const isHours = gathering.duration_minutes % 60 === 0;
@@ -17,7 +17,8 @@ export function mapGatheringToFormData(gathering: CoreGathering): Partial<FormDa
     minPlayers: gathering.min_players,
     hasWaitlist: gathering.has_waitlist,
     payAfterConfirmation: gathering.pay_after_confirmation,
-    paymentMethods: gathering.payment_methods.split(",").filter(Boolean) as PaymentMethod[],
+    pixKey: gathering.pix_key,
+    pixKeyType: gathering.pix_key_type as PixKeyType,
     pricePerHour: Number(gathering.price_per_hour),
     cancelUntilDate: gathering.cancel_until ? toDateInputValue(gathering.cancel_until) : undefined,
     cancelUntilTime: gathering.cancel_until ? toTimeInputValue(gathering.cancel_until) : undefined,

@@ -15,5 +15,6 @@ export default {
   public: {
     signIn: "/login",
     joinGroup: "/join-group/:code",
+    impersonate: "/admin/impersonate",
   },
 };

@@ -8,12 +8,12 @@ import PageToolbar from "components/ui/PageToolbar";
 import Copy from "components/ui/Copy";
 import GatheringWizard from "components/GatheringWizard";
 import { mapGatheringToFormData } from "components/GatheringWizard/mapGatheringToFormData";
-import { switchSx } from "components/GatheringWizard/fieldStyles";
 import type { FormData } from "components/GatheringWizard/steps";
 import gatheringService, { CoreGathering, GatheringLocation } from "services/gatheringService";
 import gatheringKeys from "queryKeys/gatheringKeys";
 import { colors } from "theme";
 import { combineDateTimeToIso, toDateInputValue, toTimeInputValue } from "utils/date";
+import type { PixKeyType } from "utils/pixKey";
 
 // Same weekday and time of day as `original`, on the closest occurrence from `from` onward.
 function getNextOccurrenceOfWeekday(original: Date, from: Date): Date {
@@ -58,6 +58,7 @@ export default function NewGathering() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [reuseLastGathering, setReuseLastGathering] = useState(false);
+  const [isShowingResult, setIsShowingResult] = useState(false);
 
   const { data: lastGathering } = useQuery({
     queryKey: gatheringKeys.last(groupId!),
@@ -65,7 +66,13 @@ export default function NewGathering() {
     enabled: !!groupId,
   });
 
-  const { mutate, isPending } = useMutation({
+  // The pix key always defaults to the last registered one, independent of the
+  // "reuse last gathering" toggle below.
+  const pixDefaults: Partial<FormData> | undefined = lastGathering
+    ? { pixKey: lastGathering.pix_key, pixKeyType: lastGathering.pix_key_type as PixKeyType }
+    : undefined;
+
+  const { mutateAsync } = useMutation({
     mutationFn: (data: FormData) => {
       const durationMinutes = data.durationUnit === "hours" ? data.duration * 60 : data.duration;
       return gatheringService.create(groupId!, {
@@ -77,7 +84,8 @@ export default function NewGathering() {
         min_players: data.minPlayers,
         has_waitlist: data.hasWaitlist ?? false,
         pay_after_confirmation: data.payAfterConfirmation ?? false,
-        payment_methods: data.paymentMethods.join(","),
+        pix_key: data.pixKey,
+        pix_key_type: data.pixKeyType,
         price_per_hour: data.pricePerHour.toFixed(2),
         cancel_until: combineDateTimeToIso(data.cancelUntilDate, data.cancelUntilTime),
         pay_until: combineDateTimeToIso(data.payUntilDate, data.payUntilTime),
@@ -87,34 +95,39 @@ export default function NewGathering() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: gatheringKeys.all(groupId!) });
-      navigate(-1);
     },
     onError: (error) => console.error("Failed to create gathering:", error),
   });
 
   return (
     <ProtectedContainer>
-      <PageToolbar title={t("groupDetail.newGathering")} back={() => navigate(-1)} />
+      {!isShowingResult && (
+        <>
+          <PageToolbar title={t("groupDetail.newGathering")} back={() => navigate(-1)} />
 
-      {lastGathering && (
-        <Box sx={{ mb: 2 }}>
-          <FormControlLabel
-            label={<Copy text="Usar dados do último evento" color={colors.textSecondary} size="normal" />}
-            control={
-              <Switch
-                checked={reuseLastGathering}
-                onChange={(e) => setReuseLastGathering(e.target.checked)}
-                sx={switchSx}
+          {lastGathering && (
+            <Box sx={{ mb: 2 }}>
+              <FormControlLabel
+                label={<Copy text={t("gatheringWizard.reuseLastGathering")} color={colors.textSecondary} size="normal" />}
+                control={
+                  <Switch
+                    checked={reuseLastGathering}
+                    onChange={(e) => setReuseLastGathering(e.target.checked)}
+                  />
+                }
               />
-            }
-          />
-        </Box>
+            </Box>
+          )}
+        </>
       )}
 
       <GatheringWizard
-        defaultValues={reuseLastGathering && lastGathering ? getPrefillFromLastGathering(lastGathering) : undefined}
-        onSubmit={(data) => mutate(data)}
-        isPending={isPending}
+        defaultValues={reuseLastGathering && lastGathering ? getPrefillFromLastGathering(lastGathering) : pixDefaults}
+        onSubmit={async (data) => {
+          await mutateAsync(data);
+        }}
+        onFinish={() => navigate(-1)}
+        onResultVisibleChange={setIsShowingResult}
       />
     </ProtectedContainer>
   );

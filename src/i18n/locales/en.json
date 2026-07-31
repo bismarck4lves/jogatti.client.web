@@ -131,6 +131,9 @@
     "addCard": "+ Add another card",
     "confirm": "Confirm and pay"
   },
+  "impersonate": {
+    "invalidToken": "This link is invalid or has expired."
+  },
   "joinGroup": {
     "signInToContinue": "Sign in to join this group.",
     "pending": "Your request is pending approval from the group admin. You'll be notified as soon as it's answered.",
@@ -157,5 +160,100 @@
     "editTitle": "Edit photo",
     "send": "Send",
     "sending": "Sending..."
+  },
+  "gatheringWizard": {
+    "stepLabel": "Step {{current}} of {{total}}",
+    "back": "Back",
+    "next": "Next",
+    "createEvent": "Create event",
+    "saveChanges": "Save changes",
+    "reuseLastGathering": "Use data from last event",
+    "pastGatheringWarning": "Events that already happened can't be edited",
+    "when": {
+      "title": "When will the event happen?",
+      "dateLabel": "Date",
+      "timeLabel": "Time",
+      "durationLabel": "Duration",
+      "quantityLabel": "Amount",
+      "hours": "hours",
+      "minutes": "minutes"
+    },
+    "where": {
+      "title": "Where will the gathering be?",
+      "nameLabel": "Location name",
+      "addressLabel": "Address (optional)",
+      "mapLabel": "Map link (optional)",
+      "courtLabel": "Court"
+    },
+    "slots": {
+      "title": "How many spots will you open?",
+      "maxLabel": "Max",
+      "minLabel": "Min",
+      "waitlistLabel": "Has waitlist?"
+    },
+    "payment": {
+      "title": "How will payment work?",
+      "methods": {
+        "pix": "PIX",
+        "credit": "Credit",
+        "debit": "Debit"
+      },
+      "pixKeyLabel": "Pix key",
+      "pixKeyTypeLabel": "Key type",
+      "pixKeyTypes": {
+        "cpf": "CPF",
+        "cnpj": "CNPJ",
+        "email": "Email",
+        "phone": "Phone",
+        "random": "Random"
+      },
+      "priceLabel": "Price per hour",
+      "payAfterConfirmationLabel": "Pay after admin confirmation",
+      "payUntilLabel": "Pay until",
+      "dateLabel": "Date",
+      "timeLabel": "Time",
+      "simulationTitle": "Price simulation",
+      "hourValue": "Hourly rate",
+      "totalHours": "Total hours",
+      "totalValue": "Total amount",
+      "serviceFee": "Service fee",
+      "perParticipant": "Amount per participant",
+      "rangeLabel": "{{low}} to {{high}}"
+    },
+    "cancellation": {
+      "title": "What's the cancellation deadline?",
+      "cancelUntilLabel": "Cancel until",
+      "dateLabel": "Date",
+      "timeLabel": "Time"
+    },
+    "review": {
+      "title": "Review before finishing",
+      "edit": "Edit",
+      "yes": "Yes",
+      "no": "No"
+    },
+    "result": {
+      "loading": "Creating your event...",
+      "success": "Event created successfully",
+      "loadingEdit": "Saving changes...",
+      "successEdit": "Changes saved successfully",
+      "close": "Close",
+      "error": "Something went wrong. Try again."
+    },
+    "validation": {
+      "requiredNumber": "Enter a number",
+      "dateRequired": "Enter the date",
+      "timeRequired": "Enter the time",
+      "dateTimePast": "Date and time can't be in the past",
+      "durationRequired": "Enter the duration",
+      "locationNameRequired": "Enter the location name",
+      "minMaxPlayers": "Min can't be greater than max",
+      "pixKeyRequired": "Enter your pix key",
+      "pixKeyInvalid": "Pix key isn't valid for the selected type",
+      "pixKeyTypeRequired": "Select the key type",
+      "priceRequired": "Enter the price per hour",
+      "payUntilPast": "Pay until can't be a past date/time",
+      "cancelUntilPast": "Cancel until can't be a past date/time"
+    }
   }
 }

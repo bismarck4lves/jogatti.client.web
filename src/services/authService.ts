@@ -1,6 +1,7 @@
+import axios from "axios";
 import { signInWithPopup, signOut } from "firebase/auth";
 import { auth, googleProvider, appleProvider, facebookProvider } from "./firebase";
-import api from "./api";
+import api, { API_URL } from "./api";
 
 interface AuthResponse {
   access: string;
@@ -44,6 +45,14 @@ export const signInWithFacebook = async (): Promise<AuthResponse> => {
 };
 
 export const isAuthenticated = (): boolean => !!localStorage.getItem("token");
+
+// Validates a token against the API without relying on the shared `api`
+// instance, whose request interceptor would override the Authorization
+// header with whatever token is already stored in localStorage.
+export const getMe = (token: string): Promise<unknown> =>
+  axios
+    .get(`${API_URL}v1/auth/me/`, { headers: { Authorization: `Bearer ${token}` } })
+    .then((res) => res.data);
 
 export const logout = async (): Promise<void> => {
   localStorage.removeItem("token");

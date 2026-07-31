@@ -15,21 +15,6 @@ import { colors } from "theme";
 
 type Visibility = "private" | "public";
 
-const fieldSx = {
-  "& .MuiOutlinedInput-root": {
-    color: colors.textPrimary,
-    borderRadius: "12px",
-    "& fieldset": { borderColor: colors.textMuted },
-    "&:hover fieldset": { borderColor: colors.textSecondary },
-    "&.Mui-focused fieldset": { borderColor: colors.accent },
-  },
-};
-
-const switchSx = {
-  "& .MuiSwitch-switchBase.Mui-checked": { color: colors.accent },
-  "& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track": { backgroundColor: colors.accent },
-};
-
 interface Props {
   group: Group;
   open: boolean;
@@ -112,7 +97,6 @@ export default function ShareGroupSheet({ group, open, onClose }: Props) {
             <Switch
               checked={visibility === "public"}
               onChange={(e) => handleVisibilityChange(e.target.checked)}
-              sx={switchSx}
             />
           )}
         </Box>
@@ -122,7 +106,6 @@ export default function ShareGroupSheet({ group, open, onClose }: Props) {
           onChange={(e) => setLinkValue(e.target.value)}
           fullWidth
           size="small"
-          sx={fieldSx}
           InputProps={{
             endAdornment: (
               <InputAdornment position="end">

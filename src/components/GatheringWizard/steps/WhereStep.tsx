@@ -1,62 +1,42 @@
 import * as yup from "yup";
 import { useFormContext } from "react-hook-form";
-import { TextField } from "@mui/material";
-import { fieldSx } from "../fieldStyles";
+import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
+import { Box } from "@mui/material";
+import TextField from "components/Shared/TextField";
 import type { FormData } from "./index";
+import { useWizardStep } from "../WizardStepContext";
+import StepFooter from "./StepFooter";
 
-export const whereStepSchema = yup.object({
-  location: yup
-    .object({
-      name: yup.string().required("Informe o nome do local"),
-      address: yup.string(),
-      map_url: yup.string(),
-    })
-    .required(),
-  court: yup.string(),
-});
+export const createWhereStepSchema = (t: TFunction) =>
+  yup.object({
+    location: yup
+      .object({
+        name: yup.string().required(t("gatheringWizard.validation.locationNameRequired")),
+        address: yup.string(),
+        map_url: yup.string(),
+      })
+      .required(),
+    court: yup.string(),
+  });
 
 export const whereStepFields = ["location", "court"] as const;
 
 export default function WhereStep() {
-  const {
-    register,
-    formState: { errors },
-  } = useFormContext<FormData>();
+  const { control } = useFormContext<FormData>();
+  const { t } = useTranslation();
+  const { goTo, editable } = useWizardStep();
 
   return (
     <>
-      <TextField
-        label="Nome do local"
-        fullWidth
-        {...register("location.name")}
-        error={!!errors.location?.name}
-        helperText={errors.location?.name?.message}
-        sx={fieldSx}
-      />
-      <TextField
-        label="Endereço (opcional)"
-        fullWidth
-        {...register("location.address")}
-        error={!!errors.location?.address}
-        helperText={errors.location?.address?.message}
-        sx={fieldSx}
-      />
-      <TextField
-        label="Link do mapa (opcional)"
-        fullWidth
-        {...register("location.map_url")}
-        error={!!errors.location?.map_url}
-        helperText={errors.location?.map_url?.message}
-        sx={fieldSx}
-      />
-      <TextField
-        label="Quadra"
-        fullWidth
-        {...register("court")}
-        error={!!errors.court}
-        helperText={errors.court?.message}
-        sx={fieldSx}
-      />
+      <Box sx={{ display: "flex", flexDirection: "column", gap: 2.5, mb: 4, opacity: editable ? 1 : 0.6, pointerEvents: editable ? "auto" : "none" }}>
+        <TextField name="location.name" control={control} label={t("gatheringWizard.where.nameLabel")} fullWidth />
+        <TextField name="location.address" control={control} label={t("gatheringWizard.where.addressLabel")} fullWidth />
+        <TextField name="location.map_url" control={control} label={t("gatheringWizard.where.mapLabel")} fullWidth />
+        <TextField name="court" control={control} label={t("gatheringWizard.where.courtLabel")} fullWidth />
+      </Box>
+
+      <StepFooter onBack={() => goTo("when")} onNext={() => goTo("slots", whereStepFields)} />
     </>
   );
 }

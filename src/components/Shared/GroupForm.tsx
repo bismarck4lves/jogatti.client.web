@@ -11,11 +11,6 @@ import { GroupIcon } from "components/ui/icons";
 import { Group } from "interfaces/group";
 import { colors } from "theme";
 
-const switchSx = {
-  "& .MuiSwitch-switchBase.Mui-checked": { color: colors.accent },
-  "& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track": { backgroundColor: colors.accent },
-};
-
 const schema = yup.object({
   name: yup.string().required("Informe o nome do grupo"),
   picture: yup.string().nullable().optional(),
@@ -96,7 +91,6 @@ const GroupForm = forwardRef<GroupFormHandle, Props>(function GroupForm(
                 <Switch
                   checked={!!field.value}
                   onChange={(e) => field.onChange(e.target.checked)}
-                  sx={switchSx}
                 />
               )}
             />

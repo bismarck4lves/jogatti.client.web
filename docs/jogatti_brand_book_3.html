@@ -1,0 +1,3164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jogatti · Brand Book</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0A0B;
+    --surface: #121214;
+    --surface-2: #1A1A1D;
+    --surface-3: #232328;
+    --border: #2A2A30;
+    --border-strong: #3A3A42;
+    --text: #F5F5F0;
+    --text-dim: #A1A1A8;
+    --text-mute: #6B6B72;
+    --accent: #E8B86F;
+    --accent-warm: #D89A4A;
+    --accent-deep: #8C6B3F;
+    --success: #7FB069;
+    --error: #C75A4A;
+    --info: #5B8AB5;
+    --display: 'Familjen Grotesk', 'Geist', system-ui, sans-serif;
+    --sans: 'Geist', system-ui, sans-serif;
+    --mono: 'Geist Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.5;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+  /* Tabular nums em valores */
+  .value, .amount, .card-value, .otp-input, .receipt-row .val,
+  .token-hex, .stat-num, .swatch-hex {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+
+  /* Grain */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ============================================ */
+  /* NAV */
+  /* ============================================ */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: rgba(10, 10, 11, 0.75);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 16px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .nav-brand {
+    font-family: var(--mono);
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-brand .dot {
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--accent);
+  }
+  .nav-links {
+    display: flex;
+    gap: 4px;
+    list-style: none;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-mute);
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: all 0.2s;
+  }
+  .nav-links a:hover {
+    color: var(--text);
+    background: var(--surface-2);
+  }
+  @media (max-width: 1100px) {
+    .nav-inner { padding: 14px 20px; }
+    .nav-links { display: none; }
+  }
+
+  /* ============================================ */
+  /* SECTIONS */
+  /* ============================================ */
+  section {
+    padding: 120px 32px 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+  @media (max-width: 768px) {
+    section { padding: 100px 20px 60px; }
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.5px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1, h2, h3 {
+    font-family: var(--display);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  h1 { font-size: clamp(56px, 10vw, 128px); }
+  h2 {
+    font-size: clamp(40px, 6vw, 72px);
+    margin-bottom: 32px;
+  }
+  h3 {
+    font-size: clamp(24px, 3vw, 32px);
+    margin-bottom: 16px;
+    letter-spacing: -0.025em;
+  }
+  .accent { color: var(--accent); font-weight: 900; }
+
+  p {
+    color: var(--text-dim);
+    font-size: 16px;
+    max-width: 65ch;
+    line-height: 1.5;
+  }
+
+  .section-divider {
+    border-top: 1px solid var(--border);
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ============================================ */
+  /* LOGO COMPONENT (reusável) */
+  /* ============================================ */
+  /* O wordmark "jogatti" com barra unificada nos "tt" */
+  .jogatti-logo {
+    display: inline-flex;
+    align-items: baseline;
+    font-family: var(--display);
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    font-size: 80px;
+    user-select: none;
+  }
+  .jogatti-logo .joga {
+    color: inherit;
+  }
+  .jogatti-logo .tt-block {
+    position: relative;
+    display: inline-block;
+    width: 1.13em;
+    height: 0.92em;
+    margin-left: -0.04em;
+  }
+  .jogatti-logo .tt-stem-1,
+  .jogatti-logo .tt-stem-2 {
+    position: absolute;
+    width: 0.11em;
+    background: currentColor;
+    border-radius: 2px;
+  }
+  .jogatti-logo .tt-stem-1 {
+    left: 0;
+    top: 0;
+    height: 0.92em;
+  }
+  .jogatti-logo .tt-stem-2 {
+    left: 0.46em;
+    top: 0;
+    height: 0.92em;
+  }
+  .jogatti-logo .tt-bar {
+    position: absolute;
+    height: 0.11em;
+    background: currentColor;
+    border-radius: 2px;
+    left: -0.13em;
+    top: 0.16em;
+    width: 0.84em;
+  }
+  .jogatti-logo .i-letter {
+    margin-left: 0.02em;
+  }
+  /* Versão com barra em accent */
+  .jogatti-logo.bar-accent .tt-bar {
+    background: var(--accent);
+  }
+  /* Versão dark wrapper */
+  .jogatti-logo.dark { color: var(--text); }
+  .jogatti-logo.light { color: var(--bg); }
+
+
+  /* ============================================ */
+  /* LOGO COMO SVG EXTERNO (assets oficiais) */
+  /* ============================================ */
+  .jogatti-svg {
+    display: inline-block;
+    vertical-align: middle;
+    height: 48px;
+    width: auto;
+    user-select: none;
+  }
+  .jogatti-svg-mark {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .brand-svg-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ============================================ */
+  /* MARK (símbolo isolado: tt cruzados) */
+  /* ============================================ */
+  .jogatti-mark {
+    display: inline-block;
+    position: relative;
+    color: var(--text);
+  }
+  .jogatti-mark svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ============================================ */
+  /* HERO */
+  /* ============================================ */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-watermark {
+    position: absolute;
+    bottom: -40px;
+    right: -20px;
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(180px, 32vw, 420px);
+    color: var(--surface-2);
+    line-height: 0.85;
+    pointer-events: none;
+    z-index: -1;
+    white-space: nowrap;
+    letter-spacing: -0.06em;
+  }
+  .hero-meta {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-mute);
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 64px;
+  }
+  .hero-meta span:not(:last-child)::after {
+    content: '·';
+    margin-left: 24px;
+    color: var(--accent);
+  }
+  .hero-logo-wrap {
+    margin: 32px 0 24px;
+  }
+  .hero-sub {
+    font-size: clamp(18px, 2.2vw, 24px);
+    color: var(--text-dim);
+    max-width: 680px;
+    margin-top: 32px;
+    line-height: 1.4;
+  }
+  .hero-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 56px;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    background: var(--surface);
+  }
+
+  /* ============================================ */
+  /* TOC */
+  /* ============================================ */
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 48px;
+  }
+  .toc-item {
+    background: var(--surface);
+    padding: 32px 28px;
+    transition: background 0.3s;
+    display: block;
+    cursor: pointer;
+  }
+  .toc-item:hover { background: var(--surface-2); }
+  .toc-item .num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
+  }
+  .toc-item .title {
+    font-family: var(--display);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  .toc-item .desc {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  /* ============================================ */
+  /* BRAND STORY (Seção 00) */
+  /* ============================================ */
+  .brand-hero {
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 80px 60px;
+    margin-top: 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  @media (max-width: 640px) {
+    .brand-hero { padding: 60px 24px; border-radius: 12px; }
+  }
+  .brand-hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(232,184,111,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .brand-hero-logo {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 32px;
+  }
+  .brand-hero h3 {
+    font-family: var(--display);
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 16px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .brand-hero h3 .em { color: var(--accent); font-weight: 900; }
+  .brand-hero p {
+    font-size: 16px;
+    color: var(--text-dim);
+    line-height: 1.6;
+    max-width: 540px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  /* Concept story */
+  .concept-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 64px;
+    align-items: center;
+  }
+  @media (max-width: 900px) {
+    .concept-grid { grid-template-columns: 1fr; gap: 40px; }
+  }
+  .concept-visual {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 60px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .concept-visual::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center bottom, rgba(232,184,111,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .concept-info h3 {
+    font-family: var(--display);
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+  .concept-info h3 .em { color: var(--accent); font-weight: 900; }
+  .concept-info p {
+    font-size: 15px;
+    color: var(--text-dim);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  .concept-info .quote {
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    border-left: 2px solid var(--accent);
+    padding-left: 20px;
+    margin-top: 24px;
+  }
+
+  /* Reading layers */
+  .layers-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 48px;
+  }
+  .layer {
+    background: var(--surface);
+    padding: 28px 32px;
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  @media (max-width: 640px) {
+    .layer { grid-template-columns: 1fr; gap: 8px; padding: 24px; }
+  }
+  .layer .num {
+    font-family: var(--display);
+    font-weight: 900;
+    color: var(--accent);
+    font-size: 40px;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .layer h4 {
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+  .layer p {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.55;
+  }
+
+  /* Anatomy callout */
+  .anatomy-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 60px;
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  @media (max-width: 900px) {
+    .anatomy-block { grid-template-columns: 1fr; padding: 40px 24px; gap: 24px; }
+  }
+  .anatomy-svg {
+    width: 100%;
+  }
+  .anatomy-info h4 {
+    font-family: var(--display);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 16px;
+    letter-spacing: -0.025em;
+  }
+  .anatomy-info .spec-list {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px 20px;
+    margin-top: 24px;
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+  .anatomy-info .spec-list .key {
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .anatomy-info .spec-list .val {
+    color: var(--text);
+  }
+
+  /* Variations grid */
+  .variations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-top: 48px;
+  }
+  .variation-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .variation-display {
+    padding: 48px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 160px;
+  }
+  .variation-display.light { background: #FBFAF7; }
+  .variation-display.dark { background: #0A0A0B; }
+  .variation-display.amber { background: var(--accent); }
+  .variation-info {
+    padding: 18px 22px;
+    border-top: 1px solid var(--border);
+  }
+  .variation-info .vname {
+    font-family: var(--display);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+    letter-spacing: -0.02em;
+  }
+  .variation-info .vrole {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* App icon grid */
+  .appicon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .appicon {
+    aspect-ratio: 1;
+    border-radius: 24%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  }
+  .appicon.dark { background: var(--bg); }
+  .appicon.light { background: #FBFAF7; border: 1px solid var(--border); }
+  .appicon.amber { background: var(--accent); }
+  .appicon-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-mute);
+    text-align: center;
+    margin-top: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .appicon-wrap { text-align: center; }
+
+  /* Usage do/dont */
+  .usage-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 32px;
+  }
+  @media (max-width: 768px) {
+    .usage-grid { grid-template-columns: 1fr; }
+  }
+  .usage-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .usage-visual {
+    padding: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    position: relative;
+  }
+  .usage-card.do .usage-visual { background: #FBFAF7; }
+  .usage-card.dont .usage-visual {
+    background: #FBFAF7;
+    position: relative;
+  }
+  .usage-card.dont .usage-visual::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 49%, var(--error) 49%, var(--error) 51%, transparent 51%);
+    opacity: 0.6;
+    pointer-events: none;
+  }
+  .usage-info {
+    padding: 20px 24px;
+    border-top: 1px solid var(--border);
+  }
+  .usage-card .label {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .usage-card.do .label { color: var(--success); }
+  .usage-card.dont .label { color: var(--error); }
+  .usage-card h4 {
+    font-family: var(--display);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+    letter-spacing: -0.02em;
+  }
+  .usage-card p {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  /* Scale grid */
+  .scale-row-logo {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 40px;
+    margin-top: 48px;
+    display: flex;
+    gap: 40px;
+    align-items: baseline;
+    flex-wrap: wrap;
+    justify-content: space-around;
+  }
+  @media (max-width: 640px) {
+    .scale-row-logo { padding: 32px 20px; gap: 24px; }
+  }
+  .scale-item {
+    text-align: center;
+  }
+  .scale-item .label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 12px;
+  }
+
+  /* ============================================ */
+  /* COLOR PALETTE */
+  /* ============================================ */
+  .color-section {
+    margin-top: 48px;
+  }
+  .color-section h4 {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+    margin-top: 40px;
+  }
+  .color-section h4:first-child { margin-top: 0; }
+
+  .color-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .color-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+  .color-card:hover { transform: translateY(-2px); }
+  .color-swatch {
+    height: 120px;
+    position: relative;
+  }
+  .color-info {
+    padding: 16px;
+  }
+  .color-info .name {
+    font-family: var(--display);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+  .color-info .role {
+    font-size: 12px;
+    color: var(--text-mute);
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+  .swatch-hex {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    display: block;
+  }
+  .swatch-rgb {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-mute);
+    display: block;
+    margin-top: 2px;
+  }
+
+  .accent-feature {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: center;
+  }
+  @media (max-width: 768px) {
+    .accent-feature { grid-template-columns: 1fr; padding: 24px; }
+  }
+  .accent-feature .swatch-big {
+    height: 260px;
+    background: var(--accent);
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  .accent-feature .swatch-big::after {
+    content: 'amber';
+    position: absolute;
+    bottom: 16px;
+    right: 20px;
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 60px;
+    color: rgba(10,10,11,0.15);
+    letter-spacing: -0.04em;
+  }
+  .accent-feature .info h3 {
+    font-family: var(--display);
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--text);
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .accent-feature .info p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  .accent-feature .info .specs {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px 16px;
+    font-family: var(--mono);
+    font-size: 11px;
+    margin-top: 16px;
+  }
+  .accent-feature .info .specs .key { color: var(--text-mute); }
+  .accent-feature .info .specs .val { color: var(--text); }
+
+  /* ============================================ */
+  /* TYPOGRAPHY */
+  /* ============================================ */
+  .type-spec {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    padding: 40px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  @media (max-width: 640px) {
+    .type-spec { padding: 28px 24px; }
+  }
+  .type-spec .role-tag {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--bg);
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 24px;
+    font-weight: 600;
+  }
+  .type-spec .role-tag.body { background: var(--surface-3); color: var(--text); }
+  .type-spec .role-tag.mono { background: var(--info); color: var(--text); }
+  .type-spec .sample-display {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(48px, 7vw, 88px);
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    color: var(--text);
+    margin-bottom: 24px;
+  }
+  .type-spec .sample-display .em {
+    font-weight: 900;
+    color: var(--accent);
+  }
+  .type-spec .sample-body {
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--text-dim);
+    max-width: 580px;
+    margin-bottom: 24px;
+  }
+  .type-spec .sample-mono {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--accent);
+    margin-bottom: 24px;
+    display: block;
+  }
+  .type-spec .meta-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+  .type-spec .meta-row .meta-key {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  .type-spec .meta-row .meta-val {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text);
+  }
+
+  .scale-table {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--surface);
+    margin-top: 32px;
+  }
+  .scale-row {
+    display: grid;
+    grid-template-columns: 110px 110px 80px 1fr;
+    align-items: baseline;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+    gap: 16px;
+  }
+  .scale-row:last-child { border-bottom: 0; }
+  @media (max-width: 768px) {
+    .scale-row {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      padding: 16px;
+    }
+    .scale-row .sample {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      margin-top: 8px;
+    }
+  }
+  .scale-row .name {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .scale-row .size {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text);
+  }
+  .scale-row .weight {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-mute);
+  }
+  .scale-row .sample {
+    font-family: var(--display);
+    color: var(--text);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .scale-row .sample.body { font-family: var(--sans); letter-spacing: 0; }
+  .scale-row .sample.mono { font-family: var(--mono); letter-spacing: 0; }
+
+  .do-dont-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 32px;
+  }
+  @media (max-width: 768px) {
+    .do-dont-grid { grid-template-columns: 1fr; }
+  }
+  .do-dont-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .do-dont-card .label {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+  }
+  .do-dont-card.do .label { color: var(--success); }
+  .do-dont-card.dont .label { color: var(--error); }
+  .do-dont-card .sample {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 28px;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+  .do-dont-card .desc {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  /* ============================================ */
+  /* TOKENS */
+  /* ============================================ */
+  .tokens-table {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 32px;
+    background: var(--surface);
+  }
+  .token-row {
+    display: grid;
+    grid-template-columns: 40px 1fr 1fr 1fr;
+    align-items: center;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+    gap: 16px;
+  }
+  .token-row:last-child { border-bottom: 0; }
+  @media (max-width: 768px) {
+    .token-row { grid-template-columns: 32px 1fr; grid-template-rows: auto auto auto; }
+    .token-row .preview { grid-row: 1 / 4; }
+    .token-row .token-hex,
+    .token-row .token-role { grid-column: 2; }
+  }
+  .token-row .preview {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+  .token-row .token-name {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text);
+  }
+  .token-row .token-hex {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .token-row .token-role {
+    font-size: 12px;
+    color: var(--text-mute);
+  }
+
+  /* ============================================ */
+  /* PRINCIPLES */
+  /* ============================================ */
+  .principles {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 48px;
+  }
+  .principle {
+    background: var(--surface);
+    padding: 32px;
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 24px;
+    align-items: start;
+    transition: background 0.3s;
+  }
+  .principle:hover { background: var(--surface-2); }
+  .principle .num {
+    font-family: var(--display);
+    font-weight: 900;
+    color: var(--accent);
+    font-size: 56px;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .principle h4 {
+    font-family: var(--display);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 12px;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  .principle p {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+  @media (max-width: 640px) {
+    .principle {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding: 24px;
+    }
+    .principle .num { font-size: 40px; }
+  }
+
+  /* ============================================ */
+  /* VOICE */
+  /* ============================================ */
+  .voice-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 32px;
+  }
+  @media (max-width: 768px) {
+    .voice-grid { grid-template-columns: 1fr; }
+  }
+  .voice-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+  }
+  .voice-card .label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+  }
+  .voice-card.bad .label { color: var(--error); }
+  .voice-card.good .label { color: var(--success); }
+  .voice-card .quote {
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 8px;
+    letter-spacing: -0.025em;
+  }
+  .voice-card.bad .quote { color: #C75A4A; }
+  .voice-card .why {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+  .context-table {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 40px;
+    background: var(--surface);
+  }
+  .context-row {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+    gap: 20px;
+    align-items: start;
+  }
+  .context-row:last-child { border-bottom: 0; }
+  @media (max-width: 640px) {
+    .context-row {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+  }
+  .context-row .ctx-name {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding-top: 4px;
+  }
+  .context-row .ctx-example {
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .context-row .ctx-desc {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  /* ============================================ */
+  /* UI COMPONENTS */
+  /* ============================================ */
+  .ui-section {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .ui-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+  }
+  @media (max-width: 640px) {
+    .ui-block { padding: 24px 20px; }
+  }
+  .ui-block-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .ui-block-title {
+    font-family: var(--display);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.025em;
+  }
+  .ui-block-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .preview-light {
+    background: #FBFAF7;
+    border-radius: 12px;
+    padding: 32px;
+    color: #0A0A0B;
+  }
+  @media (max-width: 480px) {
+    .preview-light { padding: 24px 20px; }
+  }
+  .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .demo-btn {
+    padding: 14px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: var(--sans);
+  }
+  .demo-btn.primary { background: #0A0A0B; color: #FBFAF7; }
+  .demo-btn.accent-btn { background: #E8B86F; color: #0A0A0B; }
+  .demo-btn.ghost { background: transparent; color: #0A0A0B; border: 1px solid #E5E5E0; }
+  .demo-btn.danger { background: #C75A4A; color: #FBFAF7; }
+  .demo-field { margin-bottom: 16px; }
+  .demo-field-label {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: #6B6B72;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .demo-field-input {
+    width: 100%;
+    background: #FBFAF7;
+    border: 1px solid #E5E5E0;
+    border-radius: 8px;
+    padding: 13px 14px;
+    font-size: 15px;
+    color: #0A0A0B;
+    font-family: var(--sans);
+  }
+  .demo-field-input.focus {
+    border-color: #0A0A0B;
+    box-shadow: 0 0 0 3px rgba(10,10,11,0.06);
+  }
+  .demo-field-input.error { border-color: #C75A4A; }
+  .badge-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .demo-badge {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 5px 10px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    font-weight: 600;
+  }
+  .demo-badge.confirmed { background: rgba(127,176,105,0.15); color: #4A8B2C; }
+  .demo-badge.pending { background: rgba(232,184,111,0.15); color: #8C6B3F; }
+  .demo-badge.waitlist { background: rgba(91,138,181,0.15); color: #2E5C8C; }
+  .demo-badge.danger { background: rgba(199,90,74,0.15); color: #A8442F; }
+  .demo-badge.you { background: #0A0A0B; color: #FBFAF7; }
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+  }
+  .demo-stat { background: #F5F5F0; border-radius: 12px; padding: 18px; }
+  .demo-stat.dark { background: #0A0A0B; color: #FBFAF7; }
+  .demo-stat .stat-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: #6B6B72;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .demo-stat.dark .stat-label { color: #A1A1A8; }
+  .demo-stat .stat-num {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 1;
+    color: #0A0A0B;
+    letter-spacing: -0.03em;
+  }
+  .demo-stat.dark .stat-num { color: #FBFAF7; }
+  .demo-stat .stat-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #8C6B3F;
+    margin-top: 10px;
+  }
+  .demo-stat.dark .stat-meta { color: #E8B86F; }
+  .avatar-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .demo-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #E8B86F;
+    color: #0A0A0B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 18px;
+  }
+  .demo-avatar.dark { background: #0A0A0B; color: #FBFAF7; }
+  .demo-avatar.gray { background: #EAEAE5; color: #0A0A0B; }
+  .demo-avatar.lg { width: 64px; height: 64px; font-size: 26px; }
+  .demo-avatar.sm { width: 32px; height: 32px; font-size: 13px; }
+  .demo-toast {
+    background: #0A0A0B;
+    color: #FBFAF7;
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 360px;
+    margin-bottom: 8px;
+  }
+  .demo-toast .icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #E8B86F;
+    color: #0A0A0B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .demo-toast.success .icon { background: #7FB069; }
+  .demo-toast.error .icon { background: #C75A4A; color: #FBFAF7; }
+  .component-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .spacing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .space-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .space-card .visual {
+    background: rgba(232,184,111,0.15);
+    border: 1px dashed var(--accent-deep);
+    height: 60px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .space-card .visual::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    height: var(--bar-height, 4px);
+    width: 100%;
+    background: var(--accent);
+    transform: translateY(-50%);
+  }
+  .space-card .name {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .space-card .value {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-mute);
+  }
+  .radius-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .radius-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 24px;
+    border-radius: 10px;
+    text-align: center;
+  }
+  .radius-card .visual {
+    width: 80px;
+    height: 80px;
+    background: var(--accent);
+    margin: 0 auto 16px;
+  }
+  .radius-card .name {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .radius-card .value {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-mute);
+  }
+
+  /* ============================================ */
+  /* MOTION */
+  /* ============================================ */
+  .motion-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .motion-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .motion-card h4 {
+    font-family: var(--display);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+  .motion-card .desc {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+  .motion-card .specs {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(232,184,111,0.08);
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(232,184,111,0.15);
+  }
+
+  /* ============================================ */
+  /* CHECKLIST */
+  /* ============================================ */
+  .checklist {
+    margin-top: 48px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px;
+  }
+  @media (max-width: 640px) { .checklist { padding: 28px 24px; } }
+  .checklist-items {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .checklist-item {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+  .checklist-item .check {
+    width: 22px;
+    height: 22px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--bg);
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .checklist-item .text {
+    color: var(--text-dim);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .checklist-item .text strong { color: var(--text); font-weight: 600; }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 32px;
+    margin-top: 80px;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-mute);
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <span class="dot"></span>
+      <span>Jogatti · Brand Book</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#marca">marca</a></li>
+      <li><a href="#principios">princípios</a></li>
+      <li><a href="#paleta">paleta</a></li>
+      <li><a href="#tipografia">tipografia</a></li>
+      <li><a href="#voz">voz</a></li>
+      <li><a href="#ui">componentes</a></li>
+      <li><a href="#tokens">tokens</a></li>
+      <li><a href="#motion">motion</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-watermark">jogatti</div>
+
+  <div class="hero-meta">
+    <span>Brand Book</span>
+    <span>v1.0.0</span>
+    <span>Maio 2026</span>
+  </div>
+
+  <h1>O manual.<br>O <span class="accent">sistema.</span></h1>
+
+  <div class="hero-logo-wrap">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" width="800" height="240" role="img" aria-label="Jogatti" style="height:56px;">
+  <defs>
+    <style type="text/css">
+      @import url('https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@700&amp;display=swap');
+      .jogatti-text {
+        font-family: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif;
+        font-weight: 700;
+      }
+    </style>
+  </defs>
+
+  <rect width="800" height="240" fill="#0A0A0B"/>
+
+  <text x="40" y="180"
+        class="jogatti-text"
+        font-size="200"
+        letter-spacing="-12"
+        fill="#FBFAF7">joga</text>
+
+  <g transform="translate(485, 180)">
+    <rect x="0" y="-140" width="22" height="140" fill="#FBFAF7" rx="2"/>
+    <rect x="70" y="-140" width="22" height="140" fill="#FBFAF7" rx="2"/>
+    <rect x="-22" y="-117" width="136" height="22" fill="#FBFAF7" rx="2"/>
+    <rect x="142" y="-95" width="22" height="95" fill="#FBFAF7" rx="2"/>
+    <circle cx="153" cy="-125" r="13" fill="#FBFAF7"/>
+  </g>
+</svg>
+  </div>
+
+  <p class="hero-sub">Tudo que define como a Jogatti se mostra ao mundo: a marca, a paleta, a tipografia, o tom, os componentes. Não é decoração. É contrato. Quem mexer em qualquer tela do produto consulta aqui antes.</p>
+
+  <div class="hero-tags">
+    <span class="tag">Mobile-first</span>
+    <span class="tag">Dark-comfortable</span>
+    <span class="tag">PT-BR</span>
+    <span class="tag">Familjen Grotesk</span>
+    <span class="tag">Geist</span>
+    <span class="tag">WCAG AA</span>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- TOC -->
+<section>
+  <div class="section-label">Índice</div>
+  <h2>O que está<br>aqui <span class="accent">dentro.</span></h2>
+  <p>Oito capítulos. Cada um cobre uma camada do sistema. Lê em ordem na primeira vez. Depois usa como referência.</p>
+
+  <div class="toc-grid">
+    <a class="toc-item" href="#marca">
+      <div class="num">00 · MARCA</div>
+      <div class="title">Jogatti, a marca</div>
+      <div class="desc">O conceito, a construção, o sistema do wordmark, o símbolo isolado, as regras de uso. A peça que une o resto.</div>
+    </a>
+    <a class="toc-item" href="#principios">
+      <div class="num">01 · FUNDAMENTOS</div>
+      <div class="title">Princípios de design</div>
+      <div class="desc">As cinco regras inegociáveis que orientam qualquer decisão visual ou comportamental do produto.</div>
+    </a>
+    <a class="toc-item" href="#paleta">
+      <div class="num">02 · COR</div>
+      <div class="title">Paleta cromática</div>
+      <div class="desc">Sistema de cor completo: brand core, neutros, funcionais, e como aplicá-los com hierarquia clara.</div>
+    </a>
+    <a class="toc-item" href="#tipografia">
+      <div class="num">03 · TIPOGRAFIA</div>
+      <div class="title">Sistema tipográfico</div>
+      <div class="desc">Três famílias, escala completa, pesos e tracking. Familjen Grotesk no display, Geist no body, Geist Mono nos dados.</div>
+    </a>
+    <a class="toc-item" href="#voz">
+      <div class="num">04 · COPY</div>
+      <div class="title">Tom de voz</div>
+      <div class="desc">Como o produto fala com o usuário. Brasileiro afetivo, direto, sem clichê corporativo nem gíria datada.</div>
+    </a>
+    <a class="toc-item" href="#ui">
+      <div class="num">05 · COMPONENTES</div>
+      <div class="title">UI patterns</div>
+      <div class="desc">Botões, formulários, badges, avatares, toasts, stats. Os átomos que constroem qualquer tela do produto.</div>
+    </a>
+    <a class="toc-item" href="#tokens">
+      <div class="num">06 · TOKENS</div>
+      <div class="title">Design tokens</div>
+      <div class="desc">Variáveis CSS prontas para colar no projeto. Cores, espaçamentos, raios e sombras como contrato técnico.</div>
+    </a>
+    <a class="toc-item" href="#motion">
+      <div class="num">07 · MOTION</div>
+      <div class="title">Animação e timing</div>
+      <div class="desc">Curvas, durações, casos de uso. Movimento como reforço de hierarquia, nunca como ornamento.</div>
+    </a>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ============================================ -->
+<!-- SEÇÃO 00 · A MARCA JOGATTI -->
+<!-- ============================================ -->
+<section id="marca">
+  <div class="section-label">00 · A Marca</div>
+  <h2>Jogatti.<br>O nome <span class="accent">é a logo.</span></h2>
+  <p>Antes de qualquer cor, qualquer botão, qualquer copy: tem a marca. E a marca da Jogatti não é um símbolo abstrato genérico nem um escudo esportivo datado. É o próprio nome, com uma intervenção tipográfica única que carrega o conceito do produto. O que segue é como ela funciona, por que funciona, e como manter ela viva em qualquer aplicação.</p>
+
+  <!-- HERO da marca -->
+  <div class="brand-hero">
+    <div class="brand-hero-logo">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" width="800" height="240" role="img" aria-label="Jogatti" style="height:140px;">
+  <defs>
+    <style type="text/css">
+      @import url('https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@700&amp;display=swap');
+      .jogatti-text {
+        font-family: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif;
+        font-weight: 700;
+      }
+    </style>
+  </defs>
+
+  <rect width="800" height="240" fill="#0A0A0B"/>
+
+  <text x="40" y="180"
+        class="jogatti-text"
+        font-size="200"
+        letter-spacing="-12"
+        fill="#FBFAF7">joga</text>
+
+  <g transform="translate(485, 180)">
+    <rect x="0" y="-140" width="22" height="140" fill="#FBFAF7" rx="2"/>
+    <rect x="70" y="-140" width="22" height="140" fill="#FBFAF7" rx="2"/>
+    <rect x="-22" y="-117" width="136" height="22" fill="#FBFAF7" rx="2"/>
+    <rect x="142" y="-95" width="22" height="95" fill="#FBFAF7" rx="2"/>
+    <circle cx="153" cy="-125" r="13" fill="#FBFAF7"/>
+  </g>
+</svg>
+    </div>
+    <h3>Uma rede atravessa o nome.</h3>
+    <p>Os dois "t" de Jogatti compartilham uma única barra horizontal. Essa barra é a rede da quadra, a linha que divide os dois lados do jogo, o traço onde acontece a troca.</p>
+  </div>
+
+  <!-- O CONCEITO -->
+  <h3 style="margin-top:80px;">O conceito</h3>
+  <div class="concept-grid">
+    <div class="concept-visual">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" width="800" height="240" role="img" aria-label="Jogatti" style="height:112px;">
+  <defs>
+    <style type="text/css">
+      @import url('https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@700&amp;display=swap');
+      .jogatti-text {
+        font-family: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif;
+        font-weight: 700;
+      }
+    </style>
+  </defs>
+
+  <rect width="800" height="240" fill="#0A0A0B"/>
+
+  <text x="40" y="180"
+        class="jogatti-text"
+        font-size="200"
+        letter-spacing="-12"
+        fill="#FBFAF7">joga</text>
+
+  <g transform="translate(485, 180)">
+    <rect x="0" y="-140" width="22" height="140" fill="#FBFAF7" rx="2"/>
+    <rect x="70" y="-140" width="22" height="140" fill="#FBFAF7" rx="2"/>
+    <rect x="-22" y="-117" width="136" height="22" fill="#E8B86F" rx="2"/>
+    <rect x="142" y="-95" width="22" height="95" fill="#FBFAF7" rx="2"/>
+    <circle cx="153" cy="-125" r="13" fill="#FBFAF7"/>
+  </g>
+</svg>
+    </div>
+    <div class="concept-info">
+      <h3>O detalhe<br>é o <span class="em">símbolo.</span></h3>
+      <p>A marca não tem dois elementos (símbolo + nome). Tem um só: o wordmark com a barra unificada nos "tt". O detalhe é tão específico que dispensa um logo separado.</p>
+      <p>Essa decisão posiciona a marca no mesmo terreno de wordmark-marcas modernas como Stripe, Linear, Notion, Vercel, mas com uma personalidade tipográfica única que nenhuma delas tem.</p>
+      <blockquote class="quote">O nome é a logo. A logo é o nome.</blockquote>
+    </div>
+  </div>
+
+  <!-- AS TRÊS CAMADAS DE LEITURA -->
+  <h3 style="margin-top:80px;">Três camadas de leitura</h3>
+  <p>A marca funciona em três níveis. Cada usuário enxerga o que precisa no momento. Os três sentidos coexistem sem competir.</p>
+
+  <div class="layers-list">
+    <div class="layer">
+      <div class="num">01</div>
+      <div>
+        <h4>Camada superficial: um nome legível.</h4>
+        <p>Quem passa o olho rápido vê apenas "jogatti". Nome brasileiro com sufixo italiano, sonoro, fácil de pronunciar. Já está fazendo trabalho de branding mesmo sem você notar o detalhe.</p>
+      </div>
+    </div>
+    <div class="layer">
+      <div class="num">02</div>
+      <div>
+        <h4>Camada estética: tipografia única.</h4>
+        <p>Quem olha com atenção percebe que tem alguma coisa diferente nos "tt". Não consegue nomear na hora, mas registra: essa marca é desenhada. Não é só uma fonte aplicada.</p>
+      </div>
+    </div>
+    <div class="layer">
+      <div class="num">03</div>
+      <div>
+        <h4>Camada conceitual: a rede da quadra.</h4>
+        <p>Quem para pra pensar entende: aquela barra que une os dois "t" é a rede. A linha que divide os dois lados. O lugar onde a bola passa. A marca conta a história do produto sem precisar de mais nada.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANATOMIA -->
+  <h3 style="margin-top:80px;">Anatomia</h3>
+  <div class="anatomy-block">
+    <div class="anatomy-display" style="position:relative;background:#0A0A0B;border-radius:12px;padding:40px 32px;overflow:hidden;">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" width="800" height="240" role="img" aria-label="Jogatti" style="width:100%;max-width:480px;height:auto;display:block;margin:0 auto;" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <style type="text/css">
+      @import url('https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@700&amp;display=swap');
+      .jogatti-text {
+        font-family: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif;
+        font-weight: 700;
+      }
+    </style>
+  </defs>
+
+  <rect width="800" height="240" fill="#0A0A0B"/>
+
+  <text x="40" y="180"
+        class="jogatti-text"
+        font-size="200"
+        letter-spacing="-12"
+        fill="#FBFAF7">joga</text>
+
+  <g transform="translate(485, 180)">
+    <rect x="0" y="-140" width="22" height="140" fill="#FBFAF7" rx="2"/>
+    <rect x="70" y="-140" width="22" height="140" fill="#FBFAF7" rx="2"/>
+    <rect x="-22" y="-117" width="136" height="22" fill="#FBFAF7" rx="2"/>
+    <rect x="142" y="-95" width="22" height="95" fill="#FBFAF7" rx="2"/>
+    <circle cx="153" cy="-125" r="13" fill="#FBFAF7"/>
+  </g>
+</svg>
+
+      <!-- Guias e labels sobrepostos -->
+      <div style="position:absolute;top:50%;right:32px;transform:translateY(-90%);text-align:left;">
+        <div style="font-family:'Geist Mono',monospace;font-size:11px;color:#E8B86F;text-transform:uppercase;letter-spacing:0.5px;">A REDE</div>
+        <div style="font-family:'Geist',sans-serif;font-size:11px;color:#A1A1A8;margin-top:2px;">barra única dos "tt"</div>
+      </div>
+      <div style="position:absolute;bottom:24px;left:50%;transform:translateX(20%);text-align:center;">
+        <div style="font-family:'Geist Mono',monospace;font-size:11px;color:#E8B86F;text-transform:uppercase;letter-spacing:0.5px;">VÃO</div>
+        <div style="font-family:'Geist Mono',monospace;font-size:11px;color:#A1A1A8;margin-top:2px;">7.8u</div>
+      </div>
+    </div>
+    <div class="anatomy-info">
+      <h4>A construção.</h4>
+      <p style="font-size:14px;color:var(--text-dim);line-height:1.6;">A marca é construída em cima da Familjen Grotesk peso 700, com uma intervenção customizada nos dois "t" do nome. Não é uma fonte que tem essa ligature: é uma escolha gráfica deliberada, implementada como SVG ou path desenhado.</p>
+      <div class="spec-list">
+        <span class="key">FONTE BASE</span><span class="val">Familjen Grotesk 700</span>
+        <span class="key">TRACKING</span><span class="val">-0.06em (apertado)</span>
+        <span class="key">VÃO ENTRE "TT"</span><span class="val">7.8% do x-height</span>
+        <span class="key">ALTURA DA BARRA</span><span class="val">11% do tamanho</span>
+        <span class="key">EXTENSÃO DA BARRA</span><span class="val">do canto esquerdo do 1º "t" ao direito do 2º</span>
+        <span class="key">CAIXA</span><span class="val">Lowercase sempre</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- VARIAÇÕES DE COR -->
+  <h3 style="margin-top:80px;">Variações de cor</h3>
+  <p>Três variações cobrem 100% dos casos de uso. Nenhuma cor adicional. Nenhum gradiente. Nenhum efeito.</p>
+
+  <div class="variations-grid">
+    <div class="variation-card">
+      <div class="variation-display light">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" width="800" height="240" role="img" aria-label="Jogatti" style="height:80px;">
+  <defs>
+    <style type="text/css">
+      @import url('https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@700&amp;display=swap');
+      .jogatti-text {
+        font-family: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif;
+        font-weight: 700;
+      }
+    </style>
+  </defs>
+
+  
+
+  <text x="40" y="180"
+        class="jogatti-text"
+        font-size="200"
+        letter-spacing="-12"
+        fill="#0A0A0B">joga</text>
+
+  <g transform="translate(485, 180)">
+    <rect x="0" y="-140" width="22" height="140" fill="#0A0A0B" rx="2"/>
+    <rect x="70" y="-140" width="22" height="140" fill="#0A0A0B" rx="2"/>
+    <rect x="-22" y="-117" width="136" height="22" fill="#0A0A0B" rx="2"/>
+    <rect x="142" y="-95" width="22" height="95" fill="#0A0A0B" rx="2"/>
+    <circle cx="153" cy="-125" r="13" fill="#0A0A0B"/>
+  </g>
+</svg>
+      </div>
+      <div class="variation-info">
+        <div class="vname">Primary</div>
+        <div class="vrole">Ink sobre claro · uso padrão</div>
+      </div>
+    </div>
+    <div class="variation-card">
+      <div class="variation-display dark">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" width="800" height="240" role="img" aria-label="Jogatti" style="height:80px;">
+  <defs>
+    <style type="text/css">
+      @import url('https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@700&amp;display=swap');
+      .jogatti-text {
+        font-family: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif;
+        font-weight: 700;
+      }
+    </style>
+  </defs>
+
+  <rect width="800" height="240" fill="#0A0A0B"/>
+
+  <text x="40" y="180"
+        class="jogatti-text"
+        font-size="200"
+        letter-spacing="-12"
+        fill="#FBFAF7">joga</text>
+
+  <g transform="translate(485, 180)">
+    <rect x="0" y="-140" width="22" height="140" fill="#FBFAF7" rx="2"/>
+    <rect x="70" y="-140" width="22" height="140" fill="#FBFAF7" rx="2"/>
+    <rect x="-22" y="-117" width="136" height="22" fill="#FBFAF7" rx="2"/>
+    <rect x="142" y="-95" width="22" height="95" fill="#FBFAF7" rx="2"/>
+    <circle cx="153" cy="-125" r="13" fill="#FBFAF7"/>
+  </g>
+</svg>
+      </div>
+      <div class="variation-info">
+        <div class="vname">Dark</div>
+        <div class="vrole">Cream sobre ink · uso noturno</div>
+      </div>
+    </div>
+    <div class="variation-card">
+      <div class="variation-display dark">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" width="800" height="240" role="img" aria-label="Jogatti" style="height:80px;">
+  <defs>
+    <style type="text/css">
+      @import url('https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@700&amp;display=swap');
+      .jogatti-text {
+        font-family: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif;
+        font-weight: 700;
+      }
+    </style>
+  </defs>
+
+  <rect width="800" height="240" fill="#0A0A0B"/>
+
+  <text x="40" y="180"
+        class="jogatti-text"
+        font-size="200"
+        letter-spacing="-12"
+        fill="#FBFAF7">joga</text>
+
+  <g transform="translate(485, 180)">
+    <rect x="0" y="-140" width="22" height="140" fill="#FBFAF7" rx="2"/>
+    <rect x="70" y="-140" width="22" height="140" fill="#FBFAF7" rx="2"/>
+    <rect x="-22" y="-117" width="136" height="22" fill="#E8B86F" rx="2"/>
+    <rect x="142" y="-95" width="22" height="95" fill="#FBFAF7" rx="2"/>
+    <circle cx="153" cy="-125" r="13" fill="#FBFAF7"/>
+  </g>
+</svg>
+      </div>
+      <div class="variation-info">
+        <div class="vname">Accent</div>
+        <div class="vrole">Barra dos "tt" em âmbar · uso institucional</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SÍMBOLO ISOLADO -->
+  <h3 style="margin-top:80px;">Símbolo isolado</h3>
+  <p>Quando o espaço não comporta o wordmark inteiro, os dois "tt" cruzados pela barra viram a marca. Funciona em favicon, app icon, social profile, qualquer contexto onde o nome inteiro não cabe.</p>
+
+  <div class="appicon-grid">
+    <div class="appicon-wrap">
+      <div class="appicon" style="background:transparent;box-shadow:none;padding:0;">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Jogatti" style="width:100%;height:100%;display:block;border-radius:24%;" preserveAspectRatio="xMidYMid meet">
+  <rect width="400" height="400" fill="#0A0A0B" rx="92"/>
+
+  <g transform="translate(200, 200)">
+    <rect x="-66" y="-90" width="32" height="180" fill="#E8B86F" rx="3"/>
+    <rect x="34" y="-90" width="32" height="180" fill="#E8B86F" rx="3"/>
+    <rect x="-105" y="-58" width="210" height="32" fill="#E8B86F" rx="3"/>
+  </g>
+</svg>
+      </div>
+      <div class="appicon-label">App icon dark</div>
+    </div>
+    <div class="appicon-wrap">
+      <div class="appicon" style="background:transparent;box-shadow:none;padding:0;border:none;">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Jogatti" style="width:100%;height:100%;display:block;border-radius:24%;border:1px solid #E5E5E0;" preserveAspectRatio="xMidYMid meet">
+  <rect width="400" height="400" fill="#FBFAF7" rx="92"/>
+
+  <g transform="translate(200, 200)">
+    <rect x="-66" y="-90" width="32" height="180" fill="#0A0A0B" rx="3"/>
+    <rect x="34" y="-90" width="32" height="180" fill="#0A0A0B" rx="3"/>
+    <rect x="-105" y="-58" width="210" height="32" fill="#0A0A0B" rx="3"/>
+  </g>
+</svg>
+      </div>
+      <div class="appicon-label">App icon claro</div>
+    </div>
+    <div class="appicon-wrap">
+      <div class="appicon" style="background:transparent;box-shadow:none;padding:0;">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Jogatti" style="width:100%;height:100%;display:block;border-radius:24%;" preserveAspectRatio="xMidYMid meet">
+  <rect width="400" height="400" fill="#E8B86F" rx="92"/>
+
+  <g transform="translate(200, 200)">
+    <rect x="-66" y="-90" width="32" height="180" fill="#0A0A0B" rx="3"/>
+    <rect x="34" y="-90" width="32" height="180" fill="#0A0A0B" rx="3"/>
+    <rect x="-105" y="-58" width="210" height="32" fill="#0A0A0B" rx="3"/>
+  </g>
+</svg>
+      </div>
+      <div class="appicon-label">App icon âmbar</div>
+    </div>
+    <div class="appicon-wrap">
+      <div class="appicon" style="background:transparent;box-shadow:none;padding:0;">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Jogatti" style="width:100%;height:100%;display:block;border-radius:50%;" preserveAspectRatio="xMidYMid meet">
+  <rect width="400" height="400" fill="#0A0A0B" rx="0"/>
+
+  <g transform="translate(200, 200)">
+    <rect x="-66" y="-90" width="32" height="180" fill="#E8B86F" rx="3"/>
+    <rect x="34" y="-90" width="32" height="180" fill="#E8B86F" rx="3"/>
+    <rect x="-105" y="-58" width="210" height="32" fill="#E8B86F" rx="3"/>
+  </g>
+</svg>
+      </div>
+      <div class="appicon-label">Social profile</div>
+    </div>
+  </div>
+
+  <!-- ESCALA -->
+  <h3 style="margin-top:80px;">Escala</h3>
+  <p>A marca lê bem do favicon ao outdoor. O detalhe da barra é robusto o suficiente para sobreviver em 16px, mas merece destaque generoso quando há espaço.</p>
+
+  <div class="scale-row-logo">
+    <div class="scale-item">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" width="800" height="240" role="img" aria-label="Jogatti" style="height:28px;">
+  <defs>
+    <style type="text/css">
+      @import url('https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@700&amp;display=swap');
+      .jogatti-text {
+        font-family: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif;
+        font-weight: 700;
+      }
+    </style>
+  </defs>
+
+  <rect width="800" height="240" fill="#0A0A0B"/>
+
+  <text x="40" y="180"
+        class="jogatti-text"
+        font-size="200"
+        letter-spacing="-12"
+        fill="#FBFAF7">joga</text>
+
+  <g transform="translate(485, 180)">
+    <rect x="0" y="-140" width="22" height="140" fill="#FBFAF7" rx="2"/>
+    <rect x="70" y="-140" width="22" height="140" fill="#FBFAF7" rx="2"/>
+    <rect x="-22" y="-117" width="136" height="22" fill="#FBFAF7" rx="2"/>
+    <rect x="142" y="-95" width="22" height="95" fill="#FBFAF7" rx="2"/>
+    <circle cx="153" cy="-125" r="13" fill="#FBFAF7"/>
+  </g>
+</svg>
+      <div class="label">20px · mínimo</div>
+    </div>
+    <div class="scale-item">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" width="800" height="240" role="img" aria-label="Jogatti" style="height:48px;">
+  <defs>
+    <style type="text/css">
+      @import url('https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@700&amp;display=swap');
+      .jogatti-text {
+        font-family: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif;
+        font-weight: 700;
+      }
+    </style>
+  </defs>
+
+  <rect width="800" height="240" fill="#0A0A0B"/>
+
+  <text x="40" y="180"
+        class="jogatti-text"
+        font-size="200"
+        letter-spacing="-12"
+        fill="#FBFAF7">joga</text>
+
+  <g transform="translate(485, 180)">
+    <rect x="0" y="-140" width="22" height="140" fill="#FBFAF7" rx="2"/>
+    <rect x="70" y="-140" width="22" height="140" fill="#FBFAF7" rx="2"/>
+    <rect x="-22" y="-117" width="136" height="22" fill="#FBFAF7" rx="2"/>
+    <rect x="142" y="-95" width="22" height="95" fill="#FBFAF7" rx="2"/>
+    <circle cx="153" cy="-125" r="13" fill="#FBFAF7"/>
+  </g>
+</svg>
+      <div class="label">40px · UI</div>
+    </div>
+    <div class="scale-item">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" width="800" height="240" role="img" aria-label="Jogatti" style="height:88px;">
+  <defs>
+    <style type="text/css">
+      @import url('https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@700&amp;display=swap');
+      .jogatti-text {
+        font-family: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif;
+        font-weight: 700;
+      }
+    </style>
+  </defs>
+
+  <rect width="800" height="240" fill="#0A0A0B"/>
+
+  <text x="40" y="180"
+        class="jogatti-text"
+        font-size="200"
+        letter-spacing="-12"
+        fill="#FBFAF7">joga</text>
+
+  <g transform="translate(485, 180)">
+    <rect x="0" y="-140" width="22" height="140" fill="#FBFAF7" rx="2"/>
+    <rect x="70" y="-140" width="22" height="140" fill="#FBFAF7" rx="2"/>
+    <rect x="-22" y="-117" width="136" height="22" fill="#FBFAF7" rx="2"/>
+    <rect x="142" y="-95" width="22" height="95" fill="#FBFAF7" rx="2"/>
+    <circle cx="153" cy="-125" r="13" fill="#FBFAF7"/>
+  </g>
+</svg>
+      <div class="label">72px · header</div>
+    </div>
+  </div>
+
+  <!-- USO CORRETO E INCORRETO -->
+  <h3 style="margin-top:80px;">Uso correto e incorreto</h3>
+  <p>A marca tem um repertório limitado de aplicações. Se a tentativa não está aqui, provavelmente não está certa.</p>
+
+  <div class="usage-grid">
+    <div class="usage-card do">
+      <div class="usage-visual">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" width="800" height="240" role="img" aria-label="Jogatti" style="height:72px;">
+  <defs>
+    <style type="text/css">
+      @import url('https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@700&amp;display=swap');
+      .jogatti-text {
+        font-family: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif;
+        font-weight: 700;
+      }
+    </style>
+  </defs>
+
+  
+
+  <text x="40" y="180"
+        class="jogatti-text"
+        font-size="200"
+        letter-spacing="-12"
+        fill="#0A0A0B">joga</text>
+
+  <g transform="translate(485, 180)">
+    <rect x="0" y="-140" width="22" height="140" fill="#0A0A0B" rx="2"/>
+    <rect x="70" y="-140" width="22" height="140" fill="#0A0A0B" rx="2"/>
+    <rect x="-22" y="-117" width="136" height="22" fill="#0A0A0B" rx="2"/>
+    <rect x="142" y="-95" width="22" height="95" fill="#0A0A0B" rx="2"/>
+    <circle cx="153" cy="-125" r="13" fill="#0A0A0B"/>
+  </g>
+</svg>
+      </div>
+      <div class="usage-info">
+        <div class="label">✓ FAZER</div>
+        <h4>Espaço respeitado.</h4>
+        <p>Mantenha pelo menos 50% da altura do logo como margem mínima em qualquer direção.</p>
+      </div>
+    </div>
+
+    <div class="usage-card dont">
+      <div class="usage-visual">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" width="800" height="240" role="img" aria-label="Jogatti" style="height:72px;transform:rotate(-8deg);">
+  <defs>
+    <style type="text/css">
+      @import url('https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@700&amp;display=swap');
+      .jogatti-text {
+        font-family: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif;
+        font-weight: 700;
+      }
+    </style>
+  </defs>
+
+  
+
+  <text x="40" y="180"
+        class="jogatti-text"
+        font-size="200"
+        letter-spacing="-12"
+        fill="#0A0A0B">joga</text>
+
+  <g transform="translate(485, 180)">
+    <rect x="0" y="-140" width="22" height="140" fill="#0A0A0B" rx="2"/>
+    <rect x="70" y="-140" width="22" height="140" fill="#0A0A0B" rx="2"/>
+    <rect x="-22" y="-117" width="136" height="22" fill="#0A0A0B" rx="2"/>
+    <rect x="142" y="-95" width="22" height="95" fill="#0A0A0B" rx="2"/>
+    <circle cx="153" cy="-125" r="13" fill="#0A0A0B"/>
+  </g>
+</svg>
+      </div>
+      <div class="usage-info">
+        <div class="label">✕ NÃO FAZER</div>
+        <h4>Sem rotação.</h4>
+        <p>A marca sempre na horizontal. Inclinar, virar, espelhar destrói a integridade da barra.</p>
+      </div>
+    </div>
+
+    <div class="usage-card do">
+      <div class="usage-visual">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" width="800" height="240" role="img" aria-label="Jogatti" style="height:72px;">
+  <defs>
+    <style type="text/css">
+      @import url('https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@700&amp;display=swap');
+      .jogatti-text {
+        font-family: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif;
+        font-weight: 700;
+      }
+    </style>
+  </defs>
+
+  <text x="40" y="180"
+        class="jogatti-text"
+        font-size="200"
+        letter-spacing="-12"
+        fill="#0A0A0B">joga</text>
+
+  <g transform="translate(485, 180)">
+    <rect x="0" y="-140" width="22" height="140" fill="#0A0A0B" rx="2"/>
+    <rect x="70" y="-140" width="22" height="140" fill="#0A0A0B" rx="2"/>
+    <rect x="-22" y="-117" width="136" height="22" fill="#E8B86F" rx="2"/>
+    <rect x="142" y="-95" width="22" height="95" fill="#0A0A0B" rx="2"/>
+    <circle cx="153" cy="-125" r="13" fill="#0A0A0B"/>
+  </g>
+</svg>
+      </div>
+      <div class="usage-info">
+        <div class="label">✓ FAZER</div>
+        <h4>Barra em âmbar.</h4>
+        <p>Em contextos institucionais ou de destaque, a barra dos "tt" pode receber a cor âmbar para reforço.</p>
+      </div>
+    </div>
+
+    <div class="usage-card dont">
+      <div class="usage-visual">
+        <span style="font-family:var(--display);font-weight:700;font-size:56px;color:#0A0A0B;letter-spacing:-3px;">JOGATTI</span>
+      </div>
+      <div class="usage-info">
+        <div class="label">✕ NÃO FAZER</div>
+        <h4>Sem caixa alta.</h4>
+        <p>A marca é sempre lowercase. Caixa alta destrói o detalhe da barra (não há "tt" minúsculo) e mata o conceito.</p>
+      </div>
+    </div>
+
+    <div class="usage-card do">
+      <div class="usage-visual">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" width="800" height="240" role="img" aria-label="Jogatti" style="height:40px;">
+  <defs>
+    <style type="text/css">
+      @import url('https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@700&amp;display=swap');
+      .jogatti-text {
+        font-family: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif;
+        font-weight: 700;
+      }
+    </style>
+  </defs>
+
+  
+
+  <text x="40" y="180"
+        class="jogatti-text"
+        font-size="200"
+        letter-spacing="-12"
+        fill="#0A0A0B">joga</text>
+
+  <g transform="translate(485, 180)">
+    <rect x="0" y="-140" width="22" height="140" fill="#0A0A0B" rx="2"/>
+    <rect x="70" y="-140" width="22" height="140" fill="#0A0A0B" rx="2"/>
+    <rect x="-22" y="-117" width="136" height="22" fill="#0A0A0B" rx="2"/>
+    <rect x="142" y="-95" width="22" height="95" fill="#0A0A0B" rx="2"/>
+    <circle cx="153" cy="-125" r="13" fill="#0A0A0B"/>
+  </g>
+</svg>
+      </div>
+      <div class="usage-info">
+        <div class="label">✓ FAZER</div>
+        <h4>Em qualquer escala.</h4>
+        <p>O sistema escala do favicon ao outdoor. A integridade da barra é mantida em qualquer tamanho.</p>
+      </div>
+    </div>
+
+    <div class="usage-card dont">
+      <div class="usage-visual">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" width="800" height="240" role="img" aria-label="Jogatti" style="height:72px;filter:drop-shadow(4px 4px 0 #E8B86F);">
+  <defs>
+    <style type="text/css">
+      @import url('https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@700&amp;display=swap');
+      .jogatti-text {
+        font-family: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif;
+        font-weight: 700;
+      }
+    </style>
+  </defs>
+
+  
+
+  <text x="40" y="180"
+        class="jogatti-text"
+        font-size="200"
+        letter-spacing="-12"
+        fill="#0A0A0B">joga</text>
+
+  <g transform="translate(485, 180)">
+    <rect x="0" y="-140" width="22" height="140" fill="#0A0A0B" rx="2"/>
+    <rect x="70" y="-140" width="22" height="140" fill="#0A0A0B" rx="2"/>
+    <rect x="-22" y="-117" width="136" height="22" fill="#0A0A0B" rx="2"/>
+    <rect x="142" y="-95" width="22" height="95" fill="#0A0A0B" rx="2"/>
+    <circle cx="153" cy="-125" r="13" fill="#0A0A0B"/>
+  </g>
+</svg>
+      </div>
+      <div class="usage-info">
+        <div class="label">✕ NÃO FAZER</div>
+        <h4>Sem sombra, sem outline.</h4>
+        <p>A marca é flat. Sem drop shadow, sem outline, sem efeito 3D. A força está na precisão do desenho.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- POSICIONAMENTO -->
+  <h3 style="margin-top:80px;">O que a marca diz</h3>
+  <p>Mais importante do que como ela aparece é o que ela comunica. A Jogatti diz quatro coisas, na mesma intensidade.</p>
+
+  <div class="principles" style="grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));grid-auto-flow:row;">
+    <div class="principle" style="grid-template-columns:1fr;">
+      <div>
+        <h4 style="font-size:20px;">É moderna.</h4>
+        <p>Lowercase, sans-serif geométrica, detalhe sutil. Conversa de igual com Stripe, Linear, Vercel. Marca de SaaS sério, não papelaria de torneio amador.</p>
+      </div>
+    </div>
+    <div class="principle" style="grid-template-columns:1fr;">
+      <div>
+        <h4 style="font-size:20px;">É esportiva.</h4>
+        <p>A barra é a rede da quadra. O nome é o verbo "jogar". O conceito está embutido em cada caractere, sem precisar de ícone de raquete ou bola.</p>
+      </div>
+    </div>
+    <div class="principle" style="grid-template-columns:1fr;">
+      <div>
+        <h4 style="font-size:20px;">É brasileira.</h4>
+        <p>"Jogatti" tem som de marca italiana premium, mas o nome é construção brasileira sobre o verbo "jogar". Sotaque com bagagem, sem caricatura.</p>
+      </div>
+    </div>
+    <div class="principle" style="grid-template-columns:1fr;">
+      <div>
+        <h4 style="font-size:20px;">É confiável.</h4>
+        <p>Tipografia robusta, peso 700, lowercase calmo. Não grita, não pisca, não promete. A marca está ali, fazendo o trabalho. Sem ansiedade.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- PRINCÍPIOS -->
+<section id="principios">
+  <div class="section-label">01 · Fundamentos</div>
+  <h2>Cinco regras<br>antes da <span class="accent">primeira tela.</span></h2>
+  <p>Princípios são as decisões já tomadas. Quando bate dúvida sobre estilo, layout ou copy, volta aqui. Se a resposta não estiver entre as cinco, é caso a caso. Se contradizer alguma das cinco, está errado.</p>
+
+  <div class="principles">
+    <div class="principle">
+      <div class="num">01</div>
+      <div>
+        <h4>Mobile-first, sempre.</h4>
+        <p>O jogador abre o app no sol, na pressa, com a mão suja de areia. Toda decisão de layout começa pela tela menor. Desktop é consequência, não ponto de partida. Botões grandes, áreas de toque generosas, tipografia legível em 320px.</p>
+      </div>
+    </div>
+    <div class="principle">
+      <div class="num">02</div>
+      <div>
+        <h4>Uma cor de destaque.</h4>
+        <p>Âmbar é a única cor que merece atenção. Tudo o mais é neutro: preto, branco quente, cinza. CTAs, status positivos, números importantes recebem âmbar. Sem azul de marca, sem gradiente colorido, sem segunda cor de apoio.</p>
+      </div>
+    </div>
+    <div class="principle">
+      <div class="num">03</div>
+      <div>
+        <h4>Densidade calma.</h4>
+        <p>Cada tela mostra o que importa agora, não o que pode importar depois. Listas curtas, hierarquia clara, espaço entre elementos. A página em branco é melhor que a página cheia de coisas que ninguém olha.</p>
+      </div>
+    </div>
+    <div class="principle">
+      <div class="num">04</div>
+      <div>
+        <h4>Brasileiro afetivo.</h4>
+        <p>O produto fala como amigo organizado, não como sistema corporativo. Frases curtas, voz ativa, primeira pessoa. Sem clichê de Copa, sem gíria datada, sem buzzword. Diz o que precisa, do jeito que se diz no grupo do WhatsApp.</p>
+      </div>
+    </div>
+    <div class="principle">
+      <div class="num">05</div>
+      <div>
+        <h4>Dados em tabular.</h4>
+        <p>Valores monetários, horários, contagens e códigos sempre em fonte mono ou em sans com numerais tabulares. Alinhamento vertical impecável separa produto sério de produto amador. R$ 25,00 alinhado com R$ 100,00 não é detalhe, é higiene.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- PALETA -->
+<section id="paleta">
+  <div class="section-label">02 · Cor</div>
+  <h2>Uma paleta<br>com <span class="accent">um único protagonista.</span></h2>
+  <p>O sistema é construído sobre escala de cinzas escuros + acento âmbar. Cores funcionais (verde, vermelho, azul) entram só para status. Não há cor secundária de marca porque âmbar não compete com ninguém: ele lidera.</p>
+
+  <div class="accent-feature">
+    <div class="swatch-big"></div>
+    <div class="info">
+      <h3>Âmbar 500</h3>
+      <p>A única cor de destaque do sistema. Aparece em CTAs primários, status confirmado, números relevantes, ícones de notificação, acentos tipográficos e na barra dos "tt" da marca em variação accent. Nunca em grandes áreas de fundo. Nunca como segunda voz: sempre como solo.</p>
+      <div class="specs">
+        <span class="key">HEX</span><span class="val">#E8B86F</span>
+        <span class="key">RGB</span><span class="val">232 · 184 · 111</span>
+        <span class="key">HSL</span><span class="val">36 · 70% · 67%</span>
+        <span class="key">CONTRASTE</span><span class="val">AAA sobre #0A0A0B</span>
+        <span class="key">USO</span><span class="val">5 a 15% da tela</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="color-section">
+    <h4>Acento · Variações</h4>
+    <div class="color-grid">
+      <div class="color-card">
+        <div class="color-swatch" style="background:#D89A4A;"></div>
+        <div class="color-info">
+          <div class="name">Âmbar 600</div>
+          <div class="role">Hover state de CTAs primários âmbar</div>
+          <span class="swatch-hex">#D89A4A</span>
+          <span class="swatch-rgb">RGB 216 · 154 · 74</span>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#8C6B3F;"></div>
+        <div class="color-info">
+          <div class="name">Âmbar 700</div>
+          <div class="role">Tipografia de acento sobre fundo claro, profundidade</div>
+          <span class="swatch-hex">#8C6B3F</span>
+          <span class="swatch-rgb">RGB 140 · 107 · 63</span>
+        </div>
+      </div>
+    </div>
+
+    <h4>Neutros · Escala completa</h4>
+    <div class="color-grid">
+      <div class="color-card">
+        <div class="color-swatch" style="background:#0A0A0B;"></div>
+        <div class="color-info">
+          <div class="name">Ink 950</div>
+          <div class="role">Texto principal, fundos escuros do app dark, CTAs primários no app claro</div>
+          <span class="swatch-hex">#0A0A0B</span>
+          <span class="swatch-rgb">RGB 10 · 10 · 11</span>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#121214;"></div>
+        <div class="color-info">
+          <div class="name">Ink 900</div>
+          <div class="role">Surface secundário dark, cards elevados</div>
+          <span class="swatch-hex">#121214</span>
+          <span class="swatch-rgb">RGB 18 · 18 · 20</span>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#232328;"></div>
+        <div class="color-info">
+          <div class="name">Ink 800</div>
+          <div class="role">Surface terciário, hover de cards dark</div>
+          <span class="swatch-hex">#232328</span>
+          <span class="swatch-rgb">RGB 35 · 35 · 40</span>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#6B6B72;"></div>
+        <div class="color-info">
+          <div class="name">Gray 500</div>
+          <div class="role">Texto secundário, labels, captions</div>
+          <span class="swatch-hex">#6B6B72</span>
+          <span class="swatch-rgb">RGB 107 · 107 · 114</span>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#A1A1A8;"></div>
+        <div class="color-info">
+          <div class="name">Gray 400</div>
+          <div class="role">Texto muted, placeholders, ícones inativos</div>
+          <span class="swatch-hex">#A1A1A8</span>
+          <span class="swatch-rgb">RGB 161 · 161 · 168</span>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#EAEAE5;border:1px solid var(--border);"></div>
+        <div class="color-info">
+          <div class="name">Surface 3</div>
+          <div class="role">Divisores, bordas em modo claro</div>
+          <span class="swatch-hex">#EAEAE5</span>
+          <span class="swatch-rgb">RGB 234 · 234 · 229</span>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#F5F5F0;border:1px solid var(--border);"></div>
+        <div class="color-info">
+          <div class="name">Surface 2</div>
+          <div class="role">Cards, inputs preenchidos, área de descanso</div>
+          <span class="swatch-hex">#F5F5F0</span>
+          <span class="swatch-rgb">RGB 245 · 245 · 240</span>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#FBFAF7;border:1px solid var(--border);"></div>
+        <div class="color-info">
+          <div class="name">Surface 1</div>
+          <div class="role">Fundo principal em modo claro. Branco quente, nunca branco puro</div>
+          <span class="swatch-hex">#FBFAF7</span>
+          <span class="swatch-rgb">RGB 251 · 250 · 247</span>
+        </div>
+      </div>
+    </div>
+
+    <h4>Funcionais · Apenas para status</h4>
+    <div class="color-grid">
+      <div class="color-card">
+        <div class="color-swatch" style="background:#7FB069;"></div>
+        <div class="color-info">
+          <div class="name">Success 500</div>
+          <div class="role">Confirmações, pagamento aprovado, ações positivas</div>
+          <span class="swatch-hex">#7FB069</span>
+          <span class="swatch-rgb">RGB 127 · 176 · 105</span>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#C75A4A;"></div>
+        <div class="color-info">
+          <div class="name">Error 500</div>
+          <div class="role">Falhas, validação, pagamento recusado</div>
+          <span class="swatch-hex">#C75A4A</span>
+          <span class="swatch-rgb">RGB 199 · 90 · 74</span>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#5B8AB5;"></div>
+        <div class="color-info">
+          <div class="name">Info 500</div>
+          <div class="role">Estado neutro de processo, lista de espera, dicas</div>
+          <span class="swatch-hex">#5B8AB5</span>
+          <span class="swatch-rgb">RGB 91 · 138 · 181</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="do-dont-grid" style="margin-top:48px;">
+    <div class="do-dont-card do">
+      <div class="label">✓ FAZER</div>
+      <div class="sample">Âmbar como solo.</div>
+      <div class="desc">Use o âmbar pontualmente em CTAs, métricas em destaque e acentos tipográficos. Quando aparece, ele comanda a atenção.</div>
+    </div>
+    <div class="do-dont-card dont">
+      <div class="label">✕ NÃO FAZER</div>
+      <div class="sample">Âmbar em fundo grande.</div>
+      <div class="desc">Não use âmbar como cor de seção, banner inteiro ou background. Ele perde o status de destaque e satura a tela.</div>
+    </div>
+    <div class="do-dont-card do">
+      <div class="label">✓ FAZER</div>
+      <div class="sample">Branco quente.</div>
+      <div class="desc">#FBFAF7 como fundo padrão de telas claras. Tem temperatura, conversa com âmbar, descansa o olho.</div>
+    </div>
+    <div class="do-dont-card dont">
+      <div class="label">✕ NÃO FAZER</div>
+      <div class="sample">Branco puro.</div>
+      <div class="desc">#FFFFFF é frio, clínico, contrasta demais com o ink. Nunca como fundo principal. Reserve para mockups em apresentação técnica.</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- TIPOGRAFIA -->
+<section id="tipografia">
+  <div class="section-label">03 · Tipografia</div>
+  <h2>Três famílias.<br>Zero <span class="accent">decisão arbitrária.</span></h2>
+  <p>Cada família tem um papel: display comanda, body comunica, mono organiza dados. Não há fonte para "casos especiais". Se você está pensando em adicionar uma quarta, está errado.</p>
+
+  <div class="type-spec">
+    <span class="role-tag">Display · Headlines</span>
+    <div class="sample-display">Joga essa<br>com a <span class="em">gente.</span></div>
+    <div class="meta-row">
+      <div><div class="meta-key">FAMÍLIA</div><div class="meta-val">Familjen Grotesk</div></div>
+      <div><div class="meta-key">PESO PADRÃO</div><div class="meta-val">700 Bold</div></div>
+      <div><div class="meta-key">PESO DESTAQUE</div><div class="meta-val">900 Black</div></div>
+      <div><div class="meta-key">TRACKING</div><div class="meta-val">-0.04em</div></div>
+      <div><div class="meta-key">LINE HEIGHT</div><div class="meta-val">1.0</div></div>
+      <div><div class="meta-key">LICENÇA</div><div class="meta-val">SIL Open Font</div></div>
+    </div>
+  </div>
+
+  <div class="type-spec">
+    <span class="role-tag body">Body · UI</span>
+    <p class="sample-body">Sua parte do racha está garantida. Comprovante enviado por e-mail. Você já está dentro do jogo. Domingo, 14h, Arena Mucuripe, quadra 2.</p>
+    <div class="meta-row">
+      <div><div class="meta-key">FAMÍLIA</div><div class="meta-val">Geist</div></div>
+      <div><div class="meta-key">PESO PADRÃO</div><div class="meta-val">400 Regular</div></div>
+      <div><div class="meta-key">PESO ÊNFASE</div><div class="meta-val">600 SemiBold</div></div>
+      <div><div class="meta-key">TRACKING</div><div class="meta-val">0</div></div>
+      <div><div class="meta-key">LINE HEIGHT</div><div class="meta-val">1.5</div></div>
+      <div><div class="meta-key">LICENÇA</div><div class="meta-val">SIL Open Font</div></div>
+    </div>
+  </div>
+
+  <div class="type-spec">
+    <span class="role-tag mono">Mono · Dados</span>
+    <div class="sample-mono">DOM 18 MAI · 14h00 · R$ 25,00 · TXN-8417-2026</div>
+    <div class="sample-mono" style="font-size:24px;color:var(--text);">9:41 · #JG-001 · 18 reservas</div>
+    <div class="meta-row">
+      <div><div class="meta-key">FAMÍLIA</div><div class="meta-val">Geist Mono</div></div>
+      <div><div class="meta-key">PESO PADRÃO</div><div class="meta-val">400 Regular</div></div>
+      <div><div class="meta-key">PESO ÊNFASE</div><div class="meta-val">500 Medium</div></div>
+      <div><div class="meta-key">USO</div><div class="meta-val">Códigos, horários, valores, IDs</div></div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:64px;">Escala</h3>
+  <p>Sete tamanhos. Mais que isso vira ruído. Menos que isso, falta hierarquia.</p>
+
+  <div class="scale-table">
+    <div class="scale-row">
+      <div class="name">Display XL</div>
+      <div class="size">88px / 5.5rem</div>
+      <div class="weight">700</div>
+      <div class="sample" style="font-size:72px;">Joga essa.</div>
+    </div>
+    <div class="scale-row">
+      <div class="name">Display L</div>
+      <div class="size">56px / 3.5rem</div>
+      <div class="weight">700</div>
+      <div class="sample" style="font-size:48px;">Sua parte tá paga.</div>
+    </div>
+    <div class="scale-row">
+      <div class="name">Display M</div>
+      <div class="size">36px / 2.25rem</div>
+      <div class="weight">700</div>
+      <div class="sample" style="font-size:32px;">Cadastre primeira quadra</div>
+    </div>
+    <div class="scale-row">
+      <div class="name">Display S</div>
+      <div class="size">24px / 1.5rem</div>
+      <div class="weight">600</div>
+      <div class="sample" style="font-size:24px;">Próximas reservas</div>
+    </div>
+    <div class="scale-row">
+      <div class="name">Body L</div>
+      <div class="size">17px / 1.0625rem</div>
+      <div class="weight">400</div>
+      <div class="sample body" style="font-size:17px;">Reservas e gestão em um sistema único.</div>
+    </div>
+    <div class="scale-row">
+      <div class="name">Body</div>
+      <div class="size">15px / 0.9375rem</div>
+      <div class="weight">400</div>
+      <div class="sample body" style="font-size:15px;">Acesse o painel da sua arena.</div>
+    </div>
+    <div class="scale-row">
+      <div class="name">Caption</div>
+      <div class="size">13px / 0.8125rem</div>
+      <div class="weight">400</div>
+      <div class="sample body" style="font-size:13px;">Confirmação enviada por e-mail.</div>
+    </div>
+    <div class="scale-row">
+      <div class="name">Micro</div>
+      <div class="size">11px / 0.6875rem</div>
+      <div class="weight">500</div>
+      <div class="sample mono" style="font-size:11px;text-transform:uppercase;letter-spacing:0.5px;">PASSO 2 DE 4</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:64px;">Princípios tipográficos</h3>
+  <div class="do-dont-grid">
+    <div class="do-dont-card do">
+      <div class="label">✓ FAZER</div>
+      <div class="sample">peso 900 destaca.</div>
+      <div class="desc">Use peso máximo (900) para palavras de ênfase dentro de headlines em peso 700. Combina com cor âmbar.</div>
+    </div>
+    <div class="do-dont-card dont">
+      <div class="label">✕ NÃO FAZER</div>
+      <div class="sample"><em>itálico decorativo</em></div>
+      <div class="desc">Itálico não tem função no display. Familjen Grotesk não foi desenhada para itálico expressivo. Use peso 900 + cor.</div>
+    </div>
+    <div class="do-dont-card do">
+      <div class="label">✓ FAZER</div>
+      <div class="sample">tracking apertado</div>
+      <div class="desc">Headlines com -0.04em de tracking criam o "look Apple/Linear" moderno. Textos de UI em tracking zero.</div>
+    </div>
+    <div class="do-dont-card dont">
+      <div class="label">✕ NÃO FAZER</div>
+      <div class="sample">T R A C K I N G  L A R G O</div>
+      <div class="desc">Letter-spacing positivo só em micro caps (labels, badges, status). Em headlines, sufoca a personalidade da fonte.</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- VOZ -->
+<section id="voz">
+  <div class="section-label">04 · Copy</div>
+  <h2>Como a Jogatti<br><span class="accent">fala.</span></h2>
+  <p>Brasileiro afetivo, frase curta, voz ativa. Sem clichê de Copa, sem buzzword corporativa, sem gíria datada. A microcopy do app é mensagem no grupo do WhatsApp, não notificação de sistema.</p>
+
+  <h3 style="margin-top:48px;">Antes e depois</h3>
+  <div class="voice-grid">
+    <div class="voice-card bad">
+      <div class="label">✕ Evitar</div>
+      <div class="quote">"Você foi adicionado a um evento!"</div>
+      <div class="why">Voz passiva, tom de sistema, ponto de exclamação genérico. Não conta quem te chamou.</div>
+    </div>
+    <div class="voice-card good">
+      <div class="label">✓ Usar</div>
+      <div class="quote">"Lucas te convidou pra um racha."</div>
+      <div class="why">Pessoal, ativo, próximo da fala. Diz quem chamou e o que é.</div>
+    </div>
+    <div class="voice-card bad">
+      <div class="label">✕ Evitar</div>
+      <div class="quote">"Transação processada com sucesso!"</div>
+      <div class="why">Linguagem de extrato bancário. Não comunica alívio. Não fala como gente fala.</div>
+    </div>
+    <div class="voice-card good">
+      <div class="label">✓ Usar</div>
+      <div class="quote">"Sua parte tá paga."</div>
+      <div class="why">Curto, brasileiro, alívio claro. Use "tá" em microcopy informal, "está" em conteúdo institucional.</div>
+    </div>
+    <div class="voice-card bad">
+      <div class="label">✕ Evitar</div>
+      <div class="quote">"Bora cadastrar tudo agora!"</div>
+      <div class="why">Gíria forçada, tom de comercial de TV. Beira o cringe.</div>
+    </div>
+    <div class="voice-card good">
+      <div class="label">✓ Usar</div>
+      <div class="quote">"Cadastre a primeira quadra."</div>
+      <div class="why">Direto, sem firula, ação clara. Imperativo brasileiro respeita o usuário.</div>
+    </div>
+    <div class="voice-card bad">
+      <div class="label">✕ Evitar</div>
+      <div class="quote">"Vaga disponível! Aja rápido!"</div>
+      <div class="why">Urgência fabricada, tom de marketing agressivo. Soa como golpe.</div>
+    </div>
+    <div class="voice-card good">
+      <div class="label">✓ Usar</div>
+      <div class="quote">"Abriu uma vaga pra você."</div>
+      <div class="why">Informativo, calmo, suficiente. A urgência verdadeira é dada pelo contador, não pelo texto.</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:64px;">Tom por contexto</h3>
+  <p>O tom muda levemente conforme onde a mensagem aparece. Mesmo DNA, intensidade diferente.</p>
+
+  <div class="context-table">
+    <div class="context-row">
+      <div class="ctx-name">Push notification</div>
+      <div>
+        <div class="ctx-example">"Lucas te convidou pra um racha."</div>
+        <div class="ctx-desc">Curtíssimo, informal, pessoal. Identifica quem e o quê em até 7 palavras. Sem ponto de exclamação.</div>
+      </div>
+    </div>
+    <div class="context-row">
+      <div class="ctx-name">CTA primário</div>
+      <div>
+        <div class="ctx-example">"Confirmar e pagar"</div>
+        <div class="ctx-desc">Verbo no infinitivo, dois itens máximos. Diz exatamente o que acontece ao clicar. Nunca "Continuar" sozinho.</div>
+      </div>
+    </div>
+    <div class="context-row">
+      <div class="ctx-name">Headline de tela</div>
+      <div>
+        <div class="ctx-example">"Sua parte<br>tá paga."</div>
+        <div class="ctx-desc">Mais ousada, pode quebrar em duas linhas. Frase de afeto + emoção. Usa contração informal.</div>
+      </div>
+    </div>
+    <div class="context-row">
+      <div class="ctx-name">Toast / Feedback</div>
+      <div>
+        <div class="ctx-example">"Endereço encontrado."</div>
+        <div class="ctx-desc">Curto, afirmativo, sem celebração. O sistema fez o trabalho, não precisa comemorar.</div>
+      </div>
+    </div>
+    <div class="context-row">
+      <div class="ctx-name">Mensagem de erro</div>
+      <div>
+        <div class="ctx-example">"CEP inválido ou não encontrado."</div>
+        <div class="ctx-desc">Diz o problema, não diz desculpa. Sem "ops", "desculpe", "houve um erro". Direto ao ponto.</div>
+      </div>
+    </div>
+    <div class="context-row">
+      <div class="ctx-name">Label de campo</div>
+      <div>
+        <div class="ctx-example">"E-MAIL"</div>
+        <div class="ctx-desc">Mono caps, curto. Uma palavra sempre que possível. Asterisco em vermelho indica obrigatório.</div>
+      </div>
+    </div>
+    <div class="context-row">
+      <div class="ctx-name">Empty state</div>
+      <div>
+        <div class="ctx-example">"Nenhuma reserva ainda."</div>
+        <div class="ctx-desc">Estado de calma, não de cobrança. Sempre seguido de uma ação concreta logo abaixo ("Cadastrar primeira quadra").</div>
+      </div>
+    </div>
+    <div class="context-row">
+      <div class="ctx-name">E-mail transacional</div>
+      <div>
+        <div class="ctx-example">"Recebemos sua parte do racha."</div>
+        <div class="ctx-desc">Tom levemente mais formal que app, mas ainda brasileiro afetivo. Primeira pessoa do plural ("recebemos"). Inicia direto, sem "olá" caloroso.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- UI COMPONENTS -->
+<section id="ui">
+  <div class="section-label">05 · Componentes</div>
+  <h2>Os átomos da<br><span class="accent">Jogatti.</span></h2>
+  <p>Cada componente abaixo tem comportamento definido, estado documentado e contrato visual. Quando precisar de algo que não está aqui, primeira pergunta: alguma combinação destes resolve?</p>
+
+  <div class="ui-section">
+    <div class="ui-block">
+      <div class="ui-block-head">
+        <div class="ui-block-title">Botões</div>
+        <div class="ui-block-meta">Primary · Accent · Ghost · Danger</div>
+      </div>
+      <div class="preview-light">
+        <span class="component-label">Estados padrão</span>
+        <div class="btn-row" style="margin-bottom:24px;">
+          <button class="demo-btn primary">Entrar</button>
+          <button class="demo-btn accent-btn">Aceitar e pagar</button>
+          <button class="demo-btn ghost">Cancelar</button>
+          <button class="demo-btn danger">Recusar</button>
+        </div>
+        <span class="component-label">Hierarquia</span>
+        <p style="font-size:13px;color:#6B6B72;line-height:1.5;margin-bottom:16px;">Primary (ink) para ação principal. Accent (âmbar) para urgência ou momento celebrativo. Ghost para ação secundária. Danger só em destruição irreversível.</p>
+        <span class="component-label">Especificação técnica</span>
+        <p style="font-size:13px;color:#6B6B72;line-height:1.5;font-family:var(--mono);">Padding 14px 22px · Radius 8px · Font 14px/500 · Transition transform 0.15s · Active scale(0.98)</p>
+      </div>
+    </div>
+
+    <div class="ui-block">
+      <div class="ui-block-head">
+        <div class="ui-block-title">Inputs</div>
+        <div class="ui-block-meta">Default · Focus · Filled · Error</div>
+      </div>
+      <div class="preview-light">
+        <div class="demo-field">
+          <label class="demo-field-label">E-MAIL</label>
+          <input class="demo-field-input" placeholder="seu@email.com">
+        </div>
+        <div class="demo-field">
+          <label class="demo-field-label">CNPJ</label>
+          <input class="demo-field-input focus" value="12.345.678/0001-90" readonly>
+        </div>
+        <div class="demo-field">
+          <label class="demo-field-label">CEP</label>
+          <input class="demo-field-input error" value="00000-000">
+          <div style="font-size:12px;color:#C75A4A;margin-top:6px;">CEP inválido ou não encontrado.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ui-block">
+      <div class="ui-block-head">
+        <div class="ui-block-title">Badges de status</div>
+        <div class="ui-block-meta">Mono caps · 10px</div>
+      </div>
+      <div class="preview-light">
+        <span class="component-label">Status do participante</span>
+        <div class="badge-row" style="margin-bottom:24px;">
+          <span class="demo-badge confirmed">PAGO</span>
+          <span class="demo-badge pending">PENDENTE</span>
+          <span class="demo-badge waitlist">RESERVA</span>
+          <span class="demo-badge danger">CANCELADO</span>
+          <span class="demo-badge you">VOCÊ</span>
+        </div>
+        <span class="component-label">Quando usar cada cor</span>
+        <p style="font-size:13px;color:#6B6B72;line-height:1.6;">Verde para estado positivo confirmado. Âmbar para estado intermediário aguardando ação. Azul para estado neutro de espera. Vermelho para falha ou cancelamento. Preto para destacar o próprio usuário.</p>
+      </div>
+    </div>
+
+    <div class="ui-block">
+      <div class="ui-block-head">
+        <div class="ui-block-title">Stat cards</div>
+        <div class="ui-block-meta">Dashboard · Métricas em destaque</div>
+      </div>
+      <div class="preview-light">
+        <div class="stat-row">
+          <div class="demo-stat">
+            <div class="stat-label">RESERVAS HOJE</div>
+            <div class="stat-num">18</div>
+            <div class="stat-meta">+12% vs ontem</div>
+          </div>
+          <div class="demo-stat">
+            <div class="stat-label">OCUPAÇÃO</div>
+            <div class="stat-num">86%</div>
+            <div class="stat-meta">acima da meta</div>
+          </div>
+          <div class="demo-stat dark">
+            <div class="stat-label">RECEITA</div>
+            <div class="stat-num">R$ 1.440</div>
+            <div class="stat-meta">3 ativas agora</div>
+          </div>
+          <div class="demo-stat">
+            <div class="stat-label">JOGADORES</div>
+            <div class="stat-num">142</div>
+            <div class="stat-meta">8 novos</div>
+          </div>
+        </div>
+        <p style="font-size:13px;color:#6B6B72;line-height:1.6;margin-top:24px;">Sempre um card "dark" no meio quebrando o ritmo. Number em display 700. Label em mono caps. Meta em mono com cor âmbar 700.</p>
+      </div>
+    </div>
+
+    <div class="ui-block">
+      <div class="ui-block-head">
+        <div class="ui-block-title">Avatares</div>
+        <div class="ui-block-meta">Initial-based · 3 cores · 3 tamanhos</div>
+      </div>
+      <div class="preview-light">
+        <div class="avatar-row" style="margin-bottom:20px;">
+          <div class="demo-avatar lg">L</div>
+          <div class="demo-avatar dark lg">M</div>
+          <div class="demo-avatar gray lg">R</div>
+        </div>
+        <div class="avatar-row" style="margin-bottom:20px;">
+          <div class="demo-avatar">L</div>
+          <div class="demo-avatar dark">M</div>
+          <div class="demo-avatar gray">R</div>
+        </div>
+        <div class="avatar-row">
+          <div class="demo-avatar sm">L</div>
+          <div class="demo-avatar dark sm">M</div>
+          <div class="demo-avatar gray sm">R</div>
+        </div>
+        <p style="font-size:13px;color:#6B6B72;line-height:1.6;margin-top:20px;">Avatar com inicial em display 600. Âmbar (próprio usuário), ink (organizador), gray (demais). Foto real entra quando o usuário sobe.</p>
+      </div>
+    </div>
+
+    <div class="ui-block">
+      <div class="ui-block-head">
+        <div class="ui-block-title">Toasts</div>
+        <div class="ui-block-meta">Bottom · 3s · 3 tipos</div>
+      </div>
+      <div class="preview-light">
+        <div class="demo-toast info"><span class="icon">i</span><span>Código copiado.</span></div>
+        <div class="demo-toast success"><span class="icon">✓</span><span>Sua parte tá paga.</span></div>
+        <div class="demo-toast error"><span class="icon">!</span><span>Pagamento recusado pelo banco.</span></div>
+        <p style="font-size:13px;color:#6B6B72;line-height:1.6;margin-top:20px;">Toast dark sobre claro (ou claro sobre dark se o app estiver em modo escuro). Ícone colorido marca o tipo. Mensagem curta, sem mais de 8 palavras.</p>
+      </div>
+    </div>
+
+    <div class="ui-block">
+      <div class="ui-block-head">
+        <div class="ui-block-title">Espaçamento</div>
+        <div class="ui-block-meta">Escala base 4px</div>
+      </div>
+      <div class="spacing-grid">
+        <div class="space-card"><div class="visual" style="--bar-height:4px;"></div><div class="name">space-1</div><div class="value">4px</div></div>
+        <div class="space-card"><div class="visual" style="--bar-height:8px;"></div><div class="name">space-2</div><div class="value">8px</div></div>
+        <div class="space-card"><div class="visual" style="--bar-height:12px;"></div><div class="name">space-3</div><div class="value">12px</div></div>
+        <div class="space-card"><div class="visual" style="--bar-height:16px;"></div><div class="name">space-4</div><div class="value">16px</div></div>
+        <div class="space-card"><div class="visual" style="--bar-height:24px;"></div><div class="name">space-6</div><div class="value">24px</div></div>
+        <div class="space-card"><div class="visual" style="--bar-height:32px;"></div><div class="name">space-8</div><div class="value">32px</div></div>
+      </div>
+    </div>
+
+    <div class="ui-block">
+      <div class="ui-block-head">
+        <div class="ui-block-title">Border radius</div>
+        <div class="ui-block-meta">5 tamanhos</div>
+      </div>
+      <div class="radius-grid">
+        <div class="radius-card"><div class="visual" style="border-radius:4px;"></div><div class="name">radius-xs</div><div class="value">4px</div></div>
+        <div class="radius-card"><div class="visual" style="border-radius:8px;"></div><div class="name">radius-sm</div><div class="value">8px</div></div>
+        <div class="radius-card"><div class="visual" style="border-radius:12px;"></div><div class="name">radius-md</div><div class="value">12px</div></div>
+        <div class="radius-card"><div class="visual" style="border-radius:16px;"></div><div class="name">radius-lg</div><div class="value">16px</div></div>
+        <div class="radius-card"><div class="visual" style="border-radius:50%;"></div><div class="name">radius-full</div><div class="value">50%</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- TOKENS -->
+<section id="tokens">
+  <div class="section-label">06 · Tokens</div>
+  <h2>Variáveis prontas<br><span class="accent">pra colar.</span></h2>
+  <p>Os tokens abaixo são o contrato técnico entre design e código. Tudo o que aparece em qualquer tela vem daqui. Quando um valor não está documentado, ele não deve aparecer no produto.</p>
+
+  <h3 style="margin-top:48px;">CSS custom properties</h3>
+  <div class="tokens-table">
+    <div class="token-row"><div class="preview" style="background:#E8B86F;"></div><div class="token-name">--accent</div><div class="token-hex">#E8B86F</div><div class="token-role">Cor de destaque única</div></div>
+    <div class="token-row"><div class="preview" style="background:#D89A4A;"></div><div class="token-name">--accent-warm</div><div class="token-hex">#D89A4A</div><div class="token-role">Hover do CTA âmbar</div></div>
+    <div class="token-row"><div class="preview" style="background:#8C6B3F;"></div><div class="token-name">--accent-deep</div><div class="token-hex">#8C6B3F</div><div class="token-role">Tipografia de acento sobre claro</div></div>
+    <div class="token-row"><div class="preview" style="background:#0A0A0B;"></div><div class="token-name">--ink-950</div><div class="token-hex">#0A0A0B</div><div class="token-role">Texto principal · CTA primário</div></div>
+    <div class="token-row"><div class="preview" style="background:#121214;"></div><div class="token-name">--ink-900</div><div class="token-hex">#121214</div><div class="token-role">Surface 1 dark</div></div>
+    <div class="token-row"><div class="preview" style="background:#6B6B72;"></div><div class="token-name">--text-dim</div><div class="token-hex">#6B6B72</div><div class="token-role">Texto secundário</div></div>
+    <div class="token-row"><div class="preview" style="background:#A1A1A8;"></div><div class="token-name">--text-mute</div><div class="token-hex">#A1A1A8</div><div class="token-role">Texto muted · placeholders</div></div>
+    <div class="token-row"><div class="preview" style="background:#F5F5F0;border:1px solid var(--border);"></div><div class="token-name">--surface-2</div><div class="token-hex">#F5F5F0</div><div class="token-role">Cards · backgrounds suaves</div></div>
+    <div class="token-row"><div class="preview" style="background:#FBFAF7;border:1px solid var(--border);"></div><div class="token-name">--surface-1</div><div class="token-hex">#FBFAF7</div><div class="token-role">Background principal claro</div></div>
+    <div class="token-row"><div class="preview" style="background:#7FB069;"></div><div class="token-name">--success</div><div class="token-hex">#7FB069</div><div class="token-role">Feedback positivo</div></div>
+    <div class="token-row"><div class="preview" style="background:#C75A4A;"></div><div class="token-name">--error</div><div class="token-hex">#C75A4A</div><div class="token-role">Feedback de falha</div></div>
+    <div class="token-row"><div class="preview" style="background:#5B8AB5;"></div><div class="token-name">--info</div><div class="token-hex">#5B8AB5</div><div class="token-role">Estado neutro · waitlist</div></div>
+  </div>
+
+  <h3 style="margin-top:64px;">Tipografia · variáveis</h3>
+  <div class="tokens-table">
+    <div class="token-row"><div class="preview" style="background:transparent;border:1px solid var(--border);"></div><div class="token-name">--display</div><div class="token-hex" style="font-family:var(--display);font-weight:700;font-size:14px;color:var(--text);">Familjen Grotesk</div><div class="token-role">Headlines · Display</div></div>
+    <div class="token-row"><div class="preview" style="background:transparent;border:1px solid var(--border);"></div><div class="token-name">--sans</div><div class="token-hex" style="font-family:var(--sans);font-weight:400;font-size:14px;color:var(--text);">Geist</div><div class="token-role">Body · UI · Forms</div></div>
+    <div class="token-row"><div class="preview" style="background:transparent;border:1px solid var(--border);"></div><div class="token-name">--mono</div><div class="token-hex" style="font-family:var(--mono);font-size:14px;color:var(--text);">Geist Mono</div><div class="token-role">Dados · Códigos · Labels</div></div>
+  </div>
+
+  <h3 style="margin-top:64px;">Espaçamentos · variáveis</h3>
+  <div class="tokens-table">
+    <div class="token-row"><div class="preview"></div><div class="token-name">--space-1</div><div class="token-hex">4px</div><div class="token-role">Gap entre micro elementos</div></div>
+    <div class="token-row"><div class="preview"></div><div class="token-name">--space-2</div><div class="token-hex">8px</div><div class="token-role">Padding interno mínimo</div></div>
+    <div class="token-row"><div class="preview"></div><div class="token-name">--space-3</div><div class="token-hex">12px</div><div class="token-role">Gap entre items relacionados</div></div>
+    <div class="token-row"><div class="preview"></div><div class="token-name">--space-4</div><div class="token-hex">16px</div><div class="token-role">Padding padrão · gap padrão</div></div>
+    <div class="token-row"><div class="preview"></div><div class="token-name">--space-6</div><div class="token-hex">24px</div><div class="token-role">Padding de cards · gap de seções</div></div>
+    <div class="token-row"><div class="preview"></div><div class="token-name">--space-8</div><div class="token-hex">32px</div><div class="token-role">Espaço entre blocos principais</div></div>
+    <div class="token-row"><div class="preview"></div><div class="token-name">--space-12</div><div class="token-hex">48px</div><div class="token-role">Espaço entre seções de página</div></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- MOTION -->
+<section id="motion">
+  <div class="section-label">07 · Motion</div>
+  <h2>Movimento que<br><span class="accent">reforça hierarquia.</span></h2>
+  <p>Animação serve para esclarecer, nunca para decorar. Um item entra, ele veio de algum lugar. Um item sai, ele foi para algum lugar. Tudo que se move tem motivo.</p>
+
+  <div class="motion-grid">
+    <div class="motion-card">
+      <h4>Page transitions</h4>
+      <div class="desc">Entrada de novas páginas usa fade + slide vertical sutil. Comunica continuidade sem distrair.</div>
+      <div class="specs">duration: 0.4s · easing: cubic-bezier(0.16, 1, 0.3, 1) · translateY: 8px → 0</div>
+    </div>
+    <div class="motion-card">
+      <h4>Toast slide</h4>
+      <div class="desc">Toasts entram de baixo, ficam 3 segundos, somem para baixo. Mesma curva da entrada.</div>
+      <div class="specs">in: 0.3s · stay: 3000ms · out: 0.3s · translateY: 10px</div>
+    </div>
+    <div class="motion-card">
+      <h4>Button tap</h4>
+      <div class="desc">Botões respondem ao toque com leve compressão. Confirmação tátil sem latência.</div>
+      <div class="specs">transform: scale(0.98) · duration: 0.15s · ease-out</div>
+    </div>
+    <div class="motion-card">
+      <h4>Sheet bottom-up</h4>
+      <div class="desc">Modais bottom-sheet sobem do rodapé. Comportamento nativo iOS/Android, sem reinventar.</div>
+      <div class="specs">duration: 0.3s · easing: cubic-bezier(0.16, 1, 0.3, 1) · translateY: 100% → 0</div>
+    </div>
+    <div class="motion-card">
+      <h4>Success pop</h4>
+      <div class="desc">Ícone de confirmação na tela de sucesso entra com leve overshoot. Único momento de "celebração" visual.</div>
+      <div class="specs">duration: 0.5s · easing: cubic-bezier(0.34, 1.56, 0.64, 1) · scale: 0 → 1</div>
+    </div>
+    <div class="motion-card">
+      <h4>Loading spinner</h4>
+      <div class="desc">Rotação contínua de borda. Usado apenas em ações que demoram mais que 800ms (pagamento, lookup).</div>
+      <div class="specs">duration: 0.8s · easing: linear · rotation: 0 → 360deg</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:64px;">Princípios de timing</h3>
+  <div class="checklist">
+    <div class="checklist-items">
+      <div class="checklist-item">
+        <span class="check">✓</span>
+        <span class="text"><strong>Curta para responsivo, longa para revelar.</strong> Tap em botão 0.15s. Entrada de tela 0.4s. Modal 0.3s. Nada acima de 0.5s exceto loading.</span>
+      </div>
+      <div class="checklist-item">
+        <span class="check">✓</span>
+        <span class="text"><strong>Easing único.</strong> 90% das transições usam <code style="background:var(--surface-2);padding:2px 6px;border-radius:4px;font-family:var(--mono);font-size:12px;">cubic-bezier(0.16, 1, 0.3, 1)</code>. Consistência reforça identidade.</span>
+      </div>
+      <div class="checklist-item">
+        <span class="check">✓</span>
+        <span class="text"><strong>Respeita prefers-reduced-motion.</strong> Usuário com configuração de acessibilidade ativa recebe transições instantâneas. Animação é luxo, não requisito.</span>
+      </div>
+      <div class="checklist-item">
+        <span class="check">✓</span>
+        <span class="text"><strong>Loop apenas em loading.</strong> Nada anima em repeat infinito exceto o spinner. Pulse decorativo é vício de tela de pitch, não de produto real.</span>
+      </div>
+      <div class="checklist-item">
+        <span class="check">✓</span>
+        <span class="text"><strong>Ordem importa.</strong> Stagger de 50-80ms entre items quando há lista entrando. Cria sensação de leitura natural sem virar performance.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CHECKLIST FINAL -->
+<section>
+  <div class="section-label">Checklist · Pré-deploy</div>
+  <h2>Antes de subir<br><span class="accent">uma tela.</span></h2>
+  <p>Toda tela nova passa por estas perguntas antes de ir pro produto. Se alguma resposta for "não", volta pra prancheta.</p>
+
+  <div class="checklist">
+    <div class="checklist-items">
+      <div class="checklist-item"><span class="check">✓</span><span class="text"><strong>Funciona em 320px de largura?</strong> Mobile-first não é direção, é regra. Se quebrar no iPhone SE, quebra no resto.</span></div>
+      <div class="checklist-item"><span class="check">✓</span><span class="text"><strong>Hierarquia tipográfica clara?</strong> Uma headline domina. Body lê em pelo menos 15px. Mono só onde tem dado.</span></div>
+      <div class="checklist-item"><span class="check">✓</span><span class="text"><strong>Âmbar apenas onde merece atenção?</strong> CTAs, métricas-chave, status positivos. Em qualquer outro lugar é ruído.</span></div>
+      <div class="checklist-item"><span class="check">✓</span><span class="text"><strong>Contraste WCAG AA mínimo?</strong> 4.5:1 para texto normal. 3:1 para texto grande e elementos UI.</span></div>
+      <div class="checklist-item"><span class="check">✓</span><span class="text"><strong>Copy passa no "amigo organizado"?</strong> Lê em voz alta. Se soa como notificação de banco ou comercial de TV, refaz.</span></div>
+      <div class="checklist-item"><span class="check">✓</span><span class="text"><strong>Numerais tabulares em valores?</strong> R$ 25,00 alinhado com R$ 100,00. Horário 9:41 alinhado com 18:00.</span></div>
+      <div class="checklist-item"><span class="check">✓</span><span class="text"><strong>Estado vazio tem ação concreta?</strong> Empty state nunca é só um texto. Tem botão claro de "fazer próximo passo".</span></div>
+      <div class="checklist-item"><span class="check">✓</span><span class="text"><strong>Áreas de toque mínimas de 44px?</strong> Padrão iOS/Android. Botão menor que isso é frustração no celular.</span></div>
+      <div class="checklist-item"><span class="check">✓</span><span class="text"><strong>Loading state acima de 500ms?</strong> Operação rápida não precisa de spinner. Operação lenta sem feedback é app travado.</span></div>
+      <div class="checklist-item"><span class="check">✓</span><span class="text"><strong>Sem travessão em PT-BR?</strong> Use ponto final, vírgula, dois-pontos. Travessão é tipografia editorial, não interface.</span></div>
+      <div class="checklist-item"><span class="check">✓</span><span class="text"><strong>A marca aparece corretamente?</strong> Lowercase, barra dos "tt" preservada, espaço respeitado. Nada de rotação, sombra ou efeito.</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Jogatti · Brand Book · v1.0.0 · Maio de 2026
+</footer>
+
+</body>
+</html>

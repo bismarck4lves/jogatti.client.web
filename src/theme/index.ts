@@ -59,6 +59,9 @@ const theme = createTheme({
     primary: {
       main: colors.accent,
     },
+    error: {
+      main: colors.error,
+    },
     background: {
       default: colors.bgPage,
       paper: colors.bgCard,
@@ -84,6 +87,36 @@ const theme = createTheme({
       styleOverrides: {
         root: {
           textTransform: "none",
+        },
+      },
+    },
+    MuiOutlinedInput: {
+      styleOverrides: {
+        root: {
+          borderRadius: "12px",
+          "& fieldset": { borderColor: colors.textMuted },
+          "&:hover fieldset": { borderColor: colors.textSecondary },
+        },
+      },
+    },
+    MuiInputLabel: {
+      styleOverrides: {
+        root: { color: colors.textMuted },
+      },
+    },
+    MuiSwitch: {
+      styleOverrides: {
+        switchBase: {
+          "&.Mui-checked": { color: colors.accent },
+          "&.Mui-checked + .MuiSwitch-track": { backgroundColor: colors.accent },
+        },
+      },
+    },
+    MuiCheckbox: {
+      styleOverrides: {
+        root: {
+          color: colors.textMuted,
+          "&.Mui-checked": { color: colors.accent },
         },
       },
     },
