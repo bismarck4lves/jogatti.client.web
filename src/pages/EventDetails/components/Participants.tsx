@@ -66,7 +66,6 @@ function Participants() {
                                     joinedAt={player.joinedAt}
                                     status={player.status}
                                     statusLabel={player.statusLabel}
-                                    avatarColor={colors.avatarConfirmed}
                                     isMe={player.isMe}
                                     leaveLabel={t("eventDetails.leave")}
                                     onLeave={methods.leave}
@@ -103,7 +102,6 @@ function Participants() {
                                 joinedAt={player.joinedAt}
                                 status={player.status}
                                 statusLabel={player.statusLabel}
-                                avatarColor={colors.avatarConfirmed}
                                 isMe={player.isMe}
                                 leaveLabel={t("eventDetails.leave")}
                                 onLeave={methods.leave}

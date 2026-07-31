@@ -8,7 +8,7 @@ const variants = {
     title: colors.textSecondary,
     btnBg: colors.bgCard,
     btnIcon: colors.textPrimary,
-    btnHover: colors.bgCard,
+    btnHover: colors.surface2,
   },
   light: {
     title: colors.paymentText,

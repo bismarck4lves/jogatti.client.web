@@ -3,11 +3,21 @@ import { FormProvider, useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useTranslation } from "react-i18next";
 import { Box } from "@mui/material";
+import { keyframes } from "@emotion/react";
 import Copy from "components/ui/Copy";
-import { colors } from "theme";
+import { colors, motion } from "theme";
 import { createSchema, STEPS, FormData, StepId } from "./steps";
 import { WizardStepContext } from "./WizardStepContext";
 import ResultStep, { ResultPhase } from "./ResultStep";
+import GatheringHistory from "./GatheringHistory";
+
+// Spec do brand book pra "Page transitions": fade + slide vertical sutil,
+// usado aqui na troca de step do wizard (o "page transition" mais próximo
+// que o app tem hoje, já que a navegação de rotas não anima).
+const fadeSlideIn = keyframes`
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+`;
 
 // Keeps the loading screen visible for at least this long, so it never flashes
 // by too fast to register even when the API responds instantly.
@@ -117,15 +127,19 @@ export default function GatheringWizard({
     );
   }
 
+  // A gathering whose date already passed can't be edited anymore — show the
+  // read-only history view instead of stepping through the wizard.
+  if (!editable) {
+    return (
+      <FormProvider {...methods}>
+        <GatheringHistory onClose={onFinish} warningMessage={warningMessage} />
+      </FormProvider>
+    );
+  }
+
   return (
     <FormProvider {...methods}>
-      <WizardStepContext.Provider value={{ goTo, submit, submitLabel, editable }}>
-        {warningMessage && (
-          <Box sx={{ backgroundColor: colors.statusPendingBg, borderRadius: "12px", px: 2, py: 1.5, mb: 3 }}>
-            <Copy text={warningMessage} color={colors.statusPending} size="normal" weight={600} />
-          </Box>
-        )}
-
+      <WizardStepContext.Provider value={{ goTo, submit, submitLabel }}>
         <Box sx={{ mb: 1 }}>
           <Copy
             text={t("gatheringWizard.stepLabel", { current: stepIndex + 1, total: STEPS.length })}
@@ -139,16 +153,18 @@ export default function GatheringWizard({
               height: "100%",
               width: `${((stepIndex + 1) / STEPS.length) * 100}%`,
               backgroundColor: colors.accent,
-              transition: "width 0.25s ease",
+              transition: `width 0.25s ${motion.easing}`,
             }}
           />
         </Box>
 
-        <Box sx={{ mb: 3 }}>
-          <Copy text={t(step.titleKey)} color={colors.textPrimary} size="xl" weight={600} />
-        </Box>
+        <Box key={step.id} sx={{ animation: `${fadeSlideIn} ${motion.duration.screen} ${motion.easing}` }}>
+          <Box sx={{ mb: 3 }}>
+            <Copy text={t(step.titleKey)} color={colors.textPrimary} size="xl" weight={600} />
+          </Box>
 
-        <StepComponent />
+          <StepComponent />
+        </Box>
       </WizardStepContext.Provider>
     </FormProvider>
   );

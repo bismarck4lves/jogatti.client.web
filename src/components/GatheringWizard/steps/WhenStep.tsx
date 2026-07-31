@@ -6,7 +6,7 @@ import { Box } from "@mui/material";
 import TextField from "components/Shared/TextField";
 import Copy from "components/ui/Copy";
 import Flex from "components/ui/Flex";
-import { colors } from "theme";
+import { colors, motion } from "theme";
 import { isPastDateTime } from "utils/date";
 import type { FormData } from "./index";
 import { useWizardStep } from "../WizardStepContext";
@@ -36,11 +36,11 @@ export const whenStepFields = ["date", "time", "duration", "durationUnit"] as co
 export default function WhenStep() {
   const { control } = useFormContext<FormData>();
   const { t } = useTranslation();
-  const { goTo, editable } = useWizardStep();
+  const { goTo } = useWizardStep();
 
   return (
     <>
-      <Box sx={{ display: "flex", flexDirection: "column", gap: 2.5, mb: 4, opacity: editable ? 1 : 0.6, pointerEvents: editable ? "auto" : "none" }}>
+      <Box sx={{ display: "flex", flexDirection: "column", gap: 2.5, mb: 4 }}>
         <Flex gap={1.5}>
           <TextField name="date" control={control} label={t("gatheringWizard.when.dateLabel")} type="date" fullWidth InputLabelProps={{ shrink: true }} />
           <TextField name="time" control={control} label={t("gatheringWizard.when.timeLabel")} type="time" fullWidth InputLabelProps={{ shrink: true }} />
@@ -72,7 +72,7 @@ export default function WhenStep() {
                           backgroundColor: active ? colors.accentBg : "transparent",
                           cursor: "pointer",
                           whiteSpace: "nowrap",
-                          transition: "all 0.15s",
+                          transition: `all 0.15s ${motion.easing}`,
                         }}
                       >
                         <Copy text={label} color={active ? colors.accent : colors.textMuted} size="xs" weight={active ? 600 : 400} />

@@ -57,7 +57,7 @@ export const paymentStepFields = [
 export default function PaymentStep() {
   const { control } = useFormContext<FormData>();
   const { t } = useTranslation();
-  const { goTo, editable } = useWizardStep();
+  const { goTo } = useWizardStep();
 
   // Simulação de valores temporariamente desativada — ver PaymentSimulation.tsx
   // const { data: fees } = useQuery({
@@ -76,7 +76,7 @@ export default function PaymentStep() {
 
   return (
     <>
-      <Box sx={{ display: "flex", flexDirection: "column", gap: 2.5, mb: 4, opacity: editable ? 1 : 0.6, pointerEvents: editable ? "auto" : "none" }}>
+      <Box sx={{ display: "flex", flexDirection: "column", gap: 2.5, mb: 4 }}>
         <PixFields />
 
         <TextField name="pricePerHour" control={control} label={t("gatheringWizard.payment.priceLabel")} type="number" fullWidth />

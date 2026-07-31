@@ -6,7 +6,7 @@ import Copy from "components/ui/Copy";
 import Flex from "components/ui/Flex";
 import List from "components/ui/List";
 import { CheckIcon, CloseIcon } from "components/ui/icons";
-import { colors } from "theme";
+import { colors, avatarVariants } from "theme";
 import joinRequestService from "services/joinRequestService";
 import joinRequestKeys from "queryKeys/joinRequestKeys";
 import groupMemberKeys from "queryKeys/groupMemberKeys";
@@ -55,7 +55,7 @@ export default function JoinRequests() {
             }}
           >
             <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
-              <Avatar sx={{ width: 36, height: 36, backgroundColor: colors.avatarConfirmed, fontSize: "14px" }}>
+              <Avatar sx={{ width: 36, height: 36, backgroundColor: avatarVariants.default.background, color: avatarVariants.default.color, fontSize: "14px" }}>
                 {getInitials(request.candidate.first_name, request.candidate.last_name)}
               </Avatar>
               <Flex direction="column">

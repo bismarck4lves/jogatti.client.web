@@ -61,6 +61,42 @@ describe("GatheringWizard navigation", () => {
   });
 });
 
+describe("GatheringWizard read-only history (editable=false)", () => {
+  it("shows GatheringHistory instead of the step flow, with no editable fields and no step progress", () => {
+    const onSubmit = vi.fn().mockResolvedValue(undefined);
+    render(
+      <GatheringWizard
+        onSubmit={onSubmit}
+        editable={false}
+        warningMessage="Não é possível editar eventos já realizados"
+        defaultValues={{
+          date: "2020-01-01",
+          time: "10:00",
+          duration: 2,
+          durationUnit: "hours",
+          location: { name: "Quadra Central", address: "", map_url: "" },
+          court: "1",
+        }}
+      />
+    );
+
+    // Read-only history view, not the wizard steps.
+    expect(screen.getByText("Detalhes do evento")).toBeInTheDocument();
+    expect(screen.getByText("Não é possível editar eventos já realizados")).toBeInTheDocument();
+    expect(screen.getByText("Quadra Central")).toBeInTheDocument();
+
+    // Nothing editable: no inputs, no edit shortcuts, no next/back navigation.
+    expect(screen.queryByLabelText("Data")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Editar" })).not.toBeInTheDocument();
+    expect(screen.queryByText("Próximo")).not.toBeInTheDocument();
+    expect(screen.queryByText("Voltar")).not.toBeInTheDocument();
+
+    // Only action available is closing it, and it never submits anything.
+    expect(screen.getByRole("button", { name: "Fechar" })).toBeInTheDocument();
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+});
+
 function fireEventChange(label: string, value: string) {
   const input = screen.getByLabelText(label) as HTMLInputElement;
   const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value")!.set!;

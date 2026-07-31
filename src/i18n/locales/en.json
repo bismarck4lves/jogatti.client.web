@@ -7,7 +7,7 @@
   },
   "home": {
     "title": "My Groups",
-    "myGroups": "GROUPS",
+    "myGroups": "Groups",
     "leftGroup": "You left the group",
     "nextGathering": "Next event: {{date}}",
     "lastGathering": "Last event: {{date}}",
@@ -34,7 +34,7 @@
     }
   },
   "groupDetail": {
-    "nextPlay": "NEXT GATHERING",
+    "nextPlay": "Next gathering",
     "noNextPlay": "No gatherings scheduled.",
     "tabs": {
       "history": "History",
@@ -49,7 +49,7 @@
     "addRule": "Add rule"
   },
   "groupSettings": {
-    "title": "SETTINGS",
+    "title": "Settings",
     "editTitle": "Edit group",
     "nameLabel": "Group name",
     "publicGroupLabel": "Public group",
@@ -63,7 +63,7 @@
       "privateHint": "Only people you invite can join with this link.",
       "publicHint": "Anyone with this link can join the group."
     },
-    "members": "MEMBERS",
+    "members": "Members",
     "noMembers": "No members found.",
     "manager": "Manager",
     "leaveGroup": "Leave group",
@@ -81,7 +81,7 @@
       "cancel": "Cancel"
     },
     "joinRequests": {
-      "title": "REQUESTS"
+      "title": "Requests"
     }
   },
   "signin": {
@@ -96,18 +96,18 @@
   },
   "eventDetails": {
     "toolbar": {
-      "label": "EVENT • #{{id}}"
+      "label": "Event • #{{id}}"
     },
     "badge": "{{eventType}} - {{maxPlayers}} slots",
     "date": "{{date}} • {{time}} • {{duration}}",
     "cards": {
-      "location": "LOCATION",
-      "court": "COURT"
+      "location": "Location",
+      "court": "Court"
     },
-    "confirmed": "CONFIRMED",
+    "confirmed": "Confirmed",
     "openSpot": "Open spot",
-    "waitlist": "WAITLIST",
-    "myPart": "MY PART",
+    "waitlist": "Waitlist",
+    "myPart": "My part",
     "plusFees": "+ fees",
     "pay": "Pay",
     "join": "Join",
@@ -120,14 +120,14 @@
       "cancel": "Cancel"
     },
     "status": {
-      "PAGO": "PAID",
-      "PENDENTE": "PENDING"
+      "PAGO": "Paid",
+      "PENDENTE": "Pending"
     }
   },
   "payment": {
-    "title": "PAYMENT",
-    "youPay": "YOU PAY",
-    "savedCards": "YOUR CARDS",
+    "title": "Payment",
+    "youPay": "You pay",
+    "savedCards": "Your cards",
     "addCard": "+ Add another card",
     "confirm": "Confirm and pay"
   },
@@ -148,12 +148,12 @@
     "subtitle2": "You're already in the game.",
     "backToEvent": "Back to event",
     "receipt": {
-      "event": "EVENT",
-      "when": "WHEN",
-      "location": "LOCATION",
-      "method": "METHOD",
-      "transaction": "TRANSACTION",
-      "total": "TOTAL PAID"
+      "event": "Event",
+      "when": "When",
+      "location": "Location",
+      "method": "Method",
+      "transaction": "Transaction",
+      "total": "Total paid"
     }
   },
   "uploadAvatar": {
@@ -232,11 +232,14 @@
       "yes": "Yes",
       "no": "No"
     },
+    "history": {
+      "title": "Event details"
+    },
     "result": {
       "loading": "Creating your event...",
-      "success": "Event created successfully",
+      "success": "Your event is ready.",
       "loadingEdit": "Saving changes...",
-      "successEdit": "Changes saved successfully",
+      "successEdit": "Changes saved.",
       "close": "Close",
       "error": "Something went wrong. Try again."
     },

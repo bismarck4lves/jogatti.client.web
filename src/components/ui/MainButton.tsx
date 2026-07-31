@@ -1,6 +1,6 @@
 import { Box, CircularProgress } from "@mui/material";
 import Copy from "./Copy";
-import { colors, radii } from "theme";
+import { colors, radii, motion } from "theme";
 
 export type MainButtonVariant = "primary" | "accent" | "ghost" | "danger";
 
@@ -50,7 +50,7 @@ export default function MainButton({
         py: "14px",
         textAlign: "center",
         cursor: "pointer",
-        transition: "transform 0.15s",
+        transition: `transform ${motion.duration.tap} ${motion.tapEasing}`,
         "&:active": { transform: "scale(0.98)" },
       }}
     >

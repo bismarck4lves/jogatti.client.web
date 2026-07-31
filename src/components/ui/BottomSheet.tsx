@@ -1,6 +1,6 @@
 import { Drawer, Box, IconButton, Typography } from "@mui/material";
 import { CloseIcon, CheckIcon } from "components/ui/icons";
-import { colors } from "theme";
+import { colors, motion } from "theme";
 
 interface Props {
   open: boolean;
@@ -26,6 +26,8 @@ export default function BottomSheet({
       anchor="bottom"
       open={open}
       onClose={onClose}
+      transitionDuration={300}
+      SlideProps={{ easing: { enter: motion.easing, exit: motion.easing } }}
       PaperProps={{
         sx: {
           backgroundColor: colors.bgSheet,
@@ -85,7 +87,7 @@ export default function BottomSheet({
       </Box>
 
       {footer && (
-        <Box sx={{ px: 2.5, py: 2.5, flexShrink: 0, borderTop: `1px solid rgba(255,255,255,0.06)` }}>
+        <Box sx={{ px: 2.5, py: 2.5, flexShrink: 0, borderTop: `1px solid ${colors.border}` }}>
           {footer}
         </Box>
       )}

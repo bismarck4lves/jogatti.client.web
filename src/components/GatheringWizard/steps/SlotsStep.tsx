@@ -33,11 +33,11 @@ export const slotsStepFields = ["maxPlayers", "minPlayers", "hasWaitlist"] as co
 export default function SlotsStep() {
   const { control } = useFormContext<FormData>();
   const { t } = useTranslation();
-  const { goTo, editable } = useWizardStep();
+  const { goTo } = useWizardStep();
 
   return (
     <>
-      <Box sx={{ display: "flex", flexDirection: "column", gap: 2.5, mb: 4, opacity: editable ? 1 : 0.6, pointerEvents: editable ? "auto" : "none" }}>
+      <Box sx={{ display: "flex", flexDirection: "column", gap: 2.5, mb: 4 }}>
         <Flex gap={1.5}>
           <TextField name="minPlayers" control={control} label={t("gatheringWizard.slots.minLabel")} type="number" fullWidth />
           <TextField name="maxPlayers" control={control} label={t("gatheringWizard.slots.maxLabel")} type="number" fullWidth />

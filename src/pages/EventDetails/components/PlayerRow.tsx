@@ -1,7 +1,7 @@
 import { Box, Avatar } from "@mui/material";
 import Copy from "components/ui/Copy";
 import { PersonOutlineIcon } from "components/ui/icons";
-import { colors } from "theme";
+import { colors, avatarVariants } from "theme";
 import { formatFriendlyDateTime } from "utils/date";
 
 
@@ -16,7 +16,6 @@ export function PlayerRow({
   joinedAt,
   status,
   statusLabel,
-  avatarColor,
   isMe,
   leaveLabel,
   onLeave,
@@ -27,12 +26,13 @@ export function PlayerRow({
   joinedAt?: string;
   status: "PAGO" | "PENDENTE";
   statusLabel?: string;
-  avatarColor: string;
   isMe?: boolean;
   leaveLabel?: string;
   onLeave?: () => void;
   isLeaving?: boolean;
 }) {
+  const avatar = avatarVariants[isMe ? "you" : "default"];
+
   return (
     <Box
       sx={{
@@ -47,7 +47,7 @@ export function PlayerRow({
       }}
     >
       <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
-        <Avatar src={pictureUrl ?? undefined} sx={{ width: 36, height: 36, backgroundColor: avatarColor }}>
+        <Avatar src={pictureUrl ?? undefined} sx={{ width: 36, height: 36, backgroundColor: avatar.background, color: avatar.color }}>
           <PersonOutlineIcon fontSize="small" />
         </Avatar>
         <Box>

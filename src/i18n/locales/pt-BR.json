@@ -54,7 +54,7 @@
     "editTitle": "Editar grupo",
     "nameLabel": "Nome do grupo",
     "publicGroupLabel": "Grupo público",
-    "publicGroupHint": "Quando o grupo é público, qualquer pessoa com o link pode ingressar.",
+    "publicGroupHint": "Quando o grupo é público, qualquer pessoa com o link pode entrar.",
     "save": "Salvar alterações",
     "saving": "Salvando alterações...",
     "share": "Compartilhar grupo",
@@ -89,7 +89,7 @@
     "brand": "Jogatti",
     "headline": "Seu jogo",
     "headlineAccent": "começa aqui.",
-    "subtitle": "Crie grupos, organize eventos e resolva o rateio com a galera — tudo em um só lugar.",
+    "subtitle": "Crie grupos, organize eventos e resolva o rateio com a galera, tudo em um só lugar.",
     "continueWithApple": "Continuar com Apple",
     "continueWithGoogle": "Continuar com Google",
     "continueWithFacebook": "Continuar com Facebook",
@@ -236,11 +236,14 @@
       "yes": "Sim",
       "no": "Não"
     },
+    "history": {
+      "title": "Detalhes do evento"
+    },
     "result": {
       "loading": "Criando seu evento...",
-      "success": "Evento criado com sucesso",
+      "success": "Seu evento tá criado.",
       "loadingEdit": "Salvando alterações...",
-      "successEdit": "Alterações salvas com sucesso",
+      "successEdit": "Alterações salvas.",
       "close": "Fechar",
       "error": "Algo deu errado. Tente novamente."
     },

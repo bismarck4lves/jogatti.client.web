@@ -25,11 +25,11 @@ export const whereStepFields = ["location", "court"] as const;
 export default function WhereStep() {
   const { control } = useFormContext<FormData>();
   const { t } = useTranslation();
-  const { goTo, editable } = useWizardStep();
+  const { goTo } = useWizardStep();
 
   return (
     <>
-      <Box sx={{ display: "flex", flexDirection: "column", gap: 2.5, mb: 4, opacity: editable ? 1 : 0.6, pointerEvents: editable ? "auto" : "none" }}>
+      <Box sx={{ display: "flex", flexDirection: "column", gap: 2.5, mb: 4 }}>
         <TextField name="location.name" control={control} label={t("gatheringWizard.where.nameLabel")} fullWidth />
         <TextField name="location.address" control={control} label={t("gatheringWizard.where.addressLabel")} fullWidth />
         <TextField name="location.map_url" control={control} label={t("gatheringWizard.where.mapLabel")} fullWidth />

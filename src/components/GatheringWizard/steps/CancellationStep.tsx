@@ -27,11 +27,11 @@ export const cancellationStepFields = ["cancelUntilDate", "cancelUntilTime"] as 
 export default function CancellationStep() {
   const { control } = useFormContext<FormData>();
   const { t } = useTranslation();
-  const { goTo, editable } = useWizardStep();
+  const { goTo } = useWizardStep();
 
   return (
     <>
-      <Box sx={{ mb: 4, opacity: editable ? 1 : 0.6, pointerEvents: editable ? "auto" : "none" }}>
+      <Box sx={{ mb: 4 }}>
         <Box sx={{ mb: 1.5 }}>
           <Copy text={t("gatheringWizard.cancellation.cancelUntilLabel")} color={colors.textSecondary} size="xs" />
         </Box>

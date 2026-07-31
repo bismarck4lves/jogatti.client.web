@@ -84,7 +84,9 @@
       "WebSearch",
       "Bash(grep -rln \"import.*{ *Button *}.*from \\\\\"@mui/material\\\\\"\\\\|import.*, *Button *,.*from \\\\\"@mui/material\\\\\"\\\\|import.*Button.*from \\\\\"@mui/material\\\\\"\" /Users/bismarckalves/jogatti/Jogatti.Client.Web/src)",
       "Bash(git mv *)",
-      "Bash(xargs sed -i '' 's/ButtonPrimary/MainButton/g; s#components/ui/MainButton#components/ui/MainButton#g')"
+      "Bash(xargs sed -i '' 's/ButtonPrimary/MainButton/g; s#components/ui/MainButton#components/ui/MainButton#g')",
+      "Bash(node -e \"JSON.parse\\(require\\('fs'\\).readFileSync\\('src/i18n/locales/pt-BR.json'\\)\\); JSON.parse\\(require\\('fs'\\).readFileSync\\('src/i18n/locales/en.json'\\)\\); console.log\\('valid json'\\)\")",
+      "Bash(npx vitest *)"
     ],
     "additionalDirectories": [
       "/Users/bismarckalves/jogatti/Jogatti.Client.Web/src/pages/EventDetails/components"

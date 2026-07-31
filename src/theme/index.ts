@@ -75,20 +75,46 @@ export const colors = {
   statusPending: "#D89A4A",
   statusPendingBg: "#2E2210",
 
-  avatarConfirmed: "#2C3E50",
-  avatarMine: "#7D5A20",
-
   btnLight: "#F5F5F0",
   btnLightHover: "#E8E8E3",
   btnLightText: "#1A1A1A",
 
-  paymentBgPage: "#EDECE4",
-  paymentBgRow: "#FFFFFF",
+  // Paleta clara do checkout alinhada aos tokens oficiais de modo claro do
+  // brand book: --surface-1 (fundo, "nunca branco puro"), --surface-2 (cards),
+  // ink-950 (texto) e gray-500 (texto muted, mesmo valor de textMuted).
+  paymentBgPage: "#FBFAF7",
+  paymentBgRow: "#F5F5F0",
   paymentBgTabBar: "#E0DFD8",
-  paymentText: "#1A1A14",
-  paymentTextMuted: "#888880",
+  paymentText: "#0A0A0B",
+  paymentTextMuted: "#6B6B72",
   paymentBrandMC: "#C9943A",
   paymentBrandDefault: "#3A3A38",
+} as const;
+
+export type AvatarVariant = "you" | "organizer" | "default";
+
+// Spec do brand book (docs/jogatti_brand_book_3.html, seção "Avatares"):
+// âmbar = próprio usuário, ink = organizador, gray = demais participantes.
+export const avatarVariants: Record<AvatarVariant, { background: string; color: string }> = {
+  you: { background: colors.accent, color: colors.bgPage },
+  organizer: { background: colors.bgPage, color: colors.textPrimary },
+  default: { background: "#EAEAE5", color: colors.bgPage },
+};
+
+// Spec do brand book (docs/jogatti_brand_book_3.html, seção "Motion"): easing
+// único pra 90% das transições; durações por contexto (tap/entrada de
+// tela/modal); "bounce" reservado só pro success pop (celebração única).
+export const motion = {
+  easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+  tapEasing: "ease-out",
+  bounceEasing: "cubic-bezier(0.34, 1.56, 0.64, 1)",
+  duration: {
+    tap: "0.15s",
+    screen: "0.4s",
+    modal: "0.3s",
+    successPop: "0.5s",
+    spinner: "0.8s",
+  },
 } as const;
 
 const theme = createTheme({
@@ -118,6 +144,15 @@ const theme = createTheme({
         html, body, #root {
           overflow-x: hidden;
           max-width: 100vw;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+          }
         }
       `,
     },

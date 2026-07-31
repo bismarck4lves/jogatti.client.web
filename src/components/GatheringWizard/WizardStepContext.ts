@@ -5,7 +5,6 @@ interface WizardStepContextValue {
   goTo: (id: StepId, fields?: readonly (keyof FormData)[]) => Promise<void>;
   submit: () => void;
   submitLabel?: string;
-  editable: boolean;
 }
 
 export const WizardStepContext = createContext<WizardStepContextValue | null>(null);

@@ -1,7 +1,7 @@
 import { Box } from "@mui/material";
 import Copy from "components/ui/Copy";
 import { PaymentMethod } from "interfaces/payment";
-import { colors } from "theme";
+import { colors, motion } from "theme";
 
 const labels: Record<PaymentMethod, string> = {
   PIX: "PIX",
@@ -39,7 +39,7 @@ export default function PaymentMethodTabs({ methods, selected, onChange }: Props
               borderRadius: "10px",
               backgroundColor: isActive ? colors.paymentText : "transparent",
               cursor: "pointer",
-              transition: "background-color 0.15s",
+              transition: `background-color 0.15s ${motion.easing}`,
             }}
           >
             <Copy

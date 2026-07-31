@@ -3,7 +3,7 @@ import { Box } from "@mui/material";
 import { QRCodeSVG } from "qrcode.react";
 import Copy from "components/ui/Copy";
 import Flex from "components/ui/Flex";
-import { colors } from "theme";
+import { colors, motion } from "theme";
 
 interface Props {
   hash: string;
@@ -46,7 +46,7 @@ export default function PixPayment({ hash }: Props) {
             py: 1.8,
             textAlign: "center",
             cursor: "pointer",
-            transition: "background-color 0.2s",
+            transition: `background-color 0.2s ${motion.easing}`,
           }}
         >
           <Copy

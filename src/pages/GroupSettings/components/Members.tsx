@@ -6,7 +6,7 @@ import Copy from "components/ui/Copy";
 import Flex from "components/ui/Flex";
 import List from "components/ui/List";
 import { PersonOutlineIcon } from "components/ui/icons";
-import { colors } from "theme";
+import { colors, avatarVariants } from "theme";
 import groupMemberService from "services/groupMemberService";
 import groupMemberKeys from "queryKeys/groupMemberKeys";
 import { getUserDisplayName } from "utils/displayText";
@@ -32,7 +32,10 @@ export default function Members() {
           data={activeMembers}
           keyExtractor={(member) => String(member.id)}
           emptyCase={<Copy text={t("groupSettings.noMembers")} color={colors.textSecondary} size="normal" />}
-          renderItem={(member, index) => (
+          renderItem={(member, index) => {
+            const avatar = avatarVariants[member.is_group_manager ? "organizer" : "default"];
+
+            return (
             <>
               <Box
                 sx={{
@@ -45,7 +48,7 @@ export default function Members() {
                 <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
                   <Avatar
                     src={member.userprofile?.picture_url ?? undefined}
-                    sx={{ width: 36, height: 36, backgroundColor: colors.avatarConfirmed }}
+                    sx={{ width: 36, height: 36, backgroundColor: avatar.background, color: avatar.color }}
                   >
                     <PersonOutlineIcon fontSize="small" />
                   </Avatar>
@@ -59,7 +62,8 @@ export default function Members() {
               </Box>
               {index < activeMembers.length - 1 && <Divider />}
             </>
-          )}
+            );
+          }}
         />
       </ToolBox>
     </Flex>

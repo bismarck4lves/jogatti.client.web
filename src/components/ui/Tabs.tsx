@@ -1,6 +1,6 @@
 import { Box } from "@mui/material";
 import Copy from "./Copy";
-import { colors } from "theme";
+import { colors, motion } from "theme";
 
 export interface TabItem<T extends string> {
   id: T;
@@ -37,7 +37,7 @@ export default function Tabs<T extends string>({ items, selected, onChange }: Pr
               borderRadius: "10px",
               backgroundColor: active ? colors.bgPage : "transparent",
               cursor: "pointer",
-              transition: "background-color 0.15s",
+              transition: `background-color 0.15s ${motion.easing}`,
             }}
           >
             <Copy

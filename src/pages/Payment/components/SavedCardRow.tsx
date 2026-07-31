@@ -2,7 +2,7 @@ import { Box } from "@mui/material";
 import Copy from "components/ui/Copy";
 import Flex from "components/ui/Flex";
 import { SavedCard } from "interfaces/payment";
-import { colors } from "theme";
+import { colors, motion } from "theme";
 
 interface Props {
   card: SavedCard;
@@ -25,7 +25,7 @@ export default function SavedCardRow({ card, selected, onSelect }: Props) {
         mb: 1.5,
         cursor: "pointer",
         border: `1.5px solid ${selected ? colors.paymentText : "transparent"}`,
-        transition: "border-color 0.15s",
+        transition: `border-color 0.15s ${motion.easing}`,
       }}
     >
       <Flex align="center" gap={1.5}>
@@ -54,7 +54,7 @@ export default function SavedCardRow({ card, selected, onSelect }: Props) {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          transition: "all 0.15s",
+          transition: `all 0.15s ${motion.easing}`,
         }}
       >
         {selected && (

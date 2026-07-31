@@ -1,6 +1,6 @@
 import { Box } from "@mui/material";
 import Copy from "components/ui/Copy";
-import { colors } from "theme";
+import { colors, motion } from "theme";
 
 interface Props {
   label: string;
@@ -19,7 +19,7 @@ export default function AddCardButton({ label, onClick }: Props) {
         cursor: "pointer",
         opacity: 0.7,
         "&:hover": { opacity: 1 },
-        transition: "opacity 0.15s",
+        transition: `opacity 0.15s ${motion.easing}`,
       }}
     >
       <Copy text={label} color={colors.paymentTextMuted} size="normal" />
