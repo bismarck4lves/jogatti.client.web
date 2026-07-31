@@ -1,7 +1,7 @@
 import { createContext, useContext, useRef, useState } from "react";
 import { Box, Stack } from "@mui/material";
 import BottomSheet from "components/ui/BottomSheet";
-import ButtonPrimary from "components/ui/ButtonPrimary";
+import MainButton from "components/ui/MainButton";
 import Copy from "components/ui/Copy";
 import { colors } from "theme";
 
@@ -55,9 +55,9 @@ export function ConfirmActionProvider({ children }: { children: React.ReactNode 
           <Box sx={{
             display: "flex", flexDirection: "column", gap: 1.5
           }}>
-            <ButtonPrimary onClick={handleConfirm}>
+            <MainButton onClick={handleConfirm} variant="danger">
               {state?.options.confirmButton?.label ?? "Confirmar"}
-            </ButtonPrimary>
+            </MainButton>
             <Box
               onClick={handleCancel}
               sx={{ textAlign: "center", py: 1, cursor: "pointer" }}

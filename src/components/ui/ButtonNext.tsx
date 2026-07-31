@@ -1,7 +1,7 @@
 import { Box, CircularProgress } from "@mui/material";
 import { ArrowForwardIcon } from "components/ui/icons";
 import Copy from "./Copy";
-import { colors } from "theme";
+import { colors, radii } from "theme";
 
 interface Props {
   onClick?: () => void;
@@ -21,9 +21,9 @@ export default function ButtonNext({ onClick, children, loading = false, fullWid
         gap: 1,
         width: fullWidth ? "100%" : undefined,
         backgroundColor: colors.textPrimary,
-        borderRadius: "12px",
+        borderRadius: `${radii.control}px`,
         px: 2.5,
-        py: 1.2,
+        py: "14px",
         cursor: loading ? "default" : "pointer",
         opacity: loading ? 0.8 : 1,
       }}
@@ -32,7 +32,7 @@ export default function ButtonNext({ onClick, children, loading = false, fullWid
         <CircularProgress size={16} sx={{ color: colors.bgPage }} />
       ) : (
         <>
-          <Copy text={children} color={colors.bgPage} size="normal" weight={600} />
+          <Copy text={children} color={colors.bgPage} size="normal" weight={500} />
           <ArrowForwardIcon sx={{ color: colors.bgPage, fontSize: "18px" }} />
         </>
       )}

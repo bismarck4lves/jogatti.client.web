@@ -4,7 +4,7 @@ import ProtectedContainer from "components/ui/ProtectedContainer";
 import PageToolbar from "components/ui/PageToolbar";
 import Flex from "components/ui/Flex";
 import Copy from "components/ui/Copy";
-import ButtonPrimary from "components/ui/ButtonPrimary";
+import MainButton from "components/ui/MainButton";
 import { useConfirmAction } from "components/Shared/ConfirmAction";
 import { logout } from "services/authService";
 import siteMap from "routes/siteMap";
@@ -36,7 +36,7 @@ export default function Account() {
       <Flex direction="column" align="center" justify="center" gap={1} py={10}>
         <Copy text={t("account.comingSoon")} color={colors.textSecondary} size="normal" />
       </Flex>
-      <ButtonPrimary onClick={handleLogout}>{t("account.logout")}</ButtonPrimary>
+      <MainButton onClick={handleLogout}>{t("account.logout")}</MainButton>
     </ProtectedContainer>
   );
 }

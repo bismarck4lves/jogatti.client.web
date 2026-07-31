@@ -1,6 +1,6 @@
 import { Box } from "@mui/material";
 import Copy from "components/ui/Copy";
-import ButtonPrimary from "components/ui/ButtonPrimary";
+import MainButton from "components/ui/MainButton";
 import { colors } from "theme";
 
 interface ActionProps {
@@ -20,9 +20,9 @@ export default function Action({ variant, label, onClick }: ActionProps) {
 
   return (
     <Box sx={{ flex: 1 }}>
-      <ButtonPrimary type="button" onClick={onClick}>
+      <MainButton type="button" onClick={onClick}>
         {label}
-      </ButtonPrimary>
+      </MainButton>
     </Box>
   );
 }

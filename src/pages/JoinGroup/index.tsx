@@ -6,7 +6,7 @@ import { Avatar, CircularProgress } from "@mui/material";
 import ProtectedContainer from "components/ui/ProtectedContainer";
 import Flex from "components/ui/Flex";
 import Copy from "components/ui/Copy";
-import ButtonPrimary from "components/ui/ButtonPrimary";
+import MainButton from "components/ui/MainButton";
 import SocialSignInButtons from "components/Shared/SocialSignInButtons";
 import siteMap from "routes/siteMap";
 import { colors } from "theme";
@@ -105,13 +105,13 @@ export default function JoinGroup() {
             <>
               <Copy text={t(`joinGroup.${myRequest!.status}`)} size="normal" color={colors.textSecondary} />
               <Flex direction="column" gap={1.5}>
-                <ButtonPrimary
+                <MainButton
                   onClick={goHome}
-                >{t("joinGroup.backToHome")}</ButtonPrimary>
+                >{t("joinGroup.backToHome")}</MainButton>
                 {myRequest!.status === "rejected" && (
-                  <ButtonPrimary onClick={() => requestToJoin()} loading={isRequesting}>
+                  <MainButton onClick={() => requestToJoin()} loading={isRequesting}>
                     {t("joinGroup.requestAgain")}
-                  </ButtonPrimary>
+                  </MainButton>
                 )}
               </Flex>
             </>

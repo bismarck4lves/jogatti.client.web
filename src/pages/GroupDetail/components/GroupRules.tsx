@@ -9,7 +9,7 @@ import { Box, CircularProgress, IconButton, Stack, TextField as MuiTextField } f
 import Copy from "components/ui/Copy";
 import Flex from "components/ui/Flex";
 import BottomSheet from "components/ui/BottomSheet";
-import ButtonPrimary from "components/ui/ButtonPrimary";
+import MainButton from "components/ui/MainButton";
 import TextField from "components/Shared/TextField";
 import { AddIcon, DeleteOutlineIcon, EditIcon, CheckIcon, CloseIcon } from "components/ui/icons";
 import groupRuleService from "services/groupRuleService";
@@ -222,9 +222,9 @@ export default function GroupRules({ open, onClose }: Props) {
         title={t("groupDetail.newRule")}
         onClose={() => { setSheetOpen(false); reset(); }}
         footer={
-          <ButtonPrimary type="submit" form="new-rule-form" loading={isPending}>
+          <MainButton type="submit" form="new-rule-form" loading={isPending}>
             {t("groupDetail.addRule")}
-          </ButtonPrimary>
+          </MainButton>
         }
       >
         <Box

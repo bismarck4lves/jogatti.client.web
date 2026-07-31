@@ -33,8 +33,8 @@ export default function Signin() {
               px={1}
             >
               <Flex direction="column">
-                <Copy text={t("signin.headline")} size="display" weight={700} color={colors.textPrimary} font="Georgia, serif" />
-                <Copy text={t("signin.headlineAccent")} size="display" weight={700} color={colors.accent} font="Georgia, serif" />
+                <Copy text={t("signin.headline")} size="display" weight={700} color={colors.textPrimary} />
+                <Copy text={t("signin.headlineAccent")} size="display" weight={900} color={colors.accent} />
               </Flex>
               <Copy text={t("signin.subtitle")} size="normal" color={colors.textSecondary} />
             </Flex>

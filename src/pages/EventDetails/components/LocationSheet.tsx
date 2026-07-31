@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Box } from "@mui/material";
 import BottomSheet from "components/ui/BottomSheet";
-import ButtonPrimary from "components/ui/ButtonPrimary";
+import MainButton from "components/ui/MainButton";
 import Copy from "components/ui/Copy";
 import Flex from "components/ui/Flex";
 
@@ -31,9 +31,9 @@ export default function LocationSheet({ location, open, onClose }: Props) {
         )}
 
         {location.map_url && (
-          <ButtonPrimary onClick={() => window.open(location.map_url, "_blank", "noopener,noreferrer")}>
+          <MainButton onClick={() => window.open(location.map_url, "_blank", "noopener,noreferrer")}>
             {t("eventDetails.locationSheet.openMap")}
-          </ButtonPrimary>
+          </MainButton>
         )}
       </Box>
     </BottomSheet>

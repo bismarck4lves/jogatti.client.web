@@ -8,7 +8,7 @@ import Copy from "components/ui/Copy";
 import Flex from "components/ui/Flex";
 import Footer from "components/ui/Footer";
 import List from "components/ui/List";
-import ButtonPrimary from "components/ui/ButtonPrimary";
+import MainButton from "components/ui/MainButton";
 import { colors } from "theme";
 import siteMap from "routes/siteMap";
 import { PaymentMethod } from "interfaces/payment";
@@ -81,7 +81,7 @@ export default function Payment() {
       )}
 
       <Footer backgroundColor={colors.bgPage}>
-        <ButtonPrimary onClick={goToSuccess}>{t("payment.confirm")}</ButtonPrimary>
+        <MainButton onClick={goToSuccess} variant="accent">{t("payment.confirm")}</MainButton>
       </Footer>
     </ProtectedContainer>
   );

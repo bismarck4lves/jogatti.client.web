@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Avatar, Box, IconButton, Slider } from "@mui/material";
 import Cropper, { Area, Point } from "react-easy-crop";
 import BottomSheet from "components/ui/BottomSheet";
-import ButtonPrimary from "components/ui/ButtonPrimary";
+import MainButton from "components/ui/MainButton";
 import { PhotoCameraIcon } from "components/ui/icons";
 import { colors } from "theme";
 import { getCroppedImageBase64 } from "utils/imageCrop";
@@ -97,9 +97,9 @@ export default function UploadAvatar({ value, onChange, fallback, size = 96 }: P
         title={t("uploadAvatar.editTitle")}
         onClose={handleClose}
         footer={
-          <ButtonPrimary onClick={handleSend}>
+          <MainButton onClick={handleSend}>
             {sending ? t("uploadAvatar.sending") : t("uploadAvatar.send")}
-          </ButtonPrimary>
+          </MainButton>
         }
       >
         {imageSrc && (

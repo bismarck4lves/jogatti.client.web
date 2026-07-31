@@ -7,7 +7,7 @@ import { formatTargetDate } from "utils/date";
 import Copy from "components/ui/Copy";
 import Flex from "components/ui/Flex";
 import Card from "components/ui/Card";
-import Badge from "components/ui/Badge";
+import Tag from "components/ui/Tag";
 import { PlaceIcon } from "components/ui/icons";
 
 import { useEventDetails } from "../context";
@@ -29,9 +29,9 @@ function GatheringDefinitions() {
     return (
         <>
             <Flex direction="column" align="flex-start" mb={2}>
-                <Badge color={colors.badgeText} backgroundColor={colors.badgeBg}>
+                <Tag>
                     {t("eventDetails.badge", { eventType, maxPlayers: gathering.max_players })}
-                </Badge>
+                </Tag>
             </Flex>
             <Flex direction="column" mb={1.5}>
                 <Copy text={gathering?.gathering_group?.name} color={colors.textPrimary} size="xxl" weight={700} />

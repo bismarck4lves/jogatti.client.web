@@ -6,7 +6,7 @@ import ProtectedContainer from "components/ui/ProtectedContainer";
 import Copy from "components/ui/Copy";
 import Flex from "components/ui/Flex";
 import Footer from "components/ui/Footer";
-import ButtonPrimary from "components/ui/ButtonPrimary";
+import MainButton from "components/ui/MainButton";
 import { CheckCircleIcon } from "components/ui/icons";
 import { colors } from "theme";
 import siteMap from "routes/siteMap";
@@ -41,14 +41,12 @@ export default function PaymentSuccess() {
             color={colors.paymentText}
             size="xxl"
             weight={700}
-            font="Georgia, serif"
           />
           <Copy
             text={t("paymentSuccess.headlineAccent")}
             color={colors.accent}
             size="xxl"
-            weight={700}
-            font="Georgia, serif"
+            weight={900}
             italic
           />
         </Flex>
@@ -69,7 +67,7 @@ export default function PaymentSuccess() {
       </Box>
 
       <Footer backgroundColor={colors.bgPage}>
-        <ButtonPrimary onClick={goToEvent}>{t("paymentSuccess.backToEvent")}</ButtonPrimary>
+        <MainButton onClick={goToEvent}>{t("paymentSuccess.backToEvent")}</MainButton>
       </Footer>
     </ProtectedContainer>
   );

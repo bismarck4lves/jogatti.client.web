@@ -32,10 +32,12 @@ export const space = {
   12: 48,
 } as const;
 
-// Border-radius padrão do brand book: 12px cards, 8px botões/inputs, 24px pills/tags.
+// Border-radius padrão do brand book: 12px cards, 8px botões/inputs,
+// 4px badges de status (.demo-badge), 24px tags/pills informativos (.tag).
 export const radii = {
   card: 12,
   control: 8,
+  badge: 4,
   pill: 24,
 } as const;
 
@@ -72,9 +74,6 @@ export const colors = {
   statusPaidBg: "#1A3328",
   statusPending: "#D89A4A",
   statusPendingBg: "#2E2210",
-
-  badgeText: "#A8B87A",
-  badgeBg: "#2A2E1A",
 
   avatarConfirmed: "#2C3E50",
   avatarMine: "#7D5A20",
@@ -134,16 +133,29 @@ const theme = createTheme({
     },
     MuiOutlinedInput: {
       styleOverrides: {
+        // Spec do brand book (docs/jogatti_brand_book_3.html, `.demo-field-input`):
+        // foco = borda + box-shadow glow; erro = borda --error. O bg/texto claros do
+        // spec (pensado pro checkout light) não se aplica aqui — os campos deste app
+        // vivem sobre telas dark, então mantemos o texto/borda claros já existentes.
         root: {
           borderRadius: `${radii.control}px`,
           "& fieldset": { borderColor: colors.textMuted },
           "&:hover fieldset": { borderColor: colors.textSecondary },
+          "&.Mui-focused fieldset": {
+            borderColor: colors.accent,
+            boxShadow: "0 0 0 3px rgba(232,184,111,0.15)",
+          },
+          "&.Mui-error fieldset": { borderColor: colors.error },
         },
       },
     },
     MuiInputLabel: {
       styleOverrides: {
-        root: { color: colors.textMuted },
+        root: {
+          color: colors.textMuted,
+          "&.Mui-focused": { color: colors.accent },
+          "&.Mui-error": { color: colors.error },
+        },
       },
     },
     MuiSwitch: {

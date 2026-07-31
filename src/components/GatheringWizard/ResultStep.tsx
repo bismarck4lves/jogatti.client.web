@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import Flex from "components/ui/Flex";
 import Copy from "components/ui/Copy";
 import Footer from "components/ui/Footer";
-import ButtonPrimary from "components/ui/ButtonPrimary";
+import MainButton from "components/ui/MainButton";
 import LoadingDots from "components/ui/LoadingDots";
 import { colors } from "theme";
 import SuccessCheckAnimation from "./SuccessCheckAnimation";
@@ -55,13 +55,13 @@ export default function ResultStep({ phase, loadingMessage, successMessage, onCl
 
       {phase === "success" && (
         <Footer>
-          <ButtonPrimary onClick={onClose}>{t("gatheringWizard.result.close")}</ButtonPrimary>
+          <MainButton onClick={onClose}>{t("gatheringWizard.result.close")}</MainButton>
         </Footer>
       )}
 
       {phase === "error" && (
         <Footer>
-          <ButtonPrimary onClick={onRetry}>{t("gatheringWizard.back")}</ButtonPrimary>
+          <MainButton onClick={onRetry}>{t("gatheringWizard.back")}</MainButton>
         </Footer>
       )}
     </>
