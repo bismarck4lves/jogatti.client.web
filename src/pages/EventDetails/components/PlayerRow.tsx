@@ -6,8 +6,8 @@ import { formatFriendlyDateTime } from "utils/date";
 
 
 const statusStyle = {
-  PAGO: { color: colors.statusPago, backgroundColor: colors.statusPagoBg },
-  PENDENTE: { color: colors.statusPendente, backgroundColor: colors.statusPendenteBg },
+  PAGO: { color: colors.statusPaid, backgroundColor: colors.statusPaidBg },
+  PENDENTE: { color: colors.statusPending, backgroundColor: colors.statusPendingBg },
 };
 
 export function PlayerRow({
@@ -60,8 +60,8 @@ export function PlayerRow({
           component="button"
           onClick={() => !isLeaving && onLeave()}
           sx={{
-            backgroundColor: colors.statusPendenteBg,
-            color: colors.statusPendente,
+            backgroundColor: colors.statusPendingBg,
+            color: colors.statusPending,
             border: "none",
             px: 1.2,
             py: 0.4,
@@ -70,7 +70,7 @@ export function PlayerRow({
             opacity: isLeaving ? 0.6 : 1,
           }}
         >
-          <Copy text={leaveLabel ?? ""} color={colors.statusPendente} size="xxs" weight={600} />
+          <Copy text={leaveLabel ?? ""} color={colors.statusPending} size="xxs" weight={600} />
         </Box>
       ) : (
         <Box

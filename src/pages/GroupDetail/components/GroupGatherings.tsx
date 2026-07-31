@@ -59,6 +59,7 @@ export default function GroupGatherings() {
             navigate(siteMap.protected.eventDetails.replace(":groupId", id!).replace(":id", String(gathering.id)))
           }}
           label={formatGatheringDate(gathering.scheduled_at)}
+          labelTabularNums
           right={
             <Flex direction="column" align="flex-end" gap={0.3}>
               <Copy text={gathering.location.name} color={colors.textPrimary} size="xs" weight={500} />

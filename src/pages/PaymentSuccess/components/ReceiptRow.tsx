@@ -26,6 +26,7 @@ export default function ReceiptRow({ label, value, last = false, highlight = fal
         color={colors.paymentText}
         size={highlight ? "lg" : "normal"}
         weight={highlight ? 700 : 500}
+        tabularNums
       />
     </Box>
   );

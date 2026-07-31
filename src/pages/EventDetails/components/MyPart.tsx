@@ -22,7 +22,7 @@ function MyPart() {
                 <Copy text={t("eventDetails.myPart")} color={colors.textMuted} size="xxs" />
             </Flex>
             <Flex align="baseline" gap={0.5}>
-                <Copy text={formatBRL(splitAmount)} color={colors.textPrimary} size="xl" weight={700} />
+                <Copy text={formatBRL(splitAmount)} color={colors.textPrimary} size="xl" weight={700} tabularNums />
                 <Copy text={t("eventDetails.plusFees")} color={colors.textMuted} size="xxs" />
             </Flex>
         </Flex>

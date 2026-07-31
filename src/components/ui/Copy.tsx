@@ -9,7 +9,8 @@ interface Props {
   italic?: boolean;
   weight?: number;
   font?: string;
-  style?: CSSProperties
+  style?: CSSProperties;
+  tabularNums?: boolean;
 }
 
 export default function Copy({
@@ -19,7 +20,8 @@ export default function Copy({
   italic = false,
   weight,
   font,
-  style
+  style,
+  tabularNums = false,
 }: Props) {
   return (
     <Typography
@@ -30,6 +32,7 @@ export default function Copy({
         fontStyle: italic ? "italic" : "normal",
         fontWeight: weight,
         fontFamily: font,
+        fontVariantNumeric: tabularNums ? "tabular-nums" : undefined,
       }}
     >
       {text}

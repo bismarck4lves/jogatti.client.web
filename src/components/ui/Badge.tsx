@@ -1,5 +1,6 @@
 import { Box } from "@mui/material";
 import Copy from "./Copy";
+import { radii } from "theme";
 
 interface Props {
   children: React.ReactNode;
@@ -15,7 +16,7 @@ export default function Badge({ children, color, backgroundColor, fullWidth = fa
         display: fullWidth ? "flex" : "inline-flex",
         alignItems: "center",
         backgroundColor,
-        borderRadius: "20px",
+        borderRadius: `${radii.pill}px`,
         px: 1.5,
         py: 0.5,
       }}

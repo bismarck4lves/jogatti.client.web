@@ -80,7 +80,8 @@
       "Bash(node -e \"console.log\\(require\\('fs'\\).statSync\\('src/components/GatheringWizard/steps/index.ts'\\).mtime\\)\")",
       "Bash(node /private/tmp/claude-501/-Users-bismarckalves-jogatti-Jogatti-Client-Web/49c9031f-80ec-4471-92dd-7b11ba6ca809/scratchpad/check-steps.mjs)",
       "Bash(node _check-steps.mjs)",
-      "Bash(npm run *)"
+      "Bash(npm run *)",
+      "WebSearch"
     ],
     "additionalDirectories": [
       "/Users/bismarckalves/jogatti/Jogatti.Client.Web/src/pages/EventDetails/components"

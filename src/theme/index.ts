@@ -1,5 +1,7 @@
 import { createTheme } from "@mui/material/styles";
 
+// Escala tipográfica mobile-first, adaptada da escala fluida do brand book
+// (docs/jogatti_brand_book_3.html) para valores fixos de app.
 export const fontSizes = {
   xxs: 11,
   xs: 12,
@@ -12,27 +14,64 @@ export const fontSizes = {
 
 export type FontSize = keyof typeof fontSizes;
 
+// Famílias de fonte do brand book (ver <link> em index.html).
+export const fontFamilies = {
+  display: "'Familjen Grotesk', 'Geist', system-ui, sans-serif",
+  sans: "'Geist', system-ui, sans-serif",
+  mono: "'Geist Mono', monospace",
+} as const;
+
+// Escala de espaçamento do brand book (--space-1..--space-12).
+export const space = {
+  1: 4,
+  2: 8,
+  3: 12,
+  4: 16,
+  6: 24,
+  8: 32,
+  12: 48,
+} as const;
+
+// Border-radius padrão do brand book: 12px cards, 8px botões/inputs, 24px pills/tags.
+export const radii = {
+  card: 12,
+  control: 8,
+  pill: 24,
+} as const;
+
+// Paleta migrada para o brand book (docs/jogatti_brand_book_3.html).
 export const colors = {
-  bgPage: "#141410",
-  bgSignin: "#111111",
-  bgCard: "#1E1F18",
-  bgSheet: "#121212",
+  bgPage: "#0A0A0B",
+  bgSignin: "#0A0A0B",
+  bgCard: "#121214",
+  bgSheet: "#1A1A1D",
 
-  textPrimary: "#FFFFFF",
-  textSecondary: "#888880",
-  textMuted: "#666660",
+  // Níveis de superfície adicionais do brand book (ainda não adotados pelos
+  // componentes existentes — fundação para as Fases 1/2).
+  surface2: "#1A1A1D",
+  surface3: "#232328",
+  border: "#2A2A30",
+  borderStrong: "#3A3A42",
 
-  accent: "#C9943A",
+  textPrimary: "#F5F5F0",
+  textSecondary: "#A1A1A8",
+  textMuted: "#6B6B72",
+
+  accent: "#E8B86F",
+  accentWarm: "#D89A4A",
+  accentDeep: "#8C6B3F",
   accentBg: "#2E2210",
 
-  link: "#8AB4F8",
+  link: "#5B8AB5",
+  info: "#5B8AB5",
 
-  error: "#E5484D",
+  error: "#C75A4A",
+  success: "#7FB069",
 
-  statusPago: "#6FCF97",
-  statusPagoBg: "#1A3328",
-  statusPendente: "#C9943A",
-  statusPendenteBg: "#2E2210",
+  statusPaid: "#7FB069",
+  statusPaidBg: "#1A3328",
+  statusPending: "#D89A4A",
+  statusPendingBg: "#2E2210",
 
   badgeText: "#A8B87A",
   badgeBg: "#2A2E1A",
@@ -54,6 +93,9 @@ export const colors = {
 } as const;
 
 const theme = createTheme({
+  typography: {
+    fontFamily: fontFamilies.sans,
+  },
   palette: {
     mode: "dark",
     primary: {
@@ -93,7 +135,7 @@ const theme = createTheme({
     MuiOutlinedInput: {
       styleOverrides: {
         root: {
-          borderRadius: "12px",
+          borderRadius: `${radii.control}px`,
           "& fieldset": { borderColor: colors.textMuted },
           "&:hover fieldset": { borderColor: colors.textSecondary },
         },

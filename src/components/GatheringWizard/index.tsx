@@ -121,8 +121,8 @@ export default function GatheringWizard({
     <FormProvider {...methods}>
       <WizardStepContext.Provider value={{ goTo, submit, submitLabel, editable }}>
         {warningMessage && (
-          <Box sx={{ backgroundColor: colors.statusPendenteBg, borderRadius: "12px", px: 2, py: 1.5, mb: 3 }}>
-            <Copy text={warningMessage} color={colors.statusPendente} size="normal" weight={600} />
+          <Box sx={{ backgroundColor: colors.statusPendingBg, borderRadius: "12px", px: 2, py: 1.5, mb: 3 }}>
+            <Copy text={warningMessage} color={colors.statusPending} size="normal" weight={600} />
           </Box>
         )}
 

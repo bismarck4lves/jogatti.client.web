@@ -27,7 +27,7 @@ export default function NextGatheringCard({ gathering, onClick }: Props) {
     >
       <Flex direction="column" gap={0.5}>
         <Copy text={gathering.title} color={colors.textPrimary} size="lg" weight={600} />
-        <Copy text={gathering.when} color={colors.textMuted} size="xs" />
+        <Copy text={gathering.when} color={colors.textMuted} size="xs" tabularNums />
       </Flex>
       <ArrowForwardIcon sx={{ color: colors.accent, fontSize: "20px", ml: 2, flexShrink: 0 }} />
     </Box>

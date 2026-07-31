@@ -10,9 +10,10 @@ interface Props {
   onClick?: () => void;
   variant?: "card" | "divider";
   disabled?: boolean;
+  labelTabularNums?: boolean;
 }
 
-export default function ListItem({ label, subtitle, left, right, onClick, variant = "card", disabled = false }: Props) {
+export default function ListItem({ label, subtitle, left, right, onClick, variant = "card", disabled = false, labelTabularNums = false }: Props) {
   const isDivider = variant === "divider";
 
   return (
@@ -35,7 +36,7 @@ export default function ListItem({ label, subtitle, left, right, onClick, varian
       <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, minWidth: 0 }}>
         {left}
         <Box sx={{ minWidth: 0 }}>
-          <Copy text={label} color={colors.textPrimary} size="normal" weight={isDivider ? 700 : 500} />
+          <Copy text={label} color={colors.textPrimary} size="normal" weight={isDivider ? 700 : 500} tabularNums={labelTabularNums} />
           {subtitle && (
             <Copy text={subtitle} color={colors.textMuted} size="xs" />
           )}

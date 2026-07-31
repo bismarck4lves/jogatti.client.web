@@ -1,6 +1,6 @@
 import { Box, CircularProgress } from "@mui/material";
 import Copy from "./Copy";
-import { colors } from "theme";
+import { colors, radii } from "theme";
 
 interface Props {
   children?: React.ReactNode;
@@ -21,7 +21,7 @@ export default function ButtonPrimary({ children, contetValue, onClick, type = "
       sx={{
         width: "100%",
         backgroundColor: colors.bgPage,
-        borderRadius: "14px",
+        borderRadius: `${radii.control}px`,
         py: 2,
         textAlign: "center",
         cursor: "pointer",

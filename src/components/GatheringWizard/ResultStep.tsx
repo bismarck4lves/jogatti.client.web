@@ -32,7 +32,7 @@ export default function ResultStep({ phase, loadingMessage, successMessage, onCl
 
         {phase === "success" && (
           <>
-            <SuccessCheckAnimation size={96} color={colors.statusPago} />
+            <SuccessCheckAnimation size={96} color={colors.statusPaid} />
             <Copy
               text={successMessage ?? t("gatheringWizard.result.success")}
               color={colors.textPrimary}
@@ -46,7 +46,7 @@ export default function ResultStep({ phase, loadingMessage, successMessage, onCl
         {phase === "error" && (
           <Copy
             text={t("gatheringWizard.result.error")}
-            color={colors.statusPendente}
+            color={colors.statusPending}
             size="normal"
             style={{ textAlign: "center" }}
           />

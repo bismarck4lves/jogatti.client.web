@@ -57,7 +57,7 @@ export default function GathearHero({ gathering, onClick }: Props) {
 
           <Flex direction="column" gap={0.3}>
             <Copy text={dateLabel} color={colors.textMuted} size="xs" />
-            <Copy text={timeLabel} color={colors.textSecondary} size="xl" weight={700} />
+            <Copy text={timeLabel} color={colors.textSecondary} size="xl" weight={700} tabularNums />
           </Flex>
         </Flex>
 

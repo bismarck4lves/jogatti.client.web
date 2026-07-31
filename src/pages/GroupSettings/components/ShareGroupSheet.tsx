@@ -112,7 +112,7 @@ export default function ShareGroupSheet({ group, open, onClose }: Props) {
                 <IconButton
                   onClick={handleCopy}
                   size="small"
-                  sx={{ color: copied ? colors.statusPago : colors.accent }}
+                  sx={{ color: copied ? colors.statusPaid : colors.accent }}
                 >
                   {copied ? <CheckIcon fontSize="small" /> : <ContentCopyIcon fontSize="small" />}
                 </IconButton>

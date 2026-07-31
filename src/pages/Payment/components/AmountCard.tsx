@@ -23,10 +23,10 @@ export default function AmountCard({ label, amount, breakdown }: Props) {
     >
       <Flex direction="column" align="center" gap={0.5}>
         <Copy text={label} color={colors.textSecondary} size="xs" />
-        <Box sx={{ fontSize: fontSizes.display, fontWeight: 700, color: colors.textPrimary, lineHeight: 1.1 }}>
+        <Box sx={{ fontSize: fontSizes.display, fontWeight: 700, color: colors.textPrimary, lineHeight: 1.1, fontVariantNumeric: "tabular-nums" }}>
           {amount}
         </Box>
-        <Copy text={breakdown} color={colors.textSecondary} size="xs" />
+        <Copy text={breakdown} color={colors.textSecondary} size="xs" tabularNums />
       </Flex>
     </Box>
   );

@@ -27,7 +27,7 @@ export default function GatheringRow({ gathering, onClick }: Props) {
     >
       <Flex direction="column" gap={0.3}>
         <Copy text={gathering.title} color={colors.textPrimary} size="normal" weight={500} />
-        <Copy text={gathering.when} color={colors.textMuted} size="xs" />
+        <Copy text={gathering.when} color={colors.textMuted} size="xs" tabularNums />
       </Flex>
     </Box>
   );
