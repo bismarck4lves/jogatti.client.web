@@ -27,14 +27,14 @@ function formatGatheringDate(scheduledAt: string) {
 }
 
 export default function GroupGatherings() {
-  const { id } = useParams<{ id: string }>();
+  const { groupId } = useParams<{ groupId: string }>();
   const { t } = useTranslation();
   const navigate = useNavigate()
 
   const { data: gatherings = [], isLoading } = useQuery({
-    queryKey: gatheringKeys.lists(id!),
-    queryFn: () => gatheringService.list(id!),
-    enabled: !!id,
+    queryKey: gatheringKeys.lists(groupId!),
+    queryFn: () => gatheringService.list(groupId!),
+    enabled: !!groupId,
   });
 
   return (
@@ -56,7 +56,7 @@ export default function GroupGatherings() {
       renderItem={(gathering) => (
         <ListItem
           onClick={() => {
-            navigate(siteMap.protected.eventDetails.replace(":groupId", id!).replace(":id", String(gathering.id)))
+            navigate(siteMap.protected.eventDetails.replace(":groupId", groupId!).replace(":gatheringId", String(gathering.id)))
           }}
           label={formatGatheringDate(gathering.scheduled_at)}
           labelTabularNums

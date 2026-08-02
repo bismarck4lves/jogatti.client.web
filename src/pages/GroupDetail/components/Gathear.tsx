@@ -6,13 +6,13 @@ import siteMap from "routes/siteMap";
 import GathearHero from "./GathearHero";
 
 export default function Gathear() {
-  const { id } = useParams<{ id: string }>();
+  const { groupId } = useParams<{ groupId: string }>();
   const navigate = useNavigate();
 
   const { data: gathering, isLoading } = useQuery({
-    queryKey: gatheringKeys.next(id!),
-    queryFn: () => gatheringService.next(id!),
-    enabled: !!id,
+    queryKey: gatheringKeys.next(groupId!),
+    queryFn: () => gatheringService.next(groupId!),
+    enabled: !!groupId,
   });
 
   if (isLoading) return null;
@@ -22,7 +22,7 @@ export default function Gathear() {
   }
 
   const goToEvent = () =>
-    navigate(siteMap.protected.eventDetails.replace(":groupId", id!).replace(":id", String(gathering.id)));
+    navigate(siteMap.protected.eventDetails.replace(":groupId", groupId!).replace(":gatheringId", String(gathering.id)));
 
   return <GathearHero gathering={gathering} onClick={goToEvent} />;
 }

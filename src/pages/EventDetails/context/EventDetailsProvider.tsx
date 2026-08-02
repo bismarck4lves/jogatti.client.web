@@ -9,36 +9,36 @@ import { EventDetailsContext } from "./EventDetailsContext";
 
 export function EventDetailsProvider({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
-  const { id, groupId } = useParams<{ id: string; groupId: string }>();
+  const { gatheringId, groupId } = useParams<{ gatheringId: string; groupId: string }>();
   const queryClient = useQueryClient();
   const confirmation = useConfirmAction();
 
   // --- queries (useQuery / useMutation) ---
   const gathering = useQuery({
-    queryKey: gatheringKeys.detail(groupId!, id!),
-    queryFn: () => gatheringService.retrieve(groupId!, id!),
-    enabled: !!id && !!groupId,
+    queryKey: gatheringKeys.detail(groupId!, gatheringId!),
+    queryFn: () => gatheringService.retrieve(groupId!, gatheringId!),
+    enabled: !!gatheringId && !!groupId,
   });
 
   const participants = useQuery({
-    queryKey: gatheringKeys.participants(groupId!, id!),
-    queryFn: () => gatheringService.participants(groupId!, id!),
-    enabled: !!id && !!groupId,
+    queryKey: gatheringKeys.participants(groupId!, gatheringId!),
+    queryFn: () => gatheringService.participants(groupId!, gatheringId!),
+    enabled: !!gatheringId && !!groupId,
     refetchInterval: 30 * 1000, // list changes often as people join/leave, refresh faster than the app default
   });
 
   const invalidateParticipation = useCallback(() => {
     // detail is a prefix of participants, so this invalidates both
-    queryClient.invalidateQueries({ queryKey: gatheringKeys.detail(groupId!, id!) });
-  }, [queryClient, groupId, id]);
+    queryClient.invalidateQueries({ queryKey: gatheringKeys.detail(groupId!, gatheringId!) });
+  }, [queryClient, groupId, gatheringId]);
 
   const join = useMutation({
-    mutationFn: () => gatheringService.join(groupId!, id!),
+    mutationFn: () => gatheringService.join(groupId!, gatheringId!),
     onSuccess: invalidateParticipation,
   });
 
   const leave = useMutation({
-    mutationFn: () => gatheringService.leave(groupId!, id!),
+    mutationFn: () => gatheringService.leave(groupId!, gatheringId!),
     onSuccess: invalidateParticipation,
   });
 
@@ -65,9 +65,9 @@ export function EventDetailsProvider({ children }: { children: ReactNode }) {
     () => ({
       queries: { gathering, participants, join, leave },
       methods: { join: handleJoin, leave: handleLeave },
-      stored: { groupId, id },
+      stored: { groupId, gatheringId },
     }),
-    [gathering, participants, join, leave, handleJoin, handleLeave, groupId, id]
+    [gathering, participants, join, leave, handleJoin, handleLeave, groupId, gatheringId]
   );
 
   return <EventDetailsContext.Provider value={value}>{children}</EventDetailsContext.Provider>;

@@ -1,6 +1,11 @@
 import { Group, GroupByCode } from "interfaces/group";
 import api from "./api";
 
+export interface GroupMemberCheck {
+  is_member: boolean;
+  is_admin: boolean;
+}
+
 const groupService = {
   list: (): Promise<Group[]> =>
     api.get<Group[]>("clients/gathering-groups/").then((res) => res.data),
@@ -14,6 +19,10 @@ const groupService = {
     api.patch<Group>(`clients/gathering-groups/${id}/`, payload).then((res) => res.data),
   delete: (id: string): Promise<void> =>
     api.delete(`clients/gathering-groups/${id}/`).then(() => undefined),
+  memberCheck: (id: string): Promise<GroupMemberCheck> =>
+    api
+      .get<GroupMemberCheck>(`clients/gathering-groups/${id}/member-check/`)
+      .then((res) => res.data),
 };
 
 export default groupService;

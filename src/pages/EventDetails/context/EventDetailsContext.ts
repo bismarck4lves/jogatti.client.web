@@ -15,7 +15,7 @@ export interface EventDetailsContextValue {
   };
   stored: {
     groupId: string | null;
-    id: string | undefined;
+    gatheringId: string | undefined;
   };
 }
 

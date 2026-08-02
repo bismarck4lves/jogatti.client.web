@@ -22,7 +22,7 @@ interface Props {
 }
 
 export default function ShareGroupSheet({ group, open, onClose }: Props) {
-  const { id } = useParams<{ id: string }>();
+  const { groupId } = useParams<{ groupId: string }>();
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [copied, setCopied] = useState(false);
@@ -33,9 +33,9 @@ export default function ShareGroupSheet({ group, open, onClose }: Props) {
   useEffect(() => setLinkValue(link), [link]);
 
   const { mutate, isPending } = useMutation({
-    mutationFn: (is_public_group: boolean) => groupService.update(id!, { is_public_group }),
+    mutationFn: (is_public_group: boolean) => groupService.update(groupId!, { is_public_group }),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: groupKeys.detail(id!) });
+      queryClient.invalidateQueries({ queryKey: groupKeys.detail(groupId!) });
     },
   });
 

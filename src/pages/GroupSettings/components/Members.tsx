@@ -13,13 +13,13 @@ import { getUserDisplayName } from "utils/displayText";
 import ToolBox from "components/ui/ToolBox";
 
 export default function Members() {
-  const { id } = useParams<{ id: string }>();
+  const { groupId } = useParams<{ groupId: string }>();
   const { t } = useTranslation();
 
   const { data: members = [] } = useQuery({
-    queryKey: groupMemberKeys.all(id!),
-    queryFn: () => groupMemberService.list(id!),
-    enabled: !!id,
+    queryKey: groupMemberKeys.all(groupId!),
+    queryFn: () => groupMemberService.list(groupId!),
+    enabled: !!groupId,
   });
 
   const activeMembers = members.filter((member) => !member.is_deleted);

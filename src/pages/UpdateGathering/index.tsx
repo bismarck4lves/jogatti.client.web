@@ -12,7 +12,7 @@ import gatheringKeys from "queryKeys/gatheringKeys";
 import { combineDateTimeToIso } from "utils/date";
 
 export default function UpdateGathering() {
-  const { id: groupId, gatheringId } = useParams<{ id: string; gatheringId: string }>();
+  const { groupId, gatheringId } = useParams<{ groupId: string; gatheringId: string }>();
   const { t } = useTranslation();
   const navigate = useNavigate();
   const queryClient = useQueryClient();

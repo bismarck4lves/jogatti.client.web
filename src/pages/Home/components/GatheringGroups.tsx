@@ -33,7 +33,7 @@ export default function GatheringGroups() {
 
   const goToGroup = (group: Group) => {
     if (group.status_member) {
-      navigate(siteMap.protected.groupDetail.replace(":id", group.id));
+      navigate(siteMap.protected.groupDetail.replace(":groupId", group.id));
     }
   }
 

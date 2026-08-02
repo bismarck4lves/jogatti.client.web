@@ -23,19 +23,19 @@ import PixPayment from "./components/PixPayment";
 const PAYMENT_METHODS: PaymentMethod[] = ["PIX", "CREDIT", "DEBIT"];
 
 export default function Payment() {
-  const { id, groupId } = useParams<{ id: string; groupId: string }>();
+  const { gatheringId, groupId } = useParams<{ gatheringId: string; groupId: string }>();
   const { t } = useTranslation();
   const navigate = useNavigate();
   const goToSuccess = () =>
-    navigate(siteMap.protected.paymentSuccess.replace(":groupId", groupId!).replace(":id", id!));
+    navigate(siteMap.protected.paymentSuccess.replace(":groupId", groupId!).replace(":gatheringId", gatheringId!));
 
   const [selectedMethod, setSelectedMethod] = useState<PaymentMethod>("CREDIT");
   const [selectedCardId, setSelectedCardId] = useState<string>("1");
 
   const { data: payment } = useQuery({
-    queryKey: paymentKeys.detail(id!),
-    queryFn: () => paymentService.retrieve(id!),
-    enabled: !!id,
+    queryKey: paymentKeys.detail(gatheringId!),
+    queryFn: () => paymentService.retrieve(gatheringId!),
+    enabled: !!gatheringId,
   });
 
   if (!payment) return null;

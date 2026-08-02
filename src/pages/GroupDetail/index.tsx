@@ -11,6 +11,7 @@ import { colors } from "theme";
 import groupService from "services/groupService";
 import groupKeys from "queryKeys/groupKeys";
 import siteMap from "routes/siteMap";
+import { useGroupMembership } from "hooks/useGroupMembership";
 import GroupRules from "./components/GroupRules";
 import GroupGatherings from "./components/GroupGatherings";
 import Gathear from "./components/Gathear";
@@ -20,15 +21,16 @@ import ListItemButton from "components/ui/ListItemButton";
 import Flex from "components/ui/Flex";
 
 export default function GroupDetail() {
-  const { id } = useParams<{ id: string }>();
+  const { groupId } = useParams<{ groupId: string }>();
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [rulesOpen, setRulesOpen] = useState(false);
+  const { isAdmin } = useGroupMembership(groupId);
 
   const { data: group } = useQuery({
-    queryKey: groupKeys.detail(id!),
-    queryFn: () => groupService.retrieve(id!),
-    enabled: !!id,
+    queryKey: groupKeys.detail(groupId!),
+    queryFn: () => groupService.retrieve(groupId!),
+    enabled: !!groupId,
   });
 
   if (!group) return null;
@@ -40,7 +42,7 @@ export default function GroupDetail() {
       <PageToolbar
         content={
           <Box
-            onClick={() => navigate(siteMap.protected.groupSettings.replace(":id", group.id))}
+            onClick={() => navigate(siteMap.protected.groupSettings.replace(":groupId", group.id))}
             sx={{
               display: "flex",
               alignItems: "center",
@@ -89,18 +91,20 @@ export default function GroupDetail() {
       />
       <Flex direction="column" gap={3}>
         <ToolBox>
-          <ListItemButton
-            left={<AddIcon
-              sx={{
-                color: colors.textSecondary,
-                fontSize: "18px"
-              }}
-            />}
-            text={t("groupDetail.newGathering")}
-            color={colors.textPrimary}
-            borderBottom
-            onClick={() => navigate(siteMap.protected.newGathering.replace(":id", group.id))}
-          />
+          {isAdmin && (
+            <ListItemButton
+              left={<AddIcon
+                sx={{
+                  color: colors.textSecondary,
+                  fontSize: "18px"
+                }}
+              />}
+              text={t("groupDetail.newGathering")}
+              color={colors.textPrimary}
+              borderBottom
+              onClick={() => navigate(siteMap.protected.newGathering.replace(":groupId", group.id))}
+            />
+          )}
           <ListItemButton
             left={<GavelIcon sx={{ color: colors.textSecondary, fontSize: "18px" }} />}
             text={t("groupDetail.tabs.rules")}

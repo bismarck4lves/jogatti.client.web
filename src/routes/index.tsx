@@ -1,7 +1,9 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import siteMap from "./siteMap";
-import RequireAuth from "./RequireAuth";
-import GuestOnly from "./GuestOnly";
+import RequireAuth from "middlewares/RequireAuth";
+import RequireGroupMember from "middlewares/RequireGroupMember";
+import RequireGroupAdmin from "middlewares/RequireGroupAdmin";
+import GuestOnly from "middlewares/GuestOnly";
 import Signin from "../pages/Signin";
 import EventDetails from "../pages/EventDetails";
 import Payment from "../pages/Payment";
@@ -11,6 +13,7 @@ import GroupDetail from "../pages/GroupDetail";
 import GroupSettings from "../pages/GroupSettings";
 import NewGathering from "../pages/NewGathering";
 import UpdateGathering from "../pages/UpdateGathering";
+import GatheringHistory from "../pages/GatheringHistory";
 import JoinGroup from "../pages/JoinGroup";
 import Impersonate from "../pages/Impersonate";
 import Updates from "../pages/Updates";
@@ -33,13 +36,18 @@ export default function Router() {
         <Route path={siteMap.protected.updates} element={<Updates />} />
         <Route path={siteMap.protected.search} element={<Search />} />
         <Route path={siteMap.protected.account} element={<Account />} />
-        <Route path={siteMap.protected.groupDetail} element={<GroupDetail />} />
-        <Route path={siteMap.protected.groupSettings} element={<GroupSettings />} />
-        <Route path={siteMap.protected.newGathering} element={<NewGathering />} />
-        <Route path={siteMap.protected.editGathering} element={<UpdateGathering />} />
-        <Route path={siteMap.protected.eventDetails} element={<EventDetails />} />
-        <Route path={siteMap.protected.eventPayment} element={<Payment />} />
-        <Route path={siteMap.protected.paymentSuccess} element={<PaymentSuccess />} />
+        <Route element={<RequireGroupMember />}>
+          <Route path={siteMap.protected.groupDetail} element={<GroupDetail />} />
+          <Route path={siteMap.protected.groupSettings} element={<GroupSettings />} />
+          <Route element={<RequireGroupAdmin />}>
+            <Route path={siteMap.protected.newGathering} element={<NewGathering />} />
+            <Route path={siteMap.protected.editGathering} element={<UpdateGathering />} />
+          </Route>
+          <Route path={siteMap.protected.gatheringHistory} element={<GatheringHistory />} />
+          <Route path={siteMap.protected.eventDetails} element={<EventDetails />} />
+          <Route path={siteMap.protected.eventPayment} element={<Payment />} />
+          <Route path={siteMap.protected.paymentSuccess} element={<PaymentSuccess />} />
+        </Route>
       </Route>
     </Routes>
   );

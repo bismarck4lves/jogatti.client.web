@@ -13,22 +13,22 @@ import groupMemberKeys from "queryKeys/groupMemberKeys";
 import { getInitials, getUserDisplayName } from "utils/displayText";
 
 export default function JoinRequests() {
-  const { id } = useParams<{ id: string }>();
+  const { groupId } = useParams<{ groupId: string }>();
   const { t } = useTranslation();
   const queryClient = useQueryClient();
 
   const { data: requests = [] } = useQuery({
-    queryKey: joinRequestKeys.all(id!),
-    queryFn: () => joinRequestService.list(id!),
-    enabled: !!id,
+    queryKey: joinRequestKeys.all(groupId!),
+    queryFn: () => joinRequestService.list(groupId!),
+    enabled: !!groupId,
   });
 
   const { mutate: decide, isPending: isDeciding } = useMutation({
     mutationFn: ({ requestId, approved }: { requestId: number; approved: boolean }) =>
-      joinRequestService.decide(id!, requestId, { approved }),
+      joinRequestService.decide(groupId!, requestId, { approved }),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: joinRequestKeys.all(id!) });
-      queryClient.invalidateQueries({ queryKey: groupMemberKeys.all(id!) });
+      queryClient.invalidateQueries({ queryKey: joinRequestKeys.all(groupId!) });
+      queryClient.invalidateQueries({ queryKey: groupMemberKeys.all(groupId!) });
     },
   });
 

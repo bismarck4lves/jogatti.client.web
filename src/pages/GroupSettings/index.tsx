@@ -18,21 +18,21 @@ import Members from "./components/Members";
 import GroupInfo from "./components/GroupInfo";
 
 export default function GroupSettings() {
-  const { id } = useParams<{ id: string }>();
+  const { groupId } = useParams<{ groupId: string }>();
   const { t } = useTranslation();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
   const { data: group } = useQuery({
-    queryKey: groupKeys.detail(id!),
-    queryFn: () => groupService.retrieve(id!),
-    enabled: !!id,
+    queryKey: groupKeys.detail(groupId!),
+    queryFn: () => groupService.retrieve(groupId!),
+    enabled: !!groupId,
   });
 
   const confirmation = useConfirmAction();
 
   const { mutate: leaveGroup, isPending: isLeaving } = useMutation({
-    mutationFn: () => groupMemberService.leave(id!),
+    mutationFn: () => groupMemberService.leave(groupId!),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: groupKeys.lists() });
       navigate(siteMap.protected.home);
@@ -53,7 +53,7 @@ export default function GroupSettings() {
   };
 
   const { mutate: deleteGroup, isPending: isDeleting } = useMutation({
-    mutationFn: () => groupService.delete(id!),
+    mutationFn: () => groupService.delete(groupId!),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: groupKeys.lists() });
       navigate(siteMap.protected.home);

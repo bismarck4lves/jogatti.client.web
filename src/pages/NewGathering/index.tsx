@@ -53,7 +53,7 @@ function getPrefillFromLastGathering(lastGathering: CoreGathering): Partial<Form
 }
 
 export default function NewGathering() {
-  const { id: groupId } = useParams<{ id: string }>();
+  const { groupId } = useParams<{ groupId: string }>();
   const { t } = useTranslation();
   const navigate = useNavigate();
   const queryClient = useQueryClient();

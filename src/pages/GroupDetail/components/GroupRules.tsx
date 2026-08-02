@@ -14,6 +14,7 @@ import TextField from "components/Shared/TextField";
 import { AddIcon, DeleteOutlineIcon, EditIcon, CheckIcon, CloseIcon } from "components/ui/icons";
 import groupRuleService from "services/groupRuleService";
 import groupRuleKeys from "queryKeys/groupRuleKeys";
+import { useGroupMembership } from "hooks/useGroupMembership";
 import { useConfirmAction } from "components/Shared/ConfirmAction";
 import { colors, fontSizes } from "theme";
 import { formatWhatsappText } from "utils/whatsappText";
@@ -30,17 +31,18 @@ interface Props {
 }
 
 export default function GroupRules({ open, onClose }: Props) {
-  const { id } = useParams<{ id: string }>();
+  const { groupId } = useParams<{ groupId: string }>();
   const { t } = useTranslation();
   const queryClient = useQueryClient();
+  const { isAdmin } = useGroupMembership(groupId);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [editingRuleId, setEditingRuleId] = useState<string | null>(null);
   const [editValue, setEditValue] = useState("");
 
   const { data: rules = [] } = useQuery({
-    queryKey: groupRuleKeys.all(id!),
-    queryFn: () => groupRuleService.list(id!),
-    enabled: !!id,
+    queryKey: groupRuleKeys.all(groupId!),
+    queryFn: () => groupRuleService.list(groupId!),
+    enabled: !!groupId,
   });
 
   const { control, handleSubmit, reset } = useForm<FormData>({
@@ -48,9 +50,9 @@ export default function GroupRules({ open, onClose }: Props) {
   });
 
   const { mutate, isPending } = useMutation({
-    mutationFn: (data: FormData) => groupRuleService.create(id!, { description: data.description! }),
+    mutationFn: (data: FormData) => groupRuleService.create(groupId!, { description: data.description! }),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: groupRuleKeys.all(id!) });
+      queryClient.invalidateQueries({ queryKey: groupRuleKeys.all(groupId!) });
       setSheetOpen(false);
       reset();
     },
@@ -59,17 +61,17 @@ export default function GroupRules({ open, onClose }: Props) {
   const confirmation = useConfirmAction();
 
   const { mutate: deleteRule, variables: deletingRuleId } = useMutation({
-    mutationFn: (ruleId: string) => groupRuleService.delete(id!, ruleId),
+    mutationFn: (ruleId: string) => groupRuleService.delete(groupId!, ruleId),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: groupRuleKeys.all(id!) });
+      queryClient.invalidateQueries({ queryKey: groupRuleKeys.all(groupId!) });
     },
   });
 
   const { mutate: updateRule, isPending: isUpdating } = useMutation({
     mutationFn: (data: { ruleId: string; description: string }) =>
-      groupRuleService.update(id!, data.ruleId, { description: data.description }),
+      groupRuleService.update(groupId!, data.ruleId, { description: data.description }),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: groupRuleKeys.all(id!) });
+      queryClient.invalidateQueries({ queryKey: groupRuleKeys.all(groupId!) });
       setEditingRuleId(null);
     },
   });
@@ -106,21 +108,23 @@ export default function GroupRules({ open, onClose }: Props) {
       title={t("groupDetail.tabs.rules")}
       onClose={onClose}
       footer={
-        <Stack direction="row" justifyContent="flex-end">
-          <IconButton
-            onClick={() => setSheetOpen(true)}
-            size="small"
-            sx={{
-              backgroundColor: colors.accent,
-              borderRadius: "100%",
-              width: 56,
-              height: 56,
-              "&:hover": { backgroundColor: colors.bgCard },
-            }}
-          >
-            <AddIcon sx={{ color: colors.textPrimary, fontSize: "18px" }} />
-          </IconButton>
-        </Stack>
+        isAdmin ? (
+          <Stack direction="row" justifyContent="flex-end">
+            <IconButton
+              onClick={() => setSheetOpen(true)}
+              size="small"
+              sx={{
+                backgroundColor: colors.accent,
+                borderRadius: "100%",
+                width: 56,
+                height: 56,
+                "&:hover": { backgroundColor: colors.bgCard },
+              }}
+            >
+              <AddIcon sx={{ color: colors.textPrimary, fontSize: "18px" }} />
+            </IconButton>
+          </Stack>
+        ) : undefined
       }
     >
       <Box sx={{ minHeight: "40vh" }}>
@@ -171,46 +175,48 @@ export default function GroupRules({ open, onClose }: Props) {
                   />
                 )}
               </Box>
-              {editingRuleId === rule.id ? (
-                isUpdating ? (
+              {isAdmin && (
+                editingRuleId === rule.id ? (
+                  isUpdating ? (
+                    <CircularProgress size={16} sx={{ color: colors.textMuted, mt: 0.3 }} />
+                  ) : (
+                    <Stack direction="row" gap={0.5}>
+                      <IconButton
+                        size="small"
+                        onClick={handleEditConfirm}
+                        sx={{ color: colors.accent, p: 0 }}
+                      >
+                        <CheckIcon fontSize="small" />
+                      </IconButton>
+                      <IconButton
+                        size="small"
+                        onClick={handleEditCancel}
+                        sx={{ color: colors.textMuted, p: 0 }}
+                      >
+                        <CloseIcon fontSize="small" />
+                      </IconButton>
+                    </Stack>
+                  )
+                ) : deletingRuleId === rule.id ? (
                   <CircularProgress size={16} sx={{ color: colors.textMuted, mt: 0.3 }} />
                 ) : (
                   <Stack direction="row" gap={0.5}>
                     <IconButton
                       size="small"
-                      onClick={handleEditConfirm}
-                      sx={{ color: colors.accent, p: 0 }}
+                      onClick={() => handleEditStart(rule.id, rule.description)}
+                      sx={{ color: colors.textMuted, p: 0 }}
                     >
-                      <CheckIcon fontSize="small" />
+                      <EditIcon fontSize="small" />
                     </IconButton>
                     <IconButton
                       size="small"
-                      onClick={handleEditCancel}
+                      onClick={() => handleDelete(rule.id)}
                       sx={{ color: colors.textMuted, p: 0 }}
                     >
-                      <CloseIcon fontSize="small" />
+                      <DeleteOutlineIcon fontSize="small" />
                     </IconButton>
                   </Stack>
                 )
-              ) : deletingRuleId === rule.id ? (
-                <CircularProgress size={16} sx={{ color: colors.textMuted, mt: 0.3 }} />
-              ) : (
-                <Stack direction="row" gap={0.5}>
-                  <IconButton
-                    size="small"
-                    onClick={() => handleEditStart(rule.id, rule.description)}
-                    sx={{ color: colors.textMuted, p: 0 }}
-                  >
-                    <EditIcon fontSize="small" />
-                  </IconButton>
-                  <IconButton
-                    size="small"
-                    onClick={() => handleDelete(rule.id)}
-                    sx={{ color: colors.textMuted, p: 0 }}
-                  >
-                    <DeleteOutlineIcon fontSize="small" />
-                  </IconButton>
-                </Stack>
               )}
             </Box>
           ))
@@ -231,17 +237,19 @@ export default function GroupRules({ open, onClose }: Props) {
           component="form"
           id="new-rule-form"
           onSubmit={handleSubmit((data) => mutate(data))}
-          sx={{ pb: 2 }}
+          sx={{ pb: 2}}
         >
-          <TextField
-            name="description"
-            label={t("groupDetail.ruleLabel")}
-            control={control}
-            fullWidth
-            multiline
-            rows={3}
-            autoFocus
-          />
+          <Box sx={{ mt: 3.75 }}>
+            <TextField
+              name="description"
+              label={t("groupDetail.ruleLabel")}
+              control={control}
+              fullWidth
+              multiline
+              rows={3}
+              autoFocus
+            />
+          </Box>
         </Box>
       </BottomSheet>
     </BottomSheet>

@@ -1,18 +1,26 @@
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import Flex from "components/ui/Flex";
 import { colors } from "theme";
 import siteMap from "routes/siteMap";
 
 import { NotificationsNoneIcon, TuneIcon } from "components/ui/icons";
-
+import { useEventDetails } from "../context";
 
 function SettingsTools() {
     const navigate = useNavigate();
-    const { id: gatheringId, groupId } = useParams<{ id: string; groupId: string }>();
+    const { queries, stored } = useEventDetails();
+    const { data: gathering } = queries.gathering;
 
     const goToEdit = () => {
-        if (!groupId || !gatheringId) return;
-        navigate(siteMap.protected.editGathering.replace(":id", groupId).replace(":gatheringId", gatheringId));
+        const { groupId, gatheringId } = stored;
+        if (!groupId || !gatheringId || !gathering) return;
+
+        const isPastGathering = new Date(gathering.scheduled_at) < new Date();
+        const path = isPastGathering
+            ? siteMap.protected.gatheringHistory.replace(":groupId", groupId).replace(":gatheringId", gatheringId)
+            : siteMap.protected.editGathering.replace(":groupId", groupId).replace(":gatheringId", gatheringId);
+
+        navigate(path);
     };
 
     return (

@@ -15,20 +15,20 @@ import paymentKeys from "queryKeys/paymentKeys";
 import ReceiptRow from "./components/ReceiptRow";
 
 export default function PaymentSuccess() {
-  const { id, groupId } = useParams<{ id: string; groupId: string }>();
+  const { gatheringId, groupId } = useParams<{ gatheringId: string; groupId: string }>();
   const { t } = useTranslation();
   const navigate = useNavigate();
 
   const { data: receipt } = useQuery({
-    queryKey: paymentKeys.receipt(id!),
-    queryFn: () => paymentService.confirm(id!),
-    enabled: !!id,
+    queryKey: paymentKeys.receipt(gatheringId!),
+    queryFn: () => paymentService.confirm(gatheringId!),
+    enabled: !!gatheringId,
   });
 
   if (!receipt) return null;
 
   const goToEvent = () =>
-    navigate(siteMap.protected.eventDetails.replace(":groupId", groupId!).replace(":id", id!));
+    navigate(siteMap.protected.eventDetails.replace(":groupId", groupId!).replace(":gatheringId", gatheringId!));
 
   return (
     <ProtectedContainer backgroundColor={colors.paymentBgPage}>
