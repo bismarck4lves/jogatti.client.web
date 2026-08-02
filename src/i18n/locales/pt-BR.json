@@ -139,7 +139,6 @@
     "invalidToken": "Este link é inválido ou expirou."
   },
   "joinGroup": {
-    "signInToContinue": "Entre para participar deste grupo.",
     "pending": "Sua solicitação está pendente de aprovação do administrador do grupo. Você será avisado assim que ela for respondida.",
     "rejected": "Sua solicitação para entrar neste grupo foi recusada.",
     "backToHome": "Voltar para página inicial",

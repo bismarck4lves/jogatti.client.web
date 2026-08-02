@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import { Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Avatar, CircularProgress } from "@mui/material";
@@ -7,7 +7,6 @@ import ProtectedContainer from "components/ui/ProtectedContainer";
 import Flex from "components/ui/Flex";
 import Copy from "components/ui/Copy";
 import MainButton from "components/ui/MainButton";
-import SocialSignInButtons from "components/Shared/SocialSignInButtons";
 import siteMap from "routes/siteMap";
 import { colors } from "theme";
 import groupService from "services/groupService";
@@ -20,9 +19,10 @@ export default function JoinGroup() {
   const { code } = useParams<{ code: string }>();
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const location = useLocation();
   const queryClient = useQueryClient();
   const hasRequestedRef = useRef(false);
-  const [authed, setAuthed] = useState(isAuthenticated());
+  const authed = isAuthenticated();
 
   const { data: group } = useQuery({
     queryKey: groupKeys.byCode(code!),
@@ -83,16 +83,8 @@ export default function JoinGroup() {
   );
 
   if (!authed) {
-    return (
-      <ProtectedContainer footer={false}>
-        {groupHeader}
-
-        <Flex direction="column" justify="center" align="center" py={10} gap={3} px={2}>
-          <Copy text={t("joinGroup.signInToContinue")} size="normal" color={colors.textSecondary} />
-          <SocialSignInButtons onSignIn={() => setAuthed(true)} />
-        </Flex>
-      </ProtectedContainer>
-    );
+    const next = encodeURIComponent(`${location.pathname}${location.search}`);
+    return <Navigate to={`${siteMap.public.signIn}?next=${next}`} replace />;
   }
 
   return (

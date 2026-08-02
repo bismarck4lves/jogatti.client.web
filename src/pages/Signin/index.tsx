@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { Box } from "@mui/material";
 import SocialSignInButtons from "components/Shared/SocialSignInButtons";
 import MainContainer from "components/ui/MainContainer";
@@ -8,9 +8,17 @@ import Copy from "components/ui/Copy";
 import { colors } from "theme";
 import siteMap from "routes/siteMap";
 
+function getSafeNext(next: string | null): string | null {
+  if (!next) return null;
+  if (!next.startsWith("/") || next.startsWith("//")) return null;
+  return next;
+}
+
 export default function Signin() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const next = getSafeNext(searchParams.get("next"));
 
   return (
     <MainContainer backgroundColor={colors.bgSignin} footer={false}>
@@ -46,7 +54,7 @@ export default function Signin() {
                 direction="column"
                 gap={3}
               >
-                <SocialSignInButtons onSignIn={() => navigate(siteMap.protected.home)} />
+                <SocialSignInButtons onSignIn={() => navigate(next ?? siteMap.protected.home)} />
                 <Copy
                   style={{ textAlign: "center" }}
                   text={t("signin.terms")} size="xxs" color={colors.textMuted} />

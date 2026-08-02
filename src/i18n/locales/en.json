@@ -135,7 +135,6 @@
     "invalidToken": "This link is invalid or has expired."
   },
   "joinGroup": {
-    "signInToContinue": "Sign in to join this group.",
     "pending": "Your request is pending approval from the group admin. You'll be notified as soon as it's answered.",
     "rejected": "Your request to join this group was declined.",
     "backToHome": "Back to home",
